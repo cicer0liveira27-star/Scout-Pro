@@ -1011,6 +1011,12 @@ html.abrindo,html.abrindo body{background:#0a0b0c!important}html.abrindo{min-hei
 .pa-b .todo{grid-column:1/-1}
 .td-r ul li label{flex-direction:row!important;justify-content:flex-start;align-items:center!important}.td-r ul li span{display:grid!important;flex:1;min-width:0;text-align:left}
 .td-k{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.td-k label{font-size:14px;color:var(--mute)}.td-k .note{margin:0}.td-k a{color:var(--marca)}.td-k textarea{width:100%;max-width:none;font-size:16px;resize:vertical}.td-k .btn{min-height:46px;justify-content:center}
+
+/* dados da partida */
+.dp{display:grid;gap:8px;border:1px solid var(--borda);border-radius:var(--r);padding:16px;min-width:0}.dp>b{font-size:16px}.dp .note{margin:0}.dp label{font-size:13px;color:var(--mute);display:block}.dp .field{width:100%;max-width:none;min-width:0}.dp textarea{resize:vertical}
+.dp-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:4px 0}.dp-l>div{display:grid;gap:4px;align-content:start;min-width:0}.dp-i{display:flex;gap:8px;min-width:0}.dp-i .btn{flex:none}.dp-e{margin:0;font-size:13px;color:var(--bad)}.dp-b{display:flex;gap:8px;flex-wrap:wrap}
+.rs-form label.dp-m{flex-direction:row;align-items:flex-start;gap:12px;padding:8px 0;cursor:pointer}.dp-m input{width:22px;height:22px;flex:none;accent-color:var(--marca)}.dp-m span{display:grid;font-size:15px}.dp-m small{font-size:13px;color:var(--mute)}
+.rs-grid>label{justify-content:flex-end}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -2486,7 +2492,7 @@ function Campo({esc}){
 function JogoMidia({j,up}){
   const [pos,setPos]=useState("transmissao"); const [ed,setEd]=useState(false);
   const pre=j.pre||{}, po=j.pos||{}, esc=j.escalacao;
-  const temPre=pre.video||pre.relatorio||pre.penaltis||pre.zz, temPos=po.camera||po.transmissao||po.video||po.sumula||po.banco||po.relatorio||po.desempenho;
+  const temPre=pre.video||pre.relatorio||pre.penaltis||pre.zz, temPos=po.camera||po.transmissao||po.video||po.sumula||po.banco||po.relatorio||po.desempenho||SITES_P.some(x=>po[x[0]]);
   const set=(grp,k,v)=>up&&up(S=>({...S,jogos:S.jogos.map(x=>x.id===j.id?{...x,[grp]:{...(x[grp]||{}),[k]:v}}:x)}));
   const abasPos=[["camera","Câmera aberta"],["transmissao","Transmissão"],["banco","Banco de reservas"],["video","Análise em vídeo"]].filter(([k])=>po[k]);
   const atual=abasPos.find(([k])=>k===pos)?pos:(abasPos[0]||[])[0];
@@ -2494,7 +2500,7 @@ function JogoMidia({j,up}){
     ${temPos?html`<section><b class="eyebrow" style=${{color:"var(--mute)"}}>Pós-jogo</b>
       ${abasPos.length>1?html`<div class="seg" style=${{margin:"6px 0"}}>${abasPos.map(([k,l])=>html`<button key=${k} class=${atual===k?"on":""} onClick=${()=>setPos(k)}>${l}</button>`)}</div>`:null}
       ${atual?html`<${YT} id=${po[atual]} titulo=${(abasPos.find(x=>x[0]===atual)||[])[1]}/>`:null}
-      <div style=${{display:"flex",gap:"6px",flexWrap:"wrap",marginTop:"6px"}}>${po.sumula?html`<a class="btn sm" href=${sumulaUrl(po.sumula)} target="_blank" rel="noopener">Súmula</a>`:null}${po.relatorio?html`<a class="btn sm" href=${po.relatorio} target="_blank" rel="noopener">Relatório do jogo</a>`:null}${po.desempenho?html`<a class="btn sm" href=${po.desempenho} target="_blank" rel="noopener">Desempenho do elenco</a>`:null}</div></section>`:null}
+      <div style=${{display:"flex",gap:"6px",flexWrap:"wrap",marginTop:"6px"}}>${po.sumula?html`<a class="btn sm" href=${sumulaUrl(po.sumula)} target="_blank" rel="noopener">Súmula</a>`:null}${po.relatorio?html`<a class="btn sm" href=${po.relatorio} target="_blank" rel="noopener">Relatório do jogo</a>`:null}${po.desempenho?html`<a class="btn sm" href=${po.desempenho} target="_blank" rel="noopener">Desempenho do elenco</a>`:null}${SITES_P.filter(x=>EH_LINK(po[x[0]])).map(x=>html`<a key=${x[0]} class="btn sm" href=${po[x[0]]} target="_blank" rel="noopener">${x[1]}</a>`)}</div></section>`:null}
     ${temPre?html`<section><b class="eyebrow" style=${{color:"var(--mute)"}}>Pré-jogo · análise do adversário</b>
       ${pre.video?html`<${YT} id=${pre.video} titulo="Análise em vídeo"/>`:null}
       <div style=${{display:"flex",gap:"6px",flexWrap:"wrap",marginTop:"6px"}}>${pre.relatorio?html`<a class="btn sm" href=${pre.relatorio} target="_blank" rel="noopener">Análise em relatório</a>`:null}${pre.penaltis?html`<a class="btn sm" href=${pre.penaltis} target="_blank" rel="noopener">Relatório de pênaltis</a>`:null}${pre.zz?html`<a class="btn sm" href=${pre.zz} target="_blank" rel="noopener">ZeroZero do adversário</a>`:null}</div></section>`:null}
@@ -2620,7 +2626,7 @@ function Jogos({st,up,toast,go}){
         <button class="btn sm ghost ro-hide" onClick=${()=>setEdit(j)}>Editar partida</button></div>
       <${RelsJogo} st=${st} j=${j} setVid=${setVid}/><//>`; }}/>
     <${VideoModal} v=${vid} fechar=${()=>setVid(null)}/>
-    ${edit?html`<${FormPartida} st=${st} j=${edit} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
+    ${edit?html`<${FormPartida} st=${st} up=${up} toast=${toast} j=${edit} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
   </div>`;
 }
 
@@ -2989,10 +2995,13 @@ function Modal({titulo,sub,fechar,children,largura}){
     <div class="vmodal-h"><div><b>${titulo}</b>${sub?html`<div class="note">${sub}</div>`:null}</div><button type="button" class="btn sm" onClick=${fechar}>Fechar</button></div>${children}</div></div>`;
 }
 const Campo_ = ({l,children,span}) => html`<label class="note" style=${span?{gridColumn:"1/-1"}:null}>${l}${children}</label>`;
-function FormPartida({st,j,fechar,salvar,foco}){
+function FormPartida({st,up,toast,j,fechar,salvar,foco}){
+  const [lido,setLido]=useState(null);
   const [f,setF]=useState({...j,pre:{...(j.pre||{})},pos:{...(j.pos||{})}}); const set=(k,v)=>setF(x=>({...x,[k]:v})); const setA=(g,k,v)=>setF(x=>({...x,[g]:{...(x[g]||{}),[k]:v}}));
   const ref=useRef(); useEffect(()=>{ if(foco&&ref.current) ref.current.scrollIntoView({block:"start"}); },[]);
   const ok=f.data&&f.adversario.trim();
+  /* o que já foi digitado no formulário entra junto com o que veio do texto */
+  if(lido) return html`<${Modal} titulo="Conferir a partida" sub=${"Lido do "+lido.fonte} fechar=${()=>setLido(null)}><${ConferirSofa} st=${st} d=${lido} toast=${toast} voltar=${()=>setLido(null)} up=${fn=>{ up(s=>{ const r=fn(j.id?{...s,jogos:s.jogos.map(o=>o.id===j.id?{...o,...f}:o)}:s), i=j.id?r.jogos.findIndex(o=>o.id===j.id):acharJogoSofa(r.jogos,lido); if(i<0) return r; const jogos=r.jogos.slice(), po=Object.fromEntries(Object.entries(f.pos||{}).filter(x=>x[1])); jogos[i]={...jogos[i],pos:{...(jogos[i].pos||{}),...po}}; return {...r,jogos}; }); fechar(); }}/><//>`;
   return html`<${Modal} titulo=${j.id?"Editar partida":"Nova partida"} sub=${j.id?tituloJogo(j):"Aparece em Jogos e, no dia, no Ao Vivo"} fechar=${fechar}>
     <form class="grid" style=${{gap:"12px"}} onSubmit=${e=>{ e.preventDefault(); if(ok) salvar({...f,adversario:f.adversario.trim()}); }}>
       <div class="rs-grid">
@@ -3012,6 +3021,7 @@ function FormPartida({st,j,fechar,salvar,foco}){
       <datalist id="dl-comps">${compsDe(st).map(c=>html`<option key=${c} value=${c}/>`)}</datalist>
       <datalist id="dl-times">${st.adversarios.map(a=>html`<option key=${a.id} value=${a.nome}/>`)}</datalist>
       <datalist id="dl-est">${[...new Set([...(st.estadios||[]).map(e=>e.nome),...st.jogos.map(j=>j.estadio)].filter(Boolean))].map(x=>html`<option key=${x} value=${x}/>`)}</datalist>
+      <${DadosPartida} st=${st} f=${f} setA=${setA} aoLer=${setLido}/>
       <div ref=${ref}><b class="eyebrow" style=${{color:"var(--mute)"}}>Anexos</b><p class="note" style=${{margin:"2px 0 6px"}}>Links do YouTube, Google Drive ou PDF. ${f.data===hoje()?"Partida de hoje: o link da transmissão e do banco vai também para o Ao Vivo.":""}</p>
         <div class="rs-grid">${ANEXOS.map(([g,k,l,t])=>html`<${Campo_} key=${g+k} l=${l+(t==="yt"?" (YouTube)":"")}><input class="field" id=${"fp-"+g+k} value=${(f[g]||{})[k]||""} onInput=${e=>setA(g,k,e.target.value.trim())} placeholder="https://…"/><//>`)}</div></div>
       <div style=${{display:"flex",justifyContent:"flex-end",gap:"8px"}}><button type="button" class="btn" onClick=${fechar}>Cancelar</button><button class="btn primary" type="submit" disabled=${!ok}>Salvar partida</button></div>
@@ -3138,7 +3148,7 @@ function Importar({st,up,toast,fechar,zz,sofa,setLink}){
   const [txt,setTxt]=useState(""); const [urls,setUrls]=useState({jogos:sofa||"",elenco:zz||""}); const url=urls[aba]; const [d,setD]=useState(null); const [erro,setErro]=useState(""); const ref=useRef(); const [fora,setFora]=useState(()=>new Set()); const [sair,setSair]=useState(()=>new Set()); const [ficam,setFicam]=useState(()=>new Set());
   const guardar=t=>{ const q=/sofascore/i.test(t)?"jogos":/zerozero|ogol/i.test(t)?"elenco":aba; setAba(q); setUrls(u=>({...u,[q]:t})); if(EH_LINK(t)) setLink(q==="jogos"?"sofa":"zz",t.trim()); };
   const ler=t=>{ setErro(""); if(EH_LINK(t)){ guardar(t.trim()); setTxt(""); setErro("Isso é o link, e ele já ficou guardado. Falta o conteúdo: abra a página, copie tudo e toque em Colar e ler."); return; }
-    const sf=t.trim()[0]==="{"?null:lerSofa(t,NC()); if(sf&&sf.outro){ setErro(`Este jogo é ${sf.outro}, e você está no ${NC()}. Troque de clube antes.`); return; } if(sf){ setJogo(sf); return; }
+    const sf=t.trim()[0]==="{"?null:lerPartida(t,NC(),st.elenco); if(sf&&sf.outro){ setErro(`Este jogo é ${sf.outro}, e você está no ${NC()}. Troque de clube antes.`); return; } if(sf){ setJogo(sf); return; }
     const r=lerImportacao(t,NC()); if(!r||(!r.atletas.length&&!r.jogos.length)){ setErro("Não achei atletas nem jogos nesse texto. Use Selecionar Tudo antes de copiar a página."); return; } if(r.arquivo&&r.clube&&normNome(r.clube)!==normNome(NC())){ setErro(`Este arquivo é do ${r.clube}, e você está no ${NC()}. Troque de clube antes.`); return; } setSair(new Set()); setFicam(new Set()); setFora(new Set(r.oficial?r.atletas.map((a,i)=>!atletaDoArq(st.elenco,a)&&(podeSair(a)||(atletaDoArq(st.exAtletas||[],a)&&!a.novo))?"a"+i:null).filter(Boolean):[])); setD(r); };
   const colar=async()=>{ let t=""; try{ t=await navigator.clipboard.readText(); }catch(e){ setErro("O navegador não liberou a colagem. Segure o dedo no campo abaixo e toque em Colar."); return; } if(!t.trim()){ setErro("Não há texto copiado. Abra a página, copie tudo e volte aqui."); return; } setTxt(t.length>4000?t.slice(0,4000):t); ler(t); };
   const arq=async e=>{ const fs=[...(e.target.files||[])]; e.target.value=""; if(!fs.length) return; if(fs.length===1&&/\.(json|txt)$|json|text\/plain/i.test(fs[0].name+" "+fs[0].type)){ ler(await fs[0].text()); return; }
@@ -3376,25 +3386,66 @@ function ladosSofa(st,d,esc){
 }
 function gravarSofa(s,d,evs,ap){ const nome=x=>ap[normNome(x)]||x, eventos=[], assist={}; evs.forEach(e=>{ const n1=e.s===1?nome(e.n):e.n, n2=e.x?(e.s===1?nome(e.x):e.x):""; if(ehGol(e.t)&&n2) assist[eventos.length]=n2; eventos.push(e.t==="S"?[e.s,"S",e.min,n1,n2]:[e.s,e.t,e.min,n1]); });
   const base={data:d.data,hora:d.hora,competicao:d.competicao,fase:d.fase,mando:d.mando,adversario:d.adversario,estadio:d.estadio,arbitro:d.arbitro,publico:d.publico,pen:d.pen}, S=d.st, stat={...(S.posse?{posse:String(S.posse[0])}:{}),...(S.fin?{fin:String(S.fin[0])}:{}),...(S.xg?{xg:String(S.xg[0]),xga:String(S.xg[1])}:{})};
-  const i=acharJogoSofa(s.jogos,d), jogos=s.jogos.slice(), x=i<0?{id:"jg-"+uid(""),pre:{},pos:{},...base}:{...jogos[i]}; Object.entries(base).forEach(([k,v])=>{ if((x[k]===undefined||x[k]===""||x[k]===null)&&v) x[k]=v; }); Object.assign(x,{gp:d.gp,gc:d.gc,...stat,fonte:"Sofascore"}); if(eventos.length) Object.assign(x,{eventos,assist}); if(Object.keys(S).length) x.stats={...(x.stats||{}),...S}; if(i<0) jogos.push(x); else jogos[i]=x;
+  const i=acharJogoSofa(s.jogos,d), jogos=s.jogos.slice(), x=i<0?{id:"jg-"+uid(""),pre:{},pos:{},...base}:{...jogos[i]}; Object.entries(base).forEach(([k,v])=>{ if((x[k]===undefined||x[k]===""||x[k]===null)&&v) x[k]=v; }); Object.assign(x,{gp:d.gp,gc:d.gc,...stat,fonte:d.fonte||"Sofascore"}); if(eventos.length) Object.assign(x,{eventos,assist}); if(Object.keys(S).length) x.stats={...(x.stats||{}),...S}; if(i<0) jogos.push(x); else jogos[i]=x;
   const tem=s.adversarios.some(a=>normNome(a.nome)===normNome(x.adversario)); return {...s,jogos,adversarios:tem?s.adversarios:[...s.adversarios,{id:uid("adv"),nome:x.adversario,nomeCompleto:"",sigla:siglaDe(x.adversario),escudo:"",serie:"",sistema:"",fortes:"",fracos:"",obs:""}],config:{...s.config,apelidos:{...((s.config||{}).apelidos||{}),...ap}}}; }
 const acharJogoSofa = (jogos,d) => { const i=jogos.findIndex(x=>x.data===d.data); return i; };
 const NOME_EV = {G:"Gol",GP:"Gol de pênalti",GC:"Gol contra",A:"Amarelo","2A":"2º amarelo",V:"Vermelho",S:"Troca"};
 function ConferirSofa({st,up,d,toast,voltar}){
-  const [esc,setEsc]=useState({}); const [cor,setCor]=useState({}); const [ap,setAp]=useState(()=>({...((st.config||{}).apelidos||{})}));
-  const lado=ladosSofa(st,d,esc), evs=d.ev.map((e,i)=>({...e,i,s0:e.s,s:lado(e),t:cor[i]||e.t})), falta=evs.filter(e=>e.s===null).length; const j=st.jogos[acharJogoSofa(st.jogos,d)], gol=s=>evs.filter(e=>ehGol(e.t)&&e.s===s).length, difere=j&&j.gp!==""&&j.gp!=null&&(String(j.gp)!==d.gp||String(j.gc)!==d.gc);
+  const [esc,setEsc]=useState({}); const [cor,setCor]=useState({}); const [ap,setAp]=useState(()=>({...((st.config||{}).apelidos||{})})); const j=st.jogos[acharJogoSofa(st.jogos,d)], jaTem=!!(j&&(j.eventos||[]).length); const [manter,setManter]=useState(jaTem);
+  const lado=ladosSofa(st,d,esc), evs=(manter?[]:d.ev).map((e,i)=>({...e,i,s0:e.s,s:lado(e),t:cor[i]||e.t})), falta=evs.filter(e=>e.s===null).length; const gol=s=>evs.filter(e=>ehGol(e.t)&&e.s===s).length, difere=j&&j.gp!==""&&j.gp!=null&&(String(j.gp)!==d.gp||String(j.gc)!==d.gc);
   const nomes=[...new Map(evs.filter(e=>e.s===1).flatMap(e=>[e.n,e.x]).filter(Boolean).map(x=>[normNome(x),x])).entries()].filter(([k])=>!st.elenco.some(a=>normNome(a.nome)===k)); const stx=Object.entries(d.st);
   const salvar=()=>{ const u=evs.filter(e=>e.s!==null), usados={}; Object.entries(ap).forEach(([k,v])=>{ if(v) usados[k]=v; }); up(s=>gravarSofa(s,d,u,usados)); toast(`Salvo: ${d.gp}–${d.gc} ${d.adversario}`); voltar(); };
   return html`<div class="imp"><p class="sof-pl"><b>${NC()} ${d.gp}–${d.gc} ${d.adversario}</b><span class="note">${[fmtD(d.data)+"/"+d.data.slice(0,4),d.hora,d.mando==="Casa"?"em casa":"fora",d.competicao,d.estadio].filter(Boolean).join(", ")}</span></p>
-    ${difere?html`<p class="imp-ok">No app este jogo está ${j.gp}–${j.gc}. Ao salvar, fica o placar do Sofascore.</p>`:null}${j&&(j.eventos||[]).length&&evs.length?html`<p class="note">Este jogo já tem ${j.eventos.length} ${j.eventos.length===1?"lance":"lances"} no app. Eles serão trocados por estes.</p>`:null}${evs.length&&(gol(1)!==Number(d.gp)||gol(0)!==Number(d.gc))?html`<p class="err">Os gols da lista não batem com o placar. Confira se copiou a página inteira.</p>`:null}
+    ${difere?html`<p class="imp-ok">No app este jogo está ${j.gp}–${j.gc}. Ao salvar, fica o placar do ${d.fonte||"Sofascore"}.</p>`:null}${jaTem&&d.ev.length?html`<label class="dp-m"><input type="checkbox" id="sof-manter" checked=${manter} onChange=${e=>setManter(e.target.checked)}/><span>Manter os ${j.eventos.length} lances que já estão no app<small>${manter?"Só placar, estatísticas e dados do jogo entram.":"Os lances do app serão trocados pelos deste texto."}</small></span></label>`:null}${evs.length&&(gol(1)!==Number(d.gp)||gol(0)!==Number(d.gc))?html`<p class="err">Os gols da lista não batem com o placar. Confira se copiou a página inteira.</p>`:null}
     ${stx.length?html`<h2>Estatísticas</h2><p class="note">${stx.map(([k,v])=>({posse:"Posse",xg:"xG",fin:"Finalizações",alvo:"No alvo",fora:"Para fora",bloq:"Bloqueadas",esc:"Escanteios",falt:"Faltas",imp:"Impedimentos",def:"Defesas",pas:"Passes",pasc:"Passes certos",desarm:"Desarmes"})[k]+" "+v.join(" a ")).join(", ")}</p>`:html`<p class="note">Este texto não traz posse, finalizações nem xG. Se a página tiver a aba de estatísticas, abra, copie e cole também: o app junta no mesmo jogo.</p>`}
     ${evs.length?html`<h2>Lances (${evs.length})</h2><p class="note">A cópia não diz o time nem a cor do cartão. O app marcou os times que conseguiu descobrir. ${falta?html`<b>Faltam ${falta}: ao marcar um, o app marca os ligados a ele.</b>`:"Confira os cartões vermelhos."}</p>${evs.map(e=>html`<div key=${e.i} class=${"sof-e"+(e.s===null?" falta":"")}><span class="num">${e.min}'</span><${EvIc} t=${e.t}/><span class="sof-n"><b>${e.n}</b><small>${e.t==="S"?"no lugar de "+e.x:ehGol(e.t)&&e.x?"assistência de "+e.x:NOME_EV[e.t]}</small></span>
       ${["A","2A","V"].includes(e.t)?html`<select class="field" aria-label=${"Cartão de "+e.n+" aos "+e.min} value=${e.t} onChange=${x=>setCor({...cor,[e.i]:x.target.value})}><option value="A">Amarelo</option><option value="2A">2º amarelo</option><option value="V">Vermelho</option></select>`:null}
       ${e.s0!=null?html`<span class="sof-t">${e.s0===1?NC():d.adversario}</span>`:html`<span class="sof-b" role="radiogroup" aria-label=${"Time de "+e.n+" aos "+e.min}>${[[1,NC()],[0,d.adversario]].map(([v,l])=>html`<button key=${v} type="button" role="radio" aria-checked=${e.s===v?"true":"false"} class=${e.s===v?"on":""} onClick=${()=>setEsc(o=>{ const r={...o}; lado.grupo(e).forEach(k=>{ r[k]=v; }); return r; })}>${l}</button>`)}</span>`}</div>`)}`:null}
-    ${st.elenco.length&&nomes.length?html`<details class="sof-q"><summary>Quem é quem no elenco (${nomes.length})</summary><p class="note">O Sofascore usa nomes de registro. Ligue ao atleta certo uma vez, e o app lembra nos próximos jogos.</p>${nomes.map(([k,x])=>html`<label key=${k} class="sof-a"><span>${x}</span><select class="field" value=${ap[k]||""} onChange=${e=>setAp({...ap,[k]:e.target.value})}><option value="">Manter assim</option>${st.elenco.filter(a=>a.nome).map(a=>html`<option key=${a.id} value=${a.nome}>${a.nome}</option>`)}</select></label>`)}</details>`:null}
+    ${st.elenco.length&&nomes.length?html`<details class="sof-q"><summary>Quem é quem no elenco (${nomes.length})</summary><p class="note">O ${d.fonte||"Sofascore"} pode usar nomes diferentes. Ligue ao atleta certo uma vez, e o app lembra nos próximos jogos.</p>${nomes.map(([k,x])=>html`<label key=${k} class="sof-a"><span>${x}</span><select class="field" value=${ap[k]||""} onChange=${e=>setAp({...ap,[k]:e.target.value})}><option value="">Manter assim</option>${st.elenco.filter(a=>a.nome).map(a=>html`<option key=${a.id} value=${a.nome}>${a.nome}</option>`)}</select></label>`)}</details>`:null}
     <div class="imp-p"><button class="btn primary" disabled=${falta>0} onClick=${salvar}>${falta?`Faltam ${falta} lances`:"Salvar jogo"}</button><button class="btn" onClick=${voltar}>Voltar</button></div></div>`;
 }
 
+/* ---------- Partida copiada do Flashscore ou do oGol. Devolve o mesmo formato do leitor do Sofascore ---------- */
+const SITES_P=[["sofa","Sofascore",/sofascore\.com\//i],["flash","Flashscore",/flashscore\.[a-z.]+\//i],["ogol","oGol",/(ogol\.com\.br|zerozero\.pt|playmakerstats\.com)\//i]];
+/* "Santana G." vira o atleta do elenco quando só um combina */
+function nomeElenco(n_,el){ const t=normNome(n_).split(" ").filter(Boolean), ini=t.length>1&&t[t.length-1].length===1?t.pop():""; if(!t.length) return n_; const nome=a=>normNome(a.nome).split(" "), exato=el.find(a=>normNome(a.nome)===normNome(n_)); if(exato) return exato.nome; if(!ini) return n_; const l=el.filter(a=>{ const p=nome(a); return t.every(x=>p.includes(x))&&(p.length===t.length||p.some(x=>!t.includes(x)&&x[0]===ini)); }); return l.length===1?l[0].nome:n_; }
+function estatTexto(L,eCasa){ const st={}, num=x=>{ const s=String(x||"").trim(); return /^\d+([.,]\d+)?\s*%?(\s*\(\s*\d+\s*\/\s*\d+\s*\))?$/.test(s)?{v:Number(s.replace(",",".").match(/[\d.]+/)[0]),f:(s.match(/\((\d+)\s*\/\s*(\d+)/)||[]).slice(1).map(Number)}:null; }, par=(a,b)=>eCasa?[a,b]:[b,a];
+  L.forEach((x,i)=>{ const e=EST_SF.find(([k,r])=>!st[k]&&r.test(x)); if(!e) return; const a=num(L[i-1]), b=num(L[i+1]); if(!a||!b) return; if(e[0]==="pas"&&a.f.length&&b.f.length){ st.pas=par(a.f[1],b.f[1]); st.pasc=par(a.f[0],b.f[0]); return; } if(/%/.test(L[i-1])&&e[0]!=="posse"){ if(a.f.length&&b.f.length) st[e[0]]=par(a.f[0],b.f[0]); return; } st[e[0]]=par(a.v,b.v); }); return st; }
+const dataTexto = t => { let m=t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/); if(m) return m[0]; m=t.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/); return m&&+m[2]<13&&+m[1]<32?`${m[3]}-${dd2(m[2])}-${dd2(m[1])}`:""; };
+function lerFlash(txt,clube,elenco=[]){
+  const L=String(txt||"").replace(/\r|\u200b/g,"").replace(/[\u2013\u2014]/g,"-").replace(/\u00a0|\u202f/g," ").split("\n").map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+  let ip=-1, fp=-1, g=null; for(let i=0;i<L.length&&ip<0;i++){ const um=L[i].match(/^(\d{1,2})\s*-\s*(\d{1,2})$/); if(um&&/^(encerrado|ap[oó]s|finalizado|finished|after)/i.test(L[i+1]||"")){ ip=i; fp=i; g=[um[1],um[2]]; } else if(/^\d{1,2}$/.test(L[i])&&L[i+1]==="-"&&/^\d{1,2}$/.test(L[i+2]||"")&&/^(encerrado|ap[oó]s|finalizado|finished|after)/i.test(L[i+3]||"")){ ip=i; fp=i+2; g=[L[i],L[i+2]]; } }
+  if(ip<1||!/flashscore|nova janela|sum[aá]rio|detalhes do jogo|1[ºo°] tempo/i.test(txt)) return null; const antes=L.slice(Math.max(0,ip-8),ip), iD=antes.findIndex(x=>/^\d{1,2}\.\d{1,2}\.\d{4}/.test(x)); if(iD<0) return null; const data=dataTexto(antes[iD]), hora=(antes[iD].match(/\b\d{1,2}:\d{2}\b/)||[""])[0];
+  const casa=antes.slice(iD+1).filter(x=>!/adicionar|minhas equipes/i.test(x)).pop()||"", fora=L.slice(fp+2,fp+7).find(x=>!/\d|adicionar|minhas equipes|^[-(]/i.test(x))||""; if(!casa||!fora) return null;
+  const meu=x=>normNome(x)===normNome(clube)||tiraGen(x)===tiraGen(clube), eCasa=meu(casa); if(!eCasa&&!meu(fora)) return {outro:casa+" x "+fora};
+  const cab=L.slice(0,ip).reverse().find(x=>/ - (rodada|round|quartas|semi|final|oitavas|grupo|\d)/i.test(x))||"", c=compSF(cab), bruto=cab.split(" - ")[0].trim(); const fim=L.findIndex((x,i)=>i>fp+2&&/^(odds|estat[ií]sticas|detalhes do jogo|streaming dispon[ií]vel|publicidade)$/i.test(x)&&L.slice(fp+2,i).some(y=>/^\d{1,3}(\+\d{1,2})?['’′]$/.test(y)));
+  const ini=L.findIndex((x,i)=>i>fp&&/^1[ºo°]\s*tempo$/i.test(x)), ev=[]; let p=[0,0];
+  if(ini>0) for(let i=ini;i<(fim>0?fim:L.length);i++){ const m=L[i].match(/^(\d{1,3})(?:\+(\d{1,2}))?['’′]$/); if(!m) continue; const q=[]; let k=i+1; while(k<(fim>0?fim:L.length)&&!/^\d{1,3}(\+\d{1,2})?['’′]$/.test(L[k])&&!/^(\d[ºo°]\s*tempo|prorroga|p[eê]naltis)$/i.test(L[k])) q.push(L[k++]); i=k-1;
+    const pr=[], ns=q.join("\n").replace(/\(\s*([^()]*?)\s*\)/g,(_,x)=>{ pr.push(x.replace(/\s+/g," ").trim()); return "\n"; }).split("\n").map(x=>x.trim()).filter(x=>x&&!/^(les[aã]o|var)$/i.test(x)); const pl=ns.findIndex(x=>/^\d{1,2} - \d{1,2}$/.test(x)), min=m[1]+(m[2]?"+"+m[2]:""), P_=pr.join(" ");
+    if(/anulad|perdid|desperdi|n[aã]o marcad|fora do campo/i.test(P_)) continue; const nm=x=>nomeElenco(x,elenco);
+    if(pl>=0){ const s=ns.splice(pl,1)[0].split(" - ").map(Number); if(!ns.length) continue; const cs=s[0]>p[0]; p=s; const t=/contra/i.test(P_)?"GC":/p[eê]nalti/i.test(P_)?"GP":"G", as=t==="G"?pr.find(x=>!/cabe|falta|chute|gol/i.test(x)):""; ev.push({t,min,n:nm(ns[0]),x:as?nm(as):"",s:cs===eCasa?1:0}); }
+    else if(ns.length===2) ev.push({t:"S",min,n:nm(ns[0]),x:nm(ns[1])}); else if(ns.length===1&&pr.length) ev.push({t:"A",min,n:nm(ns[0]),x:""}); }
+  const am=new Set(); ev.forEach(e=>{ if(e.t!=="A") return; const k=normNome(e.n); if(am.has(k)) e.t="2A"; am.add(k); }); const dep=r=>{ const i=L.findIndex(x=>r.test(x)); return i<0?"":L[i].replace(r,"").trim()||L[i+1]||""; };
+  return {fonte:"Flashscore",data,hora,competicao:c.comp||bruto,fase:c.fase,rodada:c.rodada,mando:eCasa?"Casa":"Fora",adversario:eCasa?fora:casa,gp:eCasa?g[0]:g[1],gc:eCasa?g[1]:g[0],pen:"",estadio:dep(/^(est[aá]dio|local):\s*/i),arbitro:dep(/^[aá]rbitro:\s*/i).replace(/\s*\(.*$/,""),publico:dep(/^p[uú]blico:\s*/i).replace(/\D/g,""),ev,st:estatTexto(L,eCasa)}; }
+/* oGol e ZeroZero: placar, data e números quando estiverem no texto */
+function lerOgol(txt,clube,base){
+  const L=String(txt||"").replace(/\r/g,"").replace(/[\u2013\u2014]/g,"-").replace(/\u00a0/g," ").split(/\n|\t/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean), meu=x=>normNome(x)===normNome(clube)||tiraGen(x)===tiraGen(clube), adv=base&&base.adversario, ehA=x=>adv?normNome(x)===normNome(adv)||tiraGen(x)===tiraGen(adv):/[a-zà-ú]{3}/i.test(x)&&x.length<40; let r=null;
+  for(let i=0;i<L.length&&!r;i++){ let m=L[i].match(/^(.{3,40}?)\s+(\d{1,2})\s*[-x:]\s*(\d{1,2})\s+(.{3,40})$/); if(!m&&/^\d{1,2}\s*[-x]\s*\d{1,2}$/.test(L[i])&&L[i-1]&&L[i+1]){ const q=L[i].match(/\d+/g); m=[0,L[i-1],q[0],q[1],L[i+1]]; } if(!m) continue; const a=m[1].trim(), b=m[4].trim(); if(meu(a)&&ehA(b)) r={eCasa:true,adv:b,g:[m[2],m[3]]}; else if(meu(b)&&ehA(a)) r={eCasa:false,adv:a,g:[m[3],m[2]]}; }
+  if(!r) return null; const t=L.join("\n"), data=base&&base.data?base.data:dataTexto(t); if(!data) return null; const dep=k=>{ const i=L.findIndex(x=>k.test(x)); return i<0?"":L[i].replace(k,"").trim()||L[i+1]||""; };
+  return {fonte:"oGol",data,hora:(t.match(/\b([01]?\d|2[0-3]):[0-5]\d\b/)||[""])[0],competicao:(base&&base.competicao)||"",fase:"",rodada:"",mando:r.eCasa?"Casa":"Fora",adversario:adv||r.adv,gp:r.g[0],gc:r.g[1],pen:"",estadio:dep(/^est[aá]dio:?\s*/i),arbitro:dep(/^[aá]rbitro:?\s*/i),publico:(dep(/^(p[uú]blico|assist[eê]ncia|espectadores):?\s*/i).match(/^[\d. ]{2,9}$/)||[""])[0].replace(/\D/g,""),ev:[],st:estatTexto(L,r.eCasa)}; }
+const lerPartida = (t,clube,el,base) => { const fl=lerFlash(t,clube,el); if(fl) return fl; const a=lerSofa(t,clube); if(a) return a.outro?a:{fonte:"Sofascore",...a}; return (base?lerOgol(t,clube,base):null); };
+/* dentro de Editar partida: guarda os links e lê o texto copiado */
+function DadosPartida({st,f,setA,aoLer}){
+  const [txt,setTxt]=useState(""), [erro,setErro]=useState(""); const po=f.pos||{}, ruim=([k,,rx])=>po[k]&&!rx.test(po[k]), dif=(a,b)=>Math.abs(new Date(a+"T12:00")-new Date(b+"T12:00"))/864e5;
+  const ler=t=>{ setErro(""); if(EH_LINK(t)){ const s=SITES_P.find(x=>x[2].test(t)); if(s){ setA("pos",s[0],t.trim()); setTxt(""); setErro(`Guardei o link do ${s[1]}. Agora abra a página, copie tudo e cole aqui.`); } else setErro("Esse link não é do Sofascore, do Flashscore nem do oGol."); return; }
+    const novo=!f.id, d=lerPartida(t,NC(),st.elenco,{data:f.data,adversario:f.adversario,competicao:f.competicao}); if(!d){ setErro("Não achei o placar encerrado nesse texto. Abra a página do jogo, use Selecionar tudo e copie."); return; } if(d.outro){ setErro(`Este texto é de ${d.outro}, e você está no ${NC()}.`); return; }
+    if(!novo){ if(dif(d.data,f.data)>1.1){ setErro(`Este texto é do jogo de ${fmtD(d.data)}/${d.data.slice(0,4)} contra ${d.adversario}. Confira se copiou a partida certa.`); return; } d.data=f.data; } aoLer(d); };
+  const colar=async()=>{ let t=""; try{ t=await navigator.clipboard.readText(); }catch(e){ setErro("O navegador não liberou a colagem. Toque no campo e cole por ele."); return; } if(!t.trim()){ setErro("Não há texto copiado."); return; } setTxt(t.length>4000?t.slice(0,4000):t); ler(t); };
+  return html`<section class="dp"><b>Dados da partida</b><p class="note">Guarde o link do jogo e abra a página por ele. Para trazer placar, lances e estatísticas, copie a página inteira e cole aqui.</p>
+    <div class="dp-l">${SITES_P.map(s=>html`<div key=${s[0]}><label for=${"dp-"+s[0]}>${s[1]}</label><div class="dp-i"><input class="field" id=${"dp-"+s[0]} inputmode="url" placeholder="Cole o link" value=${po[s[0]]||""} onInput=${e=>setA("pos",s[0],e.target.value.trim())}/>${po[s[0]]&&!ruim(s)&&EH_LINK(po[s[0]])?html`<a class="btn" href=${po[s[0]]} target="_blank" rel="noopener">Abrir</a>`:null}</div>${ruim(s)?html`<small class="dp-e">Este link não é do ${s[1]}.</small>`:null}</div>`)}</div>
+    <label for="dp-t">Texto da página</label><textarea class="field" id="dp-t" rows="3" placeholder="Cole aqui o texto copiado do Sofascore, do Flashscore ou do oGol" value=${txt} onPaste=${e=>{ const t=e.clipboardData&&e.clipboardData.getData("text"); if(t&&t.length>200){ e.preventDefault(); setTxt(t.slice(0,4000)); ler(t); } }} onInput=${e=>setTxt(e.target.value)}></textarea>
+    ${erro?html`<p class="dp-e" role="alert">${erro}</p>`:null}<div class="dp-b"><button type="button" class="btn" onClick=${colar}>Colar e ler</button>${txt.trim()?html`<button type="button" class="btn" onClick=${()=>ler(txt)}>Ler o texto</button>`:null}</div></section>`;
+}
 /* ---------- Escudos do blog "Escudos de Futebol do Mundo", pela busca pública do Blogger ---------- */
 const BLOG_ESC = "https://escudosfutebolmundo.blogspot.com";
 /* O Blogger responde com um script. Ele roda numa moldura isolada, sem acesso ao app, e só devolve texto. */
@@ -3532,7 +3583,7 @@ function Cadastros({st,up,toast,user,sub,store,adm}){
           <td>${j.competicao}${j.fase?" · "+(FASE_JOGO[j.fase]||j.fase):""}</td><td class="note">${j.estadio||"—"}</td><td><span class="chip">${n_}</span></td>
           <td class="ro-hide"><button class="btn sm ghost" onClick=${()=>setForm(j)}>Editar</button></td></tr>`; })}
       </tbody></table></div>
-      ${form?html`<${FormPartida} st=${st} j=${form} fechar=${()=>setForm(null)} salvar=${x=>{ salvarPartida(up,x); setForm(null); toast("Partida salva"+(x.data===hoje()?" · já está no Ao Vivo":"")); }}/>`:null}
+      ${form?html`<${FormPartida} st=${st} up=${up} toast=${toast} j=${form} fechar=${()=>setForm(null)} salvar=${x=>{ salvarPartida(up,x); setForm(null); toast("Partida salva"+(x.data===hoje()?" · já está no Ao Vivo":"")); }}/>`:null}
     </div>`;
   }
   if(sub==="Anexo"){
@@ -3642,7 +3693,7 @@ function AnalisePre({st,up,toast}){
       ${adv.fortes||adv.fracos||adv.sistema?html`<div class="note">${adv.sistema?html`<b>Sistema:</b> ${adv.sistema} `:null}${adv.fortes?html`<br/><b>Fortes:</b> ${adv.fortes}`:null}${adv.fracos?html`<br/><b>Fracos:</b> ${adv.fracos}`:null}</div>`:null}
     </div>`}/>`; }}/>`}
     <${VideoModal} v=${vid} fechar=${()=>setVid(null)}/>
-    ${edit?html`<${FormPartida} st=${st} j=${edit} foco=${true} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
+    ${edit?html`<${FormPartida} st=${st} up=${up} toast=${toast} j=${edit} foco=${true} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
   </div>`;
 }
 function AnalisePos({st,up,toast}){
@@ -3656,7 +3707,7 @@ function AnalisePos({st,up,toast}){
         <button class="btn sm ghost ro-hide" onClick=${()=>setEdit(j)}>Editar</button></div>
       <${RelsJogo} st=${st} j=${j} setVid=${setVid}/></div>`}/>`; }}/>`}
     <${VideoModal} v=${vid} fechar=${()=>setVid(null)}/>
-    ${edit?html`<${FormPartida} st=${st} j=${edit} foco=${true} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
+    ${edit?html`<${FormPartida} st=${st} up=${up} toast=${toast} j=${edit} foco=${true} fechar=${()=>setEdit(null)} salvar=${x=>{ salvarPartida(up,x); setEdit(null); toast("Partida salva"); }}/>`:null}
   </div>`;
 }
 function BuscaInteligente({st,go}){
