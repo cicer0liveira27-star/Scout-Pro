@@ -887,6 +887,42 @@ details.card>summary::after{content:"Abrir";font-size:14px;font-weight:600;color
 body .cal-esc .esc-j .club{font-size:12px}
 @media (max-width:860px){.cal-d.cj{min-height:78px!important;padding:5px 2px 6px}.cal-d.cj .cal-n{align-self:flex-start;padding-left:4px}.cal-d.cj{display:flex;flex-direction:column}}
 @media (min-width:861px){.cal-d.cj{display:flex;flex-direction:column;min-height:104px}.cal-esc .esc-j,.cal-esc .esc-j img{width:38px;height:38px}}
+
+/* ---------- Entrada e cadastro ---------- */
+.ent{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,1fr);background:var(--panel)}
+.ent-a{position:relative;overflow:hidden;background:#0d3f4a;color:#fff;display:flex;align-items:flex-end;padding:48px}
+.com-clube .ent-a{background:var(--dest);color:var(--dest-fg)}
+.ent-campo{position:absolute;inset:0;width:100%;height:100%}
+.ent-passe{stroke-dasharray:1;stroke-dashoffset:0;animation:passe 1.5s .2s cubic-bezier(.5,0,.2,1) backwards}.ent-jog{transform-box:fill-box;transform-origin:center;animation:jog .35s var(--ease) backwards}
+@keyframes passe{from{stroke-dashoffset:1}}@keyframes jog{from{transform:scale(0)}}
+.ent-m{position:relative;display:flex;flex-direction:column;gap:18px;max-width:430px}
+.ent-m b{display:block;font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1.02}.ent-m b em{font-style:normal}.ent-m p{margin:10px 0 0;font-size:17px;line-height:1.5}
+.ent-logo .logo{width:60px;height:60px;display:block}.ent .ent-logo .logo rect:first-child{fill:#fff}.ent .ent-logo .logo rect:not(:first-child),.ent .ent-logo .logo circle{fill:#0d3f4a}.ent .ent-logo .logo path{stroke:#fff}
+.ent-esc{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:50%;padding:13px;box-sizing:border-box}
+.ent-b{display:grid;place-items:center;padding:40px max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 28px}
+.ent-c{width:min(400px,100%);display:flex;flex-direction:column;gap:12px}.ent-c h1{font-size:38px}
+.ent-p{margin:0 0 10px;font-size:15px;color:var(--mute);line-height:1.5}.ent-p.fim{margin:12px 0 0}
+.ent form{display:flex;flex-direction:column;gap:7px;background:none;border:0;padding:0;box-shadow:none}.ent form label{font-size:14px;font-weight:500;margin-top:7px}.ent .field{min-height:50px;font-size:16px;width:100%;box-sizing:border-box}
+.ent-ok{min-height:52px!important;justify-content:center;font-size:16px!important;margin-top:12px}
+.ent-conta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;border:1px solid var(--line2);font-size:16px;font-weight:600;background:var(--campo)}.ent-conta img{width:20px;height:20px;object-fit:contain}.ent-conta:hover{background:var(--panel2)}.ent-conta:focus-visible{outline:2px solid var(--marca);outline-offset:2px}.ent-conta:disabled{opacity:.6}
+body.t-black .ent-conta img.apple,body.t-dark .ent-conta img.apple{filter:none}
+.ent-ou{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);margin:6px 0 0}.ent-ou::before,.ent-ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.ent-s{position:relative}.ent-s .field{padding-right:88px}.ent-s button{all:unset;cursor:pointer;position:absolute;right:4px;top:3px;height:44px;padding:0 12px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--marca)}.ent-s button:focus-visible,.ent-lk:focus-visible{outline:2px solid var(--marca);border-radius:8px}
+.ent-lk{all:unset;cursor:pointer;color:var(--marca);font-weight:600;font-size:15px;padding:6px 0}.ent-lk.dir{align-self:flex-end;font-size:14px}.ent-okm{font-size:14px;color:var(--good)}.ent .err{font-size:14px;margin-top:4px}
+@media (max-width:860px){.ent{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ent-a{padding:calc(26px + env(safe-area-inset-top,0px)) 22px 30px;min-height:190px;align-items:flex-end}.ent-m{flex-direction:row;align-items:center;gap:16px}.ent-m b{font-size:30px}.ent-m p{font-size:15px;margin-top:5px}.ent-logo .logo{width:52px;height:52px}.ent-esc{width:72px;height:72px;padding:9px;flex:none}.ent-b{place-items:start center;padding-top:28px;border-radius:22px 22px 0 0;margin-top:-20px;background:var(--panel);position:relative}.ent-c h1{font-size:32px}}
+/* ---------- Boas-vindas ---------- */
+.bv{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:var(--dest,#0d3f4a);color:var(--dest-fg,#fff);animation:some .25s 1.5s forwards}.bv.quieto{background:var(--bg);color:var(--fg);animation:none}.bv.quieto b{font-size:20px!important}
+@keyframes some{to{opacity:0}}.bv-p{position:relative;width:164px;height:164px;perspective:800px}.bv-e{position:absolute;inset:0;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;animation:gira .75s var(--ease) both}.bv-e img{width:104px;height:104px;object-fit:contain}.bv-e i{position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:rgba(255,255,255,.75);transform:skewX(-18deg);animation:brilho .7s .65s ease-in-out both}
+.bv-o{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:onda 1s .6s ease-out both}@keyframes gira{from{opacity:0;transform:rotateY(-110deg) scale(.6)}}@keyframes brilho{to{left:130%}}@keyframes onda{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+.bv-t{text-align:center;display:flex;flex-direction:column;gap:8px;animation:sobe .5s .45s var(--ease) backwards}.bv-t span{font-size:15px}.bv-t b{font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:-.03em}
+/* ---------- Clubes e equipe ---------- */
+button.clube-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;height:44px;padding:0 14px 0 8px;font-size:14px;font-weight:600;border-radius:999px;background:var(--panel);border:1px solid var(--borda)}button.clube-t .seta{width:15px;height:15px;color:var(--mute)}button.clube-t:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.flut.tc{left:auto;right:max(24px,env(safe-area-inset-right,0px));transform-origin:80% 0}.tc .it img{width:30px;height:30px;object-fit:contain;flex:none}.tc .it.on img{background:#fff;border-radius:50%;padding:3px;box-sizing:border-box}.tc .btn{justify-content:center}
+.nc{width:min(620px,100%);max-height:calc(100dvh - 40px);overflow:auto;box-sizing:border-box;padding:24px!important}.nc h2{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}.nc-e{display:flex;align-items:center;gap:18px;margin:16px 0}.nc-e>button{all:unset;cursor:pointer;width:96px;height:96px;border-radius:50%;background:#fff;color:#333;display:grid;place-items:center;text-align:center;font-size:13px;border:1px solid var(--line2);flex:none;overflow:hidden}.nc-e>button:focus-visible{outline:2px solid var(--marca);outline-offset:3px}.nc-e img{width:68px;height:68px;object-fit:contain}.nc-c{display:flex;gap:6px}.nc-c i{width:30px;height:30px;border-radius:8px;border:1px solid var(--line2)}
+.eq-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}.eq-l>span:first-child{flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis}.eq-l small{display:block;font-size:13px;color:var(--mute)}
+@media (max-width:860px){.flut.tc{right:12px;top:calc(var(--topo) + 4px + env(safe-area-inset-top,0px));bottom:auto;transform-origin:70% 0}button.clube-t{padding:0 10px 0 8px}}
+.empty a{color:var(--marca);font-weight:600}.nc .note{margin:0}
+@media (max-width:860px){.ent-campo{opacity:.3}}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -907,8 +943,13 @@ const html = htm.bind(React.createElement);
 const CREST = "data:image/png;base64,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";
 /* Clube do usuário: o app não fica preso a um clube. Padrão Santa Cruz (2026); troca em Cadastro › Time › Meu clube */
 const CLUBE_PADRAO = {nome:"Santa Cruz",nomeCompleto:"Santa Cruz F.C.",sigla:"SC",cidade:"Recife",uf:"PE",escudo:"",cor:""};
+/* Clube aberto. Os dados que vêm no código (jogos, elenco e números de 2026) são do Santa Cruz e só valem nele. */
+const CLUBE_RAIZ = "santa-cruz";
+let CLUBE_ID = CLUBE_RAIZ, CLUBE_BASE = CLUBE_PADRAO;
+const raiz = () => CLUBE_ID===CLUBE_RAIZ;
+const definirClube = (id,c) => { CLUBE_ID=id; CLUBE_BASE=id===CLUBE_RAIZ?CLUBE_PADRAO:{nome:"",nomeCompleto:"",sigla:"",cidade:"",uf:"",escudo:"",cor:"",...(c||{})}; };
 let CLUBE_ATUAL = CLUBE_PADRAO;
-const clubeDoEstado = st => ({...CLUBE_PADRAO,...(((st||{}).config||{}).clube||{})});
+const clubeDoEstado = st => ({...CLUBE_BASE,...(((st||{}).config||{}).clube||{})});
 const clubeAtual = () => CLUBE_ATUAL;
 const NC = () => CLUBE_ATUAL.nome||"Meu clube";
 const SG = () => CLUBE_ATUAL.sigla||siglaDe(NC());
@@ -951,7 +992,7 @@ const EDIT = React.createContext(true);
 let _id = 0; const uid = p => (p||"id") + Date.now().toString(36) + (_id++).toString(36);
 const P = (nome,pos,nasc,alt,status) => ({id:uid("j"),nome,pos,nasc,alt,status,aproveitado:status!=="Emprestado",vinculo:status==="Emprestado"?"Emprestado":"Ativo",saude:"Liberado",dor:false,salario:"",contrato:"",minutos:"",jogos:"",gols:"",assist:"",nota:"",obs:""});
 
-function elencoPadrao(){ return [
+function elencoPadrao(){ return !raiz() ? [] : [
   P("Felipe Alves","GOL",1988,1.84,"Remanescente"),
   P("Gabriel Souza","GOL",2004,1.93,"Contratado"),
   P("Rokenedy","GOL",2002,1.86,"Remanescente"),
@@ -993,9 +1034,9 @@ function padrao(){
   const elenco = elencoPadrao();
   const decisoes = {};
   elenco.forEach(j=>{ decisoes[j.id] = j.status==="Emprestado" ? "Avaliar" : "Manter"; });
-  return {v:3, temporada:2026, elenco, bench:benchPadrao(), decisoes, alvos:[], comissao:[], orc2026:"", orc2027:"", comp2027:"Série C", incluirNeg:false,
+  return {v:3, temporada:2026, elenco, bench:benchPadrao(), decisoes, alvos:[], comissao:[], orc2026:"", orc2027:"", comp2027:raiz()?"Série C":"", incluirNeg:false,
     eventos:[], psr:[], pse:[], cmj:[], gps:[], atend:[], lesoes:[], sessoes:[], modelos:[], nutri:[], hidrat:[], planos:[],
-    tarefas:[], relatorios:[], adversarios:adversariosPadrao(), jogos:jogosPadrao(), arbitros:[], cartoes:[], metas:[], fin:[], sombra:{}, config:{limiteAmarelos:3, competicao:"Série C", advSeed:true, jogosSeed:true, statsSeed:true, wsSeed:true, sportySeed:true, sofaSeed:true, wsPacote:!!PACOTE(), wsPacoteVersao:(PACOTE()||{}).versao||0, live:{jogo:"",treino:"",banco:""}}, treinos:treinosPadrao(), arquivoJogos:arquivoPadrao(), relScout:[], scoutAtl:{},
+    tarefas:[], relatorios:[], adversarios:adversariosPadrao(), jogos:jogosPadrao(), arbitros:[], cartoes:[], metas:[], fin:[], sombra:{}, config:{limiteAmarelos:3, competicao:raiz()?"Série C":"", ...(raiz()?{}:{clube:{...CLUBE_BASE},corte2026:true}), advSeed:true, jogosSeed:true, statsSeed:true, wsSeed:true, sportySeed:true, sofaSeed:true, wsPacote:!!PACOTE(), wsPacoteVersao:(PACOTE()||{}).versao||0, live:{jogo:"",treino:"",banco:""}}, treinos:treinosPadrao(), arquivoJogos:arquivoPadrao(), relScout:[], scoutAtl:{},
     estadios:[], competicoes:[], pessoas:[], exAtletas:[], transmissoes:[], queixas:[], recovery:[], logins:[]};
 }
 const SAUDE = ["Liberado","Sob observação","Em transição","Não liberado"];
@@ -1031,8 +1072,10 @@ function porPos(lista, ano){
 /* ---------- Persistência: banco compartilhado (tempo real) com fallback local ---------- */
 const LS_KEY = "scoutpro.estado.v1";
 const ANO_INICIAL = 2026; // nada antes deste ano fica no app
-function lerLocal(){ try{ const s=localStorage.getItem(LS_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
-function gravarLocal(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch(e){} }
+function lerLocal(){ try{ const s=localStorage.getItem(chaveLocal()); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function gravarLocal(s){ try{ localStorage.setItem(chaveLocal(), JSON.stringify(s)); }catch(e){} }
+const chaveLocal = () => raiz() ? LS_KEY : LS_KEY+":"+CLUBE_ID;
+function limparLocal(){ try{ Object.keys(localStorage).filter(k=>k.startsWith(LS_KEY)).forEach(k=>localStorage.removeItem(k)); }catch(e){} }
 function migrar(s){
   const d=padrao(); if(!s||typeof s!=="object") return d;
   const o={...d, ...s};
@@ -1050,7 +1093,7 @@ function migrar(s){
   o.config.sportySeed=true;
   if(!(s.config&&s.config.sofaSeed)) o.jogos=(o.jogos||[]).map(migrarSofa);
   o.config.sofaSeed=true;
-  if(PACOTE()&&(!o.config.wsPacote||(o.config.wsPacoteVersao||1)<(PACOTE().versao||1))){ try{ Object.assign(o,aplicarPacote(o,PACOTE()).s); }catch(e){} }
+  if(raiz()&&PACOTE()&&(!o.config.wsPacote||(o.config.wsPacoteVersao||1)<(PACOTE().versao||1))){ try{ Object.assign(o,aplicarPacote(o,PACOTE()).s); }catch(e){} }
   // Corte 2026: registros de 2025 para trás saem do banco (uma vez) e o estudo 2023–2025 deixa de ser usado
   if(!o.config.corte2026){ Object.keys(o).forEach(k=>{ if(Array.isArray(o[k])) o[k]=o[k].filter(x=>!(x&&typeof x==="object"&&typeof x.data==="string"&&x.data&&x.data<ANO_INICIAL+"-01-01")); }); o.bench=[]; o.config.corte2026=true; }
   o.elenco=o.elenco.map(j=>({vinculo:j.status==="Emprestado"?"Emprestado":"Ativo", saude:"Liberado", dor:false, ...j}));
@@ -1075,72 +1118,101 @@ async function resolverLogin(ident){
 const comTempo = (p,ms) => Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error("tempo")),ms))]);
 const CHAVES = () => Object.keys(padrao());
 
+const DONO = "ciceroav@scoutpro.app";
+const ANTIGOS = ["phsouzaleao@scoutpro.app","teste@scoutpro.app"];
+const clubeLembrado = v => { try{ if(v===undefined) return localStorage.getItem("scoutpro.clube")||CLUBE_RAIZ; localStorage.setItem("scoutpro.clube",v); }catch(e){} return v||CLUBE_RAIZ; };
+const conviteDaUrl = () => { try{ return (new URLSearchParams(location.search).get("convite")||"").trim().toUpperCase(); }catch(e){ return ""; } };
+const novoCodigo = () => { const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789", b=crypto.getRandomValues(new Uint8Array(12)); return [...b].map(x=>a[x%a.length]).join(""); };
+const negado = e => /permission|denied/i.test(((e&&e.code)||"")+((e&&e.message)||""));
+/* Banco: cada clube tem a própria coleção. Trocar de clube fecha um e abre o outro; nunca mistura os dois. */
 function useStore(){
   const [state,setState] = useState(()=>migrar(lerLocal()));
   const stRef = useRef(state); stRef.current = state;
   const [sync,setSync] = useState("conectando");
   const [modo,setModo] = useState("conectando"); // nuvem | claude | local | offline
   const [user,setUser] = useState(null);
-  const fb = useRef(null), writer = useRef(null), pend = useRef(null), writing = useRef(false), timer = useRef(null);
+  const [clube,setClube] = useState(CLUBE_ID);        // clube aberto
+  const [pronto,setPronto] = useState(false);         // já leu o banco deste clube
+  const [clubes,setClubes] = useState(null);          // só o dono recebe a lista
+  const [ficha,setFicha] = useState(undefined);       // undefined: lendo · null: sem clube · {status,perfil,edita}
+  const [falta,setFalta] = useState(false);           // regras novas ainda não ativadas no banco
+  const fb = useRef(null), writer = useRef(null), pend = useRef(null), writing = useRef(null), timer = useRef(null), subs = useRef([]), subClube = useRef(null), prontoR = useRef(false), credPend = useRef(null);
   const cid = useRef(Math.random().toString(36).slice(2));
   const flush = useRef(null);
   flush.current = async () => {
-    if(writing.current || !pend.current || !writer.current) return;
-    const s = pend.current; pend.current = null; writing.current = true; setSync("salvando");
-    try{ await writer.current(s); setSync("online"); }
-    catch(e){ setSync(/grant|writer|denied|permission/i.test((e&&(e.code||e.message))||"") ? "leitura" : "erro"); }
-    writing.current = false;
-    if(pend.current) flush.current();
+    if(writing.current || !pend.current || !writer.current) return writing.current;
+    const s = pend.current, w = writer.current; pend.current = null; setSync("salvando");
+    const p = (async()=>{ try{ await w(s); setSync("online"); } catch(e){ setSync(negado(e)||/grant|writer/i.test((e&&e.message)||"") ? "leitura" : "erro"); } })();
+    writing.current = p; await p; writing.current = null;
+    if(pend.current) return flush.current();
   };
+  const esvaziar = async () => { clearTimeout(timer.current); if(writing.current) await writing.current; if(pend.current) await flush.current(); };
+  const meta = () => ({by:cid.current, at:new Date().toISOString()});
+  const colDados = id => { const {fsM,db}=fb.current; return id===CLUBE_RAIZ ? fsM.collection(db,"scoutpro_dados") : fsM.collection(db,"clubes",id,"dados"); };
+  const abrirClube = async (id, base) => {
+    const f = fb.current; if(!f) return; await esvaziar();
+    if(subClube.current){ subClube.current(); subClube.current=null; }
+    writer.current=null; pend.current=null; prontoR.current=false; setPronto(false); setSync("conectando");
+    definirClube(id, base); setClube(id);
+    const s0 = migrar(lerLocal()); stRef.current=s0; setState(s0);
+    const {fsM} = f, col = colDados(id), ultimo = {}; let primeira = true;
+    writer.current = async st => { const m=meta(); for(const k of CHAVES()){ const j=JSON.stringify(st[k]??null); if(ultimo[k]===j) continue; await fsM.setDoc(fsM.doc(col,k),{json:j,...m}); ultimo[k]=j; } };
+    subClube.current = fsM.onSnapshot(col, snap => {
+      if(CLUBE_ID!==id) return;
+      if(!primeira && (pend.current || writing.current)) return;
+      // a primeira leitura vale inteira, mesmo o que este aparelho gravou antes de trocar de clube
+      const inicial = primeira; primeira = false; let mudou = inicial; const novo = inicial ? {} : {...stRef.current};
+      snap.docs.forEach(d=>{ const v=d.data(); if(!v) return; ultimo[d.id]=v.json; if(!inicial&&v.by===cid.current) return; try{ novo[d.id]=JSON.parse(v.json); mudou=true; }catch(e){} });
+      if(mudou){ const s=migrar(snap.docs.length?novo:null); stRef.current=s; setState(s); gravarLocal(s);
+        if(id===CLUBE_RAIZ&&snap.docs.length&&!(novo.config&&novo.config.corte2026)){ pend.current=s; clearTimeout(timer.current); timer.current=setTimeout(()=>flush.current(),1500); } }
+      prontoR.current=true; setPronto(true); setSync("online");
+    }, e => { if(CLUBE_ID!==id) return; setSync(negado(e)?"leitura":"erro"); setPronto(true); });
+  };
+  const fechar = () => { subs.current.forEach(x=>x()); subs.current=[]; if(subClube.current){ subClube.current(); subClube.current=null; } writer.current=null; pend.current=null; clearTimeout(timer.current); prontoR.current=false; setPronto(false); setClubes(null); };
+  /* decide o que a conta pode abrir: dono escolhe, conta antiga fica no Santa Cruz, o resto só o clube da ficha */
+  const aoEntrar = async u => {
+    fechar(); setFalta(false);
+    if(!u){ setUser(null); setFicha(undefined); return; }
+    const {fsM,db}=fb.current, email=(u.email||"").toLowerCase(), dono=email===DONO, antigo=ANTIGOS.includes(email);
+    setUser({uid:u.uid,email,nick:email.endsWith(DOMINIO)?email.split("@")[0]:(email||u.uid),nome:u.displayName||"",dono,antigo,provedores:(u.providerData||[]).map(p=>p.providerId)});
+    if(dono){ setFicha({status:"ativo",perfil:"Administrador",edita:true}); let aberto=false;
+      const abrir=lista=>{ if(aberto) return; aberto=true; const q=clubeLembrado(), c=lista.find(x=>x.id===q); abrirClube(c?q:CLUBE_RAIZ,c); };
+      subs.current.push(fsM.onSnapshot(fsM.collection(db,"clubes"),s=>{ const l=s.docs.map(d=>({id:d.id,...d.data()})); if(!l.some(c=>c.id===CLUBE_RAIZ)) l.unshift({id:CLUBE_RAIZ,nome:CLUBE_PADRAO.nome,sigla:CLUBE_PADRAO.sigla,escudo:"",novo:true}); setClubes(l.sort((a,b)=>(b.id===CLUBE_RAIZ)-(a.id===CLUBE_RAIZ)||String(a.nome).localeCompare(b.nome))); abrir(l); },
+        e=>{ if(negado(e)) setFalta(true); setClubes([{id:CLUBE_RAIZ,nome:CLUBE_PADRAO.nome,sigla:CLUBE_PADRAO.sigla,escudo:""}]); abrir([]); }));
+      return; }
+    if(antigo){ setFicha({status:"ativo",perfil:null,edita:true}); abrirClube(CLUBE_RAIZ); return; }
+    setFicha(undefined);
+    let alvo=""; try{ const d=await fsM.getDoc(fsM.doc(db,"usuarios",u.uid)); alvo=d.exists()?d.data().clube:""; }catch(e){ if(negado(e)) setFalta(true); }
+    if(!alvo){ setFicha(null); return; }
+    seguirFicha(alvo,u.uid);
+  };
+  const seguirFicha = (id,uid) => { const {fsM,db}=fb.current; let aberto=false; subs.current.forEach(x=>x()); subs.current=[];
+    subs.current.push(fsM.onSnapshot(fsM.doc(db,"clubes",id,"membros",uid), async d=>{ const f=d.exists()?{...d.data(),clube:id}:null; setFicha(f);
+      if(f&&f.status==="ativo"){ if(!aberto){ aberto=true; let c=null; try{ const x=await fsM.getDoc(fsM.doc(db,"clubes",id)); c=x.exists()?x.data():null; }catch(e){} abrirClube(id,c); } }
+      else if(aberto){ aberto=false; if(subClube.current){ subClube.current(); subClube.current=null; } writer.current=null; pend.current=null; limparLocal(); setPronto(false); } }, ()=>setFicha(null))); };
   useEffect(()=>{
     let alive = true, unsub = null;
-    const meta = () => ({by:cid.current, at:new Date().toISOString()});
     (async()=>{
       const cfg = window.SCOUTPRO_FIREBASE;
       if(cfg && cfg.apiKey && cfg.projectId){
         try{
-          const [appM,authM,fsM] = await comTempo(Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-auth.js"),import(FBV+"firebase-firestore.js")]), 12000);
+          const [appM,authM,fsM] = window.SCOUTPRO_SDK || await comTempo(Promise.all([import(FBV+"firebase-app.js"),import(FBV+"firebase-auth.js"),import(FBV+"firebase-firestore.js")]), 12000);
           if(!alive) return;
           const app = appM.initializeApp(cfg), db = fsM.getFirestore(app);
           // Sessão guardada no aparelho (IndexedDB, com localStorage de reserva): só sai pelo botão Sair.
           let auth;
-          try{ auth = authM.initializeAuth(app, {persistence:[authM.indexedDBLocalPersistence, authM.browserLocalPersistence]}); }
+          try{ auth = authM.initializeAuth(app, {persistence:[authM.indexedDBLocalPersistence, authM.browserLocalPersistence], popupRedirectResolver:authM.browserPopupRedirectResolver}); }
           catch(e){ auth = authM.getAuth(app); try{ await authM.setPersistence(auth, authM.browserLocalPersistence); }catch(e2){} }
-          fb.current = {authM, auth};
-          const col = fsM.collection(db, "scoutpro_dados");
-          const ultimo = {}; let subs = [];
-          writer.current = async st => {
-            const m = meta();
-            for(const k of CHAVES()){
-              const j = JSON.stringify(st[k] ?? null);
-              if(ultimo[k] === j) continue;
-              await fsM.setDoc(fsM.doc(db, "scoutpro_dados", k), {json:j, ...m});
-              ultimo[k] = j;
-            }
-          };
-          authM.onAuthStateChanged(auth, u => {
-            subs.forEach(f=>f()); subs = [];
-            setUser(u ? {email:u.email, nick:(u.email||"").split("@")[0]} : null);
-            if(!u) return;
-            setSync("conectando");
-            subs.push(fsM.onSnapshot(col, snap => {
-              if(pend.current || writing.current) return;
-              let mudou = false; const base = stRef.current;
-              const novo = {...base};
-              snap.docs.forEach(d => { const v=d.data(); if(!v) return; ultimo[d.id]=v.json; if(v.by===cid.current) return; try{ novo[d.id]=JSON.parse(v.json); mudou=true; }catch(e){} });
-              if(mudou){ const s=migrar(novo); setState(s); gravarLocal(s);
-                // banco ainda sem o corte de 2026: grava a versão limpa para todos
-                if(!(novo.config&&novo.config.corte2026)){ pend.current=s; clearTimeout(timer.current); timer.current=setTimeout(()=>flush.current(),1500); } }
-              setSync("online");
-            }, e => setSync(/permission/i.test((e&&e.code)||"") ? "leitura" : "erro")));
-          });
+          fb.current = {authM, auth, fsM, db};
+          const parar = authM.onAuthStateChanged(auth, u=>{ if(!credPend.current) aoEntrar(u); });
           try{ await comTempo(auth.authStateReady(), 8000); }catch(e){}
           if(!alive) return;
           setModo("nuvem");
-          unsub = () => subs.forEach(f=>f());
+          unsub = () => { parar(); fechar(); };
           return;
         }catch(e){ console.warn("Firebase indisponível", e); if(alive){ setModo("offline"); setSync("erro"); } return; }
       }
+      setPronto(true); prontoR.current=true;
       let d = null;
       try{ d = window.claude && window.claude.use ? await window.claude.use("db") : null; }catch(e){ d = null; }
       if(!alive) return;
@@ -1159,16 +1231,21 @@ function useStore(){
     return ()=>{ alive=false; if(unsub) unsub(); };
   },[]);
   const update = useCallback(fn=>{
+    if(!prontoR.current) return; // nada é gravado antes de ler o banco do clube aberto
+    const id = CLUBE_ID;
     setState(prev=>{
+      if(CLUBE_ID!==id) return prev;
       const next = typeof fn==="function" ? fn(prev) : fn;
-      gravarLocal(next);
+      gravarLocal(next); stRef.current = next;
       if(writer.current){ pend.current = next; clearTimeout(timer.current); timer.current = setTimeout(()=>flush.current(), 600); }
       return next;
     });
   },[]);
+  const nuvem = () => { const f=fb.current; if(!f) throw {code:"sem-nuvem"}; return f; };
   const entrar = async (ident, senha) => {
-    const f=fb.current; if(!f) throw {code:"sem-nuvem"};
-    const nick = await resolverLogin(ident); if(!nick) throw {code:"usuario-desconhecido"};
+    const f=nuvem(); const t=String(ident||"").trim();
+    if(/@/.test(t)){ await f.authM.signInWithEmailAndPassword(f.auth, t.toLowerCase(), senha); return; }
+    const nick = await resolverLogin(t); if(!nick) throw {code:"usuario-desconhecido"};
     const email = nick+DOMINIO;
     try{ await f.authM.signInWithEmailAndPassword(f.auth, email, senha); }
     catch(e){
@@ -1181,37 +1258,143 @@ function useStore(){
       throw e;
     }
   };
-  const sair = async () => { const f=fb.current; if(f) await f.authM.signOut(f.auth); try{ localStorage.removeItem(LS_KEY); }catch(e){} setState(padrao()); };
-  const podeEditar = modo==="nuvem" ? (!!user && sync!=="leitura") : (modo!=="conectando" && sync!=="leitura");
+  const provedor = k => { const {authM}=nuvem(); if(k==="apple"){ const p=new authM.OAuthProvider("apple.com"); p.addScope("email"); p.addScope("name"); return p; } const p=new authM.GoogleAuthProvider(); p.setCustomParameters({prompt:"select_account"}); return p; };
+  const ultimaCred = useRef(null);
+  const entrarCom = async k => { const {authM,auth}=nuvem(); const r=await authM.signInWithPopup(auth,provedor(k)); ultimaCred.current=(k==="apple"?authM.OAuthProvider:authM.GoogleAuthProvider).credentialFromResult(r); };
+  const conectar = async k => { const {authM,auth}=nuvem(); await authM.linkWithPopup(auth.currentUser,provedor(k)); setUser(u=>({...u,provedores:auth.currentUser.providerData.map(p=>p.providerId)})); };
+  const cadastrar = async (nome,email,senha) => { const {authM,auth}=nuvem(); if(email.toLowerCase().endsWith(DOMINIO)) throw {code:"auth/invalid-email"};
+    credPend.current=true; let r; try{ r=await authM.createUserWithEmailAndPassword(auth,email.trim().toLowerCase(),senha); await authM.updateProfile(r.user,{displayName:nome.trim()}); } finally{ credPend.current=null; } await aoEntrar(r.user); };
+  /* entrou com Google ou Apple, mas já tinha login antigo: apaga a conta vazia e liga a entrada ao login antigo */
+  const vincularAntigo = async (ident,senha) => { const {authM,auth}=nuvem(), cred=ultimaCred.current, vazia=auth.currentUser; const nick=await resolverLogin(ident); if(!nick) throw {code:"usuario-desconhecido"}; if(!cred||!vazia) throw {code:"refazer"};
+    credPend.current=true; try{ await authM.signInWithEmailAndPassword(auth,nick+DOMINIO,senha); await authM.deleteUser(vazia); try{ await authM.linkWithCredential(auth.currentUser,cred); }catch(e){} } finally{ credPend.current=null; } await aoEntrar(auth.currentUser); };
+  const recuperar = async email => { const {authM,auth}=nuvem(); await authM.sendPasswordResetEmail(auth,email.trim().toLowerCase()); };
+  const verConvite = async cod => { const {fsM,db}=nuvem(); const d=await fsM.getDoc(fsM.doc(db,"convites",cod)); return d.exists()?{codigo:cod,...d.data()}:null; };
+  const pedirAcesso = async cod => { const {fsM,db,auth}=nuvem(); const c=await verConvite(cod); if(!c) throw {code:"convite"}; const u=auth.currentUser;
+    await fsM.setDoc(fsM.doc(db,"clubes",c.clube,"membros",u.uid),{nome:u.displayName||(u.email||"").split("@")[0],email:u.email,status:"pendente",perfil:"",edita:false,convite:cod,em:new Date().toISOString()});
+    await fsM.setDoc(fsM.doc(db,"usuarios",u.uid),{clube:c.clube}); seguirFicha(c.clube,u.uid); return c; };
+  const desistir = async () => { const {fsM,db,auth}=nuvem(), u=auth.currentUser; if(ficha&&ficha.clube) try{ await fsM.deleteDoc(fsM.doc(db,"clubes",ficha.clube,"membros",u.uid)); }catch(e){} try{ await fsM.deleteDoc(fsM.doc(db,"usuarios",u.uid)); }catch(e){} await aoEntrar(u); };
+  const trocarDeClube = async id => { if(id===CLUBE_ID) return; const c=(clubes||[]).find(x=>x.id===id); clubeLembrado(id); await abrirClube(id,c); };
+  const criarClube = async c => { const {fsM,db}=nuvem(); let id=normNome(c.nome).replace(/ /g,"-").slice(0,40)||"clube"; const usados=new Set((clubes||[]).map(x=>x.id)); let k=id,i=2; while(usados.has(k)) k=id+"-"+i++; id=k;
+    const d={nome:c.nome,nomeCompleto:c.nomeCompleto||"",sigla:c.sigla||siglaDe(c.nome),cidade:c.cidade||"",uf:c.uf||"",escudo:c.escudo||"",cor:""};
+    await fsM.setDoc(fsM.doc(db,"clubes",id),{...d,em:new Date().toISOString()}); clubeLembrado(id); await abrirClube(id,d); return id; };
+  const resumirClube = async c => { const {fsM,db}=nuvem(); await fsM.setDoc(fsM.doc(db,"clubes",CLUBE_ID),{nome:c.nome,nomeCompleto:c.nomeCompleto||"",sigla:c.sigla||"",cidade:c.cidade||"",uf:c.uf||"",escudo:c.escudo||"",cor:c.cor||""},{merge:true}); };
+  /* equipe do clube aberto: convite, pedidos e membros */
+  const equipe = useMemo(()=>({
+    ouvir:(id,cb,err)=>{ const {fsM,db}=nuvem(); const a=fsM.onSnapshot(fsM.collection(db,"clubes",id,"membros"),s=>cb({membros:s.docs.map(d=>({uid:d.id,...d.data()}))}),err), b=fsM.onSnapshot(fsM.doc(db,"clubes",id,"privado","convite"),d=>cb({codigo:d.exists()?d.data().codigo:""}),err); return ()=>{ a(); b(); }; },
+    convidar:async(id,c,velho)=>{ const {fsM,db}=nuvem(), cod=novoCodigo(); await fsM.setDoc(fsM.doc(db,"convites",cod),{clube:id,nome:c.nome,escudo:c.escudo||"",em:new Date().toISOString()}); await fsM.setDoc(fsM.doc(db,"clubes",id,"privado","convite"),{codigo:cod}); if(velho) try{ await fsM.deleteDoc(fsM.doc(db,"convites",velho)); }catch(e){} },
+    salvar:(id,uid,d)=>{ const {fsM,db}=nuvem(); return fsM.setDoc(fsM.doc(db,"clubes",id,"membros",uid),d,{merge:true}); },
+    remover:(id,uid)=>{ const {fsM,db}=nuvem(); return fsM.deleteDoc(fsM.doc(db,"clubes",id,"membros",uid)); },
+  }),[]);
+  const sair = async () => { const f=fb.current; await esvaziar(); fechar(); ultimaCred.current=null; if(f) await f.authM.signOut(f.auth); limparLocal(); definirClube(CLUBE_RAIZ); setState(migrar(null)); };
+  const podeEditar = modo==="nuvem" ? (!!user && pronto && sync!=="leitura" && !!(ficha&&ficha.edita)) : (modo!=="conectando" && sync!=="leitura");
   const trocarSenha = async (atual, nova) => {
     const f=fb.current; const u=f&&f.auth.currentUser; if(!u) throw {code:"sem-nuvem"};
     const cred=f.authM.EmailAuthProvider.credential(u.email, atual);
     await f.authM.reauthenticateWithCredential(u, cred);
     await f.authM.updatePassword(u, nova);
   };
-  return {state, update, sync, modo, user, entrar, sair, podeEditar, trocarSenha};
+  return {state, update, sync, modo, user, entrar, sair, podeEditar, trocarSenha, clube, pronto, clubes, ficha, falta, entrarCom, conectar, cadastrar, vincularAntigo, temCred:()=>!!ultimaCred.current, recuperar, verConvite, pedirAcesso, desistir, trocarDeClube, criarClube, resumirClube, equipe};
 }
 
-function TelaLogin({entrar, modo}){
-  const [id,setId]=useState(""); const [senha,setSenha]=useState(""); const [ver,setVer]=useState(false); const [erro,setErro]=useState(""); const [busy,setBusy]=useState(false);
-  const enviar=async e=>{ e.preventDefault(); setBusy(true); setErro("");
-    try{ await entrar(id,senha); }
-    catch(err){ const c=(err&&err.code)||""; setErro(c==="usuario-desconhecido"?"Usuário não encontrado. Use seu apelido ou CPF.":/invalid|wrong|credential|not-found/.test(c)?"Usuário ou senha incorretos.":/too-many/.test(c)?"Muitas tentativas. Aguarde alguns minutos.":/network/.test(c)?"Sem conexão. Verifique a internet.":"Não foi possível entrar ("+(c||"erro")+")."); }
-    setBusy(false); };
-  return html`<div class="gate"><div class="gate-box">
-    <div class="gate-brand">${LOGO}<div><b>Scout<em>Pro</em></b></div></div>
-    ${modo==="offline"?html`<div class="alert bad"><div><b>Sem conexão com o banco</b><span>Verifique a internet e recarregue a página.</span></div></div>`:
-    html`${modo==="conectando"?html`<p class="note" style=${{textAlign:"center"}}>Abrindo sua sessão…</p>`:html`<form onSubmit=${enviar} method="post" action="#">
-      <label for="login-id">Apelido ou CPF</label>
-      <input class="field" id="login-id" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required value=${id} onInput=${e=>setId(e.target.value)}/>
-      <label for="login-senha">Senha</label>
-      <div style=${{position:"relative"}}><input class="field" id="login-senha" name="password" type=${ver?"text":"password"} autocomplete="current-password" required value=${senha} onInput=${e=>setSenha(e.target.value)} style=${{paddingRight:"64px"}}/>
-        <button type="button" class="btn sm ghost" style=${{position:"absolute",right:"4px",top:"50%",transform:"translateY(-50%)",border:0}} onClick=${()=>setVer(!ver)}>${ver?"Ocultar":"Mostrar"}</button></div>
-      ${erro?html`<div class="err" role="alert">${erro}</div>`:null}
-      <button class="btn primary" type="submit" disabled=${busy||modo!=="nuvem"} style=${{justifyContent:"center",padding:"11px"}}>${modo!=="nuvem"?"Conectando…":busy?"Entrando…":"Entrar"}</button>
-    </form>`}`}
-  </div></div>`;
+/* Entradas ligadas no banco: pergunta ao Firebase, para não mostrar botão que não funciona */
+async function entradasAtivas(){
+  const k=(window.SCOUTPRO_FIREBASE||{}).apiKey, r={google:true,apple:false}; if(!k) return r;
+  const ver=async p=>{ try{ const x=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key="+k,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({providerId:p,continueUri:location.origin+location.pathname})}); return x.ok; }catch(e){ return null; } };
+  const [g,a]=await Promise.all([ver("google.com"),ver("apple.com")]); return {google:g!==false,apple:a===true};
 }
+const ERRO_ENTRADA = c => c==="usuario-desconhecido"?"Usuário não encontrado. Use seu e-mail, apelido ou CPF.":/popup-closed|cancelled/.test(c)?"":/popup-blocked/.test(c)?"O navegador bloqueou a janela de entrada. Libere pop-ups para este site e tente de novo.":/operation-not-allowed/.test(c)?"Esta forma de entrada ainda não foi ligada no banco.":/unauthorized-domain/.test(c)?"Este endereço ainda não está autorizado no banco.":/email-already-in-use/.test(c)?"Já existe uma conta com este e-mail. Use Entrar.":/account-exists/.test(c)?"Este e-mail já entra de outra forma. Use a entrada que você usou antes.":/weak-password/.test(c)?"A senha precisa de pelo menos 8 caracteres.":/invalid-email/.test(c)?"Confira o e-mail digitado.":/credential-already-in-use/.test(c)?"Essa conta já está ligada a outro usuário do Scout Pro.":/too-many/.test(c)?"Muitas tentativas. Aguarde alguns minutos.":/network/.test(c)?"Sem conexão. Verifique a internet.":/invalid|wrong|credential|not-found/.test(c)?"Usuário ou senha incorretos.":"Não foi possível entrar ("+(c||"erro")+").";
+/* Campo de futebol com uma jogada sendo desenhada: passes em sequência até o gol */
+function CampoEntrada(){
+  const J=[[72,300],[170,392],[262,296],[330,168],[462,118],[516,262]], R=[[160,236],[160,330],[186,150],[268,206],[352,392]];
+  return html`<svg class="ent-campo" viewBox="0 0 640 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity=".32"><rect x="20" y="30" width="600" height="540"/><path d="M320 30v540"/><circle cx="320" cy="300" r="74"/><path d="M20 160h104v280H20M20 235h40v130H20M620 160H516v280h104M620 235h-40v130h40"/><path d="M124 252a60 60 0 0 1 0 96M516 252a60 60 0 0 0 0 96"/></g>
+    <polyline class="ent-passe" pathLength="1" points=${[...J,[612,292]].map(p=>p.join(",")).join(" ")} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    ${R.map((p,i)=>html`<circle key=${"r"+i} cx=${p[0]} cy=${p[1]} r="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/>`)}
+    ${J.map((p,i)=>html`<circle key=${i} class="ent-jog" style=${{animationDelay:.15+i*.16+"s"}} cx=${p[0]} cy=${p[1]} r="12" fill="currentColor"/>`)}<circle class="ent-jog" style=${{animationDelay:"1.4s"}} cx="612" cy="292" r="7" fill="currentColor"/></svg>`;
+}
+function Casca({children,convite,sub}){
+  return html`<div class="ent"><section class="ent-a"><${CampoEntrada}/><div class="ent-m">${convite&&convite.escudo?html`<img class="ent-esc" src=${convite.escudo} alt=""/>`:html`<span class="ent-logo">${LOGO}</span>`}<div><b>${convite?convite.nome:html`Scout<em>Pro</em>`}</b><p>${sub||(convite?"convidou você para o Scout Pro":"Jogos, elenco, mercado e fisioterapia do seu clube no mesmo lugar.")}</p></div></div></section><section class="ent-b"><div class="ent-c">${children}</div></section></div>`;
+}
+const BotaoConta = ({k,on,dis}) => html`<button type="button" class="ent-conta" disabled=${dis} onClick=${on}><img src=${"https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/"+(k==="apple"?"apple.png":"google.svg")} class=${k} alt="" onError=${e=>e.currentTarget.remove()}/>Continuar com ${k==="apple"?"Apple":"Google"}</button>`;
+function CampoSenha({id,v,set,novo}){ const [ver,setVer]=useState(false); return html`<div class="ent-s"><input class="field" id=${id} type=${ver?"text":"password"} autocomplete=${novo?"new-password":"current-password"} required minLength=${novo?8:null} value=${v} onInput=${e=>set(e.target.value)}/><button type="button" onClick=${()=>setVer(!ver)} aria-label=${ver?"Ocultar a senha":"Mostrar a senha"}>${ver?"Ocultar":"Mostrar"}</button></div>`; }
+function TelaLogin({store}){
+  const {modo,falta}=store; const [aba,setAba]=useState(conviteDaUrl()?"criar":"entrar"); const [f,setF]=useState({id:"",s:"",nome:"",email:""}); const [erro,setErro]=useState(""); const [ok,setOk]=useState(""); const [busy,setBusy]=useState(false); const [at,setAt]=useState({google:true,apple:false}); const [conv,setConv]=useState(null);
+  useEffect(()=>{ let v=true; entradasAtivas().then(x=>v&&setAt(x)); return ()=>{ v=false; }; },[]);
+  useEffect(()=>{ const c=conviteDaUrl(); if(modo!=="nuvem"||!c) return; store.verConvite(c).then(x=>x?setConv(x):setErro("Este convite não vale mais. Peça um link novo ao administrador do clube.")).catch(()=>{}); },[modo]);
+  const rodar=async fn=>{ setBusy(true); setErro(""); setOk(""); try{ await fn(); }catch(e){ const c=(e&&e.code)||""; setErro(ERRO_ENTRADA(c)); } setBusy(false); };
+  const s=(k)=>v=>setF(x=>({...x,[k]:v}));
+  const esqueci=()=>{ if(!/@/.test(f.id)){ setErro("Digite seu e-mail no campo acima para receber o link. Quem entra com apelido ou CPF pede a troca ao administrador."); return; } rodar(async()=>{ await store.recuperar(f.id); setOk("Se este e-mail tem conta, o link para criar outra senha já foi enviado."); }); };
+  if(modo==="offline") return html`<${Casca}><h1>Sem conexão</h1><p class="ent-p">O app não conseguiu falar com o banco. Confira a internet e tente de novo.</p><button class="btn primary ent-ok" onClick=${()=>location.reload()}>Tentar de novo</button><//>`;
+  if(modo!=="nuvem") return html`<${Casca}><p class="ent-p" role="status">Abrindo sua sessão…</p><//>`;
+  return html`<${Casca} convite=${conv}>
+    <h1>${aba==="entrar"?"Entrar":"Criar conta"}</h1><p class="ent-p">${aba==="entrar"?"Abra o clube em que você trabalha.":conv?`Depois de criar a conta, o administrador do ${conv.nome} aprova o seu acesso.`:"Você vai precisar do convite do seu clube para entrar."}</p>
+    ${at.google?html`<${BotaoConta} k="google" dis=${busy} on=${()=>rodar(()=>store.entrarCom("google"))}/>`:null}${at.apple?html`<${BotaoConta} k="apple" dis=${busy} on=${()=>rodar(()=>store.entrarCom("apple"))}/>`:null}
+    ${at.google||at.apple?html`<div class="ent-ou"><span>ou com senha</span></div>`:null}
+    ${aba==="entrar"?html`<form onSubmit=${e=>{ e.preventDefault(); rodar(()=>store.entrar(f.id,f.s)); }}>
+      <label for="login-id">E-mail, apelido ou CPF</label><input class="field" id="login-id" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required value=${f.id} onInput=${e=>s("id")(e.target.value)}/>
+      <label for="login-senha">Senha</label><${CampoSenha} id="login-senha" v=${f.s} set=${s("s")}/><button type="button" class="ent-lk dir" onClick=${esqueci}>Esqueci minha senha</button>
+      ${erro?html`<div class="err" role="alert">${erro}</div>`:null}${ok?html`<div class="ent-okm" role="status">${ok}</div>`:null}<button class="btn primary ent-ok" type="submit" disabled=${busy}>${busy?"Entrando…":"Entrar"}</button></form>`
+    :html`<form onSubmit=${e=>{ e.preventDefault(); rodar(()=>store.cadastrar(f.nome,f.email,f.s)); }}>
+      <label for="cr-nome">Nome</label><input class="field" id="cr-nome" autocomplete="name" required value=${f.nome} onInput=${e=>s("nome")(e.target.value)}/>
+      <label for="cr-email">E-mail</label><input class="field" id="cr-email" type="email" autocomplete="email" required value=${f.email} onInput=${e=>s("email")(e.target.value)}/>
+      <label for="cr-senha">Senha, com 8 caracteres ou mais</label><${CampoSenha} id="cr-senha" v=${f.s} set=${s("s")} novo=${true}/>
+      ${erro?html`<div class="err" role="alert">${erro}</div>`:null}<button class="btn primary ent-ok" type="submit" disabled=${busy}>${busy?"Criando…":"Criar conta"}</button></form>`}
+    <p class="ent-p fim">${aba==="entrar"?"Ainda não tem conta? ":"Já tem conta? "}<button type="button" class="ent-lk" onClick=${()=>{ setAba(aba==="entrar"?"criar":"entrar"); setErro(""); setOk(""); }}>${aba==="entrar"?"Criar conta":"Entrar"}</button></p><//>`;
+}
+/* Conta criada, mas sem clube: usa o convite, ou liga ao login antigo */
+function TelaSemClube({store}){
+  const {ficha,user,falta}=store; const [cod,setCod]=useState(conviteDaUrl()); const [conv,setConv]=useState(null); const [erro,setErro]=useState(""); const [busy,setBusy]=useState(false); const [ant,setAnt]=useState(false); const [f,setF]=useState({id:"",s:""}); const auto=useRef(false);
+  const rodar=async fn=>{ setBusy(true); setErro(""); try{ await fn(); }catch(e){ const c=(e&&e.code)||""; setErro(c==="convite"?"Código não encontrado. Confira com o administrador do clube.":c==="refazer"?"Saia, entre de novo com Google ou Apple e repita este passo.":negado(e)?"O banco recusou o pedido. O administrador precisa concluir a ativação dos clubes.":ERRO_ENTRADA(c)); } setBusy(false); };
+  useEffect(()=>{ const c=conviteDaUrl(); if(ficha!==null||!c||auto.current) return; auto.current=true; rodar(async()=>setConv(await store.verConvite(c))); },[ficha]);
+  const sair=html`<p class="ent-p fim">Conectado como ${user.email}. <button type="button" class="ent-lk" onClick=${()=>store.sair()}>Sair</button></p>`;
+  if(ficha===undefined) return html`<${Casca}><p class="ent-p" role="status">Procurando o seu clube…</p><//>`;
+  if(ficha&&ficha.status==="pendente") return html`<${Casca}><h1>Pedido enviado</h1><p class="ent-p">Falta o administrador do clube aprovar. Quando ele aprovar, o app abre sozinho nesta tela.</p><button class="btn ent-ok" disabled=${busy} onClick=${()=>rodar(()=>store.desistir())}>Cancelar o pedido</button>${erro?html`<div class="err" role="alert">${erro}</div>`:null}${sair}<//>`;
+  return html`<${Casca} convite=${conv}>${ant?html`<h1>Ligar ao login antigo</h1><p class="ent-p">Digite o apelido ou CPF e a senha que você já usa. Depois disso, esta entrada abre direto a sua conta.</p>
+      <form onSubmit=${e=>{ e.preventDefault(); rodar(()=>store.vincularAntigo(f.id,f.s)); }}><label for="va-id">Apelido ou CPF</label><input class="field" id="va-id" autocapitalize="none" required value=${f.id} onInput=${e=>setF({...f,id:e.target.value})}/><label for="va-s">Senha</label><${CampoSenha} id="va-s" v=${f.s} set=${v=>setF({...f,s:v})}/>${erro?html`<div class="err" role="alert">${erro}</div>`:null}<button class="btn primary ent-ok" disabled=${busy}>${busy?"Ligando…":"Ligar as contas"}</button></form><p class="ent-p fim"><button type="button" class="ent-lk" onClick=${()=>{ setAnt(false); setErro(""); }}>Voltar</button></p>`
+    :html`<h1>${conv?"Pedir acesso":"Qual é o seu clube?"}</h1><p class="ent-p">${conv?`Você vai pedir para entrar na equipe do ${conv.nome}.`:"Cole o código do convite que o administrador do clube enviou."}</p>
+      <form onSubmit=${e=>{ e.preventDefault(); rodar(()=>store.pedirAcesso(cod.trim().toUpperCase())); }}>${conv?null:html`<label for="sc-cod">Código do convite</label><input class="field" id="sc-cod" autocapitalize="characters" autocomplete="off" required value=${cod} onInput=${e=>setCod(e.target.value)}/>`}${erro?html`<div class="err" role="alert">${erro}</div>`:null}<button class="btn primary ent-ok" disabled=${busy}>${busy?"Enviando…":"Pedir acesso"}</button></form>
+      ${store.temCred()?html`<p class="ent-p fim">Já entrava com apelido ou CPF? <button type="button" class="ent-lk" onClick=${()=>{ setAnt(true); setErro(""); }}>Ligar ao login antigo</button></p>`:null}${sair}`}<//>`;
+}
+/* Boas-vindas: o escudo gira, passa um brilho e aparece o nome. Uma vez por entrada. */
+function BoasVindas({nome,fim}){ const r=useRef(fim); r.current=fim; useEffect(()=>{ const t=setTimeout(()=>r.current(),semMov()?500:1700); return ()=>clearTimeout(t); },[]);
+  return html`<div class="bv" role="status"><div class="bv-p"><i class="bv-o"></i><div class="bv-e"><img src=${CRESTC()} alt=""/><i></i></div></div><div class="bv-t"><span>${NC()}</span><b>${nome?`Boas-vindas, ${nome}`:"Boas-vindas"}</b></div></div>`; }
+
+/* Trocar de clube: só o dono vê */
+function TrocaClube({store,fechar,novo}){
+  const ref=useRef(null); useEffect(()=>{ const b=ref.current&&ref.current.querySelector("button"); if(b) b.focus(); const k=e=>e.key==="Escape"&&fechar(); addEventListener("keydown",k); return ()=>removeEventListener("keydown",k); },[]);
+  return html`<div class="flut-fora" onClick=${fechar}></div><div class="flut tc" ref=${ref} role="dialog" aria-label="Trocar de clube"><div class="flut-l">${(store.clubes||[]).map(c=>html`<button key=${c.id} type="button" class=${"it"+(c.id===store.clube?" on":"")} aria-current=${c.id===store.clube?"true":null} onClick=${()=>{ fechar(); store.trocarDeClube(c.id); }}><img src=${crestDe(c)} alt=""/><span>${c.nome}</span></button>`)}</div>
+    <div class="flut-p">${store.falta?html`<p class="note" style=${{margin:0}}>Para ter mais de um clube, falta ativar as regras novas no banco (Firebase).</p>`:html`<button type="button" class="btn" onClick=${()=>{ fechar(); novo(); }}>${I.plus}Adicionar clube</button>`}<a class="btn sm ghost" href="#cad-time" onClick=${fechar}>Editar este clube</a></div></div>`;
+}
+function NovoClube({store,fechar,toast}){
+  const [f,setF]=useState({nome:"",nomeCompleto:"",sigla:"",cidade:"",uf:"",escudo:""}); const [busy,setBusy]=useState(false); const [erro,setErro]=useState(""); const [pal,setPal]=useState(null); const ref=useRef();
+  const cat=clubeDe(f.nome), src=f.escudo||(f.nome?crestDe({nome:f.nome,sigla:f.sigla}):"");
+  useEffect(()=>{ let v=true; if(!f.nome&&!f.escudo){ setPal(null); return; } const t=setTimeout(()=>coresDoClube(f.nome,src).then(p=>v&&setPal(p)),250); return ()=>{ v=false; clearTimeout(t); }; },[src]);
+  const pick=async e=>{ const a=e.target.files&&e.target.files[0]; e.target.value=""; if(!a) return; try{ const img=await lerEscudo(a); setF(x=>({...x,escudo:img})); }catch(x){ setErro("Não deu para ler essa imagem. Use PNG, JPG ou SVG."); } };
+  const salvar=async e=>{ e.preventDefault(); const nome=cat?cat[1]:f.nome.trim(); if(!nome) return; if((store.clubes||[]).some(c=>normNome(c.nome)===normNome(nome))){ setErro("Este clube já está na sua lista."); return; } setBusy(true); setErro(""); try{ await store.criarClube({...f,nome,sigla:(f.sigla||siglaDe(nome)).toUpperCase()}); toast(nome+" criado"); fechar(); location.hash="inicio"; }catch(x){ setErro(negado(x)?"O banco recusou. Ative as regras novas no Firebase e tente de novo.":"Não foi possível criar o clube. Tente de novo."); setBusy(false); } };
+  const c=(k,l,p)=>html`<${Campo_} l=${l}><input class="field" id=${"nc-"+k} value=${f[k]} onInput=${e=>setF({...f,[k]:e.target.value})} ...${p||{}}/><//>`;
+  return html`<div class="modal" onClick=${e=>e.target===e.currentTarget&&fechar()}><form class="nc" onSubmit=${salvar} role="dialog" aria-label="Adicionar clube"><h2>Adicionar clube</h2><p class="note">Ele começa vazio. O clube que está aberto agora não muda.</p>
+    <div class="nc-e"><button type="button" onClick=${()=>ref.current.click()} aria-label="Enviar escudo">${src?html`<img src=${src} alt=""/>`:html`<span>Enviar escudo</span>`}</button><input type="file" accept="image/*" hidden ref=${ref} onChange=${pick}/><div>${pal?html`<span class="nc-c">${pal.map(x=>html`<i key=${x} style=${{background:x}}></i>`)}</span><p class="note">O app vai usar estas cores.</p>`:html`<p class="note">Toque para enviar o escudo. As cores do app saem dele.</p>`}</div></div>
+    <div class="rs-grid">${c("nome","Nome popular",{list:"nc-l",required:true,autocomplete:"off"})}${c("nomeCompleto","Nome completo")}${c("sigla","Sigla",{maxLength:4,placeholder:f.nome?siglaDe(f.nome):""})}${c("cidade","Cidade")}<${Campo_} l="Estado"><select class="field" id="nc-uf" value=${f.uf} onChange=${e=>setF({...f,uf:e.target.value})}><option value="">—</option>${UFS.map(u=>html`<option key=${u}>${u}</option>`)}</select><//></div><datalist id="nc-l">${CLUBES.map(x=>html`<option key=${x[1]} value=${x[1]}/>`)}</datalist>
+    ${erro?html`<div class="err" role="alert">${erro}</div>`:null}<div class="cor-lin" style=${{marginTop:"12px"}}><button class="btn primary" disabled=${busy}>${busy?"Criando…":"Criar clube"}</button><button type="button" class="btn" onClick=${fechar}>Cancelar</button></div></form></div>`;
+}
+/* Equipe: convite, pedidos e quem tem acesso a este clube */
+function Equipe({st,store,toast}){
+  const id=store.clube; const [d,setD]=useState({membros:[],codigo:null}); const [falta,setFalta]=useState(false); const [esc,setEsc]=useState({}); const perfis=perfisDe(st), nomes=Object.keys(perfis);
+  useEffect(()=>{ setD({membros:[],codigo:null}); setFalta(false); try{ return store.equipe.ouvir(id,x=>setD(o=>({...o,...x})),()=>setFalta(true)); }catch(e){ setFalta(true); } },[id]);
+  const fazer=(p,ok)=>p.then(()=>ok&&toast(ok)).catch(()=>toast("O banco recusou. Tente de novo."));
+  if(falta) return html`<div class="card"><div class="card-h"><div><h2>Equipe do ${NC()}</h2></div></div><p class="note" style=${{margin:0}}>Os convites aparecem aqui depois que as regras novas forem ativadas no banco (Firebase).</p></div>`;
+  const link=d.codigo?location.origin+location.pathname+"?convite="+d.codigo:""; const pend=d.membros.filter(m=>m.status==="pendente"), at=d.membros.filter(m=>m.status==="ativo");
+  const copiar=async()=>{ try{ await navigator.clipboard.writeText(link); toast("Link copiado"); }catch(e){ toast("Selecione o link e copie"); } };
+  const sel=(v,on,uid)=>html`<select class="field" aria-label="Perfil" id=${"eq-"+uid} style=${{width:"auto"}} value=${v} onChange=${e=>on(e.target.value)}>${nomes.map(p=>html`<option key=${p}>${p}</option>`)}</select>`;
+  return html`<div class="card"><div class="card-h"><div><h2>Equipe do ${NC()}</h2><p>Quem entra por este convite só enxerga o ${NC()}, e só depois da sua aprovação</p></div></div>
+    ${d.codigo===null?html`<p class="note">Carregando…</p>`:link?html`<div class="cor-lin"><input class="field" readonly aria-label="Link do convite" id="eq-link" value=${link} onFocus=${e=>e.target.select()} style=${{flex:"1 1 240px"}}/><button class="btn primary" onClick=${copiar}>Copiar link</button><button class="btn" onClick=${()=>fazer(store.equipe.convidar(id,{nome:NC(),escudo:CRESTC().length<60000?CRESTC():""},d.codigo),"Link novo criado. O anterior parou de valer")}>Trocar o link</button></div>`:html`<button class="btn primary" onClick=${()=>fazer(store.equipe.convidar(id,{nome:NC(),escudo:CRESTC().length<60000?CRESTC():""}),"Convite criado")}>${I.plus}Criar convite</button>`}
+    ${pend.length?html`<h2 style=${{margin:"22px 0 4px",fontSize:"15px"}}>Pedidos de acesso (${pend.length})</h2>${pend.map(m=>{ const p=esc[m.uid]||"Comissão Técnica"; return html`<div key=${m.uid} class="eq-l"><span><b>${m.nome}</b><small>${m.email}</small></span>${sel(p,v=>setEsc({...esc,[m.uid]:v}),m.uid)}<button class="btn sm primary" onClick=${()=>fazer(store.equipe.salvar(id,m.uid,{status:"ativo",perfil:p,edita:!!perfis[p].edita}),m.nome+" aprovado")}>Aprovar</button><button class="btn sm" onClick=${()=>fazer(store.equipe.remover(id,m.uid),"Pedido recusado")}>Recusar</button></div>`; })}`:null}
+    ${at.length?html`<h2 style=${{margin:"22px 0 4px",fontSize:"15px"}}>Com acesso (${at.length})</h2>${at.map(m=>html`<div key=${m.uid} class="eq-l"><span><b>${m.nome}</b><small>${m.email}</small></span>${m.uid===store.user.uid?html`<span class="note">${m.perfil} (você)</span>`:html`${sel(m.perfil,v=>fazer(store.equipe.salvar(id,m.uid,{perfil:v,edita:!!perfis[v].edita}),"Perfil alterado"),m.uid)}<${Del} onYes=${()=>fazer(store.equipe.remover(id,m.uid),"Acesso removido")}/>`}</div>`)}`:null}
+    ${link&&!pend.length&&!at.length?html`<p class="note" style=${{margin:"14px 0 0"}}>Ninguém entrou por convite ainda. Mande o link para a pessoa criar a conta dela.</p>`:null}</div>`;
+}
+function Conexoes({store,toast}){ const [at,setAt]=useState({google:true,apple:false}); useEffect(()=>{ let v=true; entradasAtivas().then(x=>v&&setAt(x)); return ()=>{ v=false; }; },[]); const tem=store.user.provedores||[];
+  const l=[["google","google.com","Google"],["apple","apple.com","Apple"]].filter(([k,p])=>at[k]||tem.includes(p)); if(!l.length) return null;
+  return html`<div class="card" style=${{maxWidth:"760px"}}><div class="card-h"><div><h2>Entrar sem senha</h2><p>Ligue sua conta Google ou Apple e entre com um toque</p></div></div>${l.map(([k,p,n])=>html`<div key=${k} class="eq-l"><span><b>${n}</b></span>${tem.includes(p)?html`<span class="note">Ligada</span>`:html`<button class="btn sm" onClick=${()=>store.conectar(k).then(()=>toast(n+" ligada à sua conta")).catch(e=>{ const m=ERRO_ENTRADA((e&&e.code)||""); if(m) toast(m); })}>Ligar</button>`}</div>`)}</div>`; }
 
 /* ---------- Ícones ---------- */
 const I = {
@@ -1445,7 +1628,7 @@ function Clube({nome,size=22}){
   return html`<span style=${{display:"inline-flex",alignItems:"center",gap:"6px",minWidth:0}}>${src?html`<${EscImg} src=${src} alt="" size=${size}/>`:null}<span style=${{overflow:"hidden",textOverflow:"ellipsis"}}>${nome}</span></span>`;
 }
 // Adversários da Série C 2026 já cadastrados com o escudo
-function adversariosPadrao(){ return CLUBES.filter(c=>c[0]==="C"&&c[1]!=="Santa Cruz").map(c=>({id:"adv-"+normNome(c[1]).replace(/ /g,"-"),nome:c[1],sigla:siglaDe(c[1]),escudo:"",serie:"Série C",sistema:"",fortes:"",fracos:"",obs:""})); }
+function adversariosPadrao(){ return !raiz() ? [] : CLUBES.filter(c=>c[0]==="C"&&c[1]!=="Santa Cruz").map(c=>({id:"adv-"+normNome(c[1]).replace(/ /g,"-"),nome:c[1],sigla:siglaDe(c[1]),escudo:"",serie:"Série C",sistema:"",fortes:"",fracos:"",obs:""})); }
 
 function CatalogoClubes({st,up,toast}){
   const [serie,setSerie]=useState("C"); const [q,setQ]=useState("");
@@ -1516,7 +1699,7 @@ const COMP_INFO = {
   "Copa do Brasil":{nome:"Copa do Brasil 2026",status:"Eliminado na 2ª fase, nos pênaltis",cartoes:"—"},
   "Pernambucano":{nome:"Campeonato Pernambucano 2026",status:"Eliminado na semifinal",cartoes:"29 amarelos · 1 segundo amarelo · 1 vermelho"},
 };
-function jogosPadrao(){ return JOGOS_2026.map(([data,hora,competicao,fase,mando,adversario,gp,gc,pen])=>({id:"jg-"+data,data,hora,competicao,fase,mando,adversario,gp:String(gp),gc:String(gc),pen,xg:"",xga:"",posse:"",fin:"",fonte:"oGol"})).map(comSofa).map(comWS).map(comSporty); }
+function jogosPadrao(){ return !raiz() ? [] : JOGOS_2026.map(([data,hora,competicao,fase,mando,adversario,gp,gc,pen])=>({id:"jg-"+data,data,hora,competicao,fase,mando,adversario,gp:String(gp),gc:String(gc),pen,xg:"",xga:"",posse:"",fin:"",fonte:"oGol"})).map(comSofa).map(comWS).map(comSporty); }
 const COMPS = ["Série C","Copa do Brasil","Pernambucano"];
 const resJ = j => n(j.gp)==null||n(j.gc)==null ? null : n(j.gp)>n(j.gc)?"V":n(j.gp)<n(j.gc)?"D":"E";
 const COR_RES = {V:"var(--good)",E:"var(--warn)",D:"var(--bad)"};
@@ -1545,7 +1728,7 @@ function CalendarioJogos({st,up}){
       <button class="btn primary ro-hide" onClick=${()=>{ jg.add({data:hoje(),hora:"",adversario:"",competicao:comp||"Série C",fase:"",mando:"Casa",gp:"",gc:"",pen:"",xg:"",xga:"",posse:"",fin:""}); setEdit(true); }}>${I.plus}Adicionar jogo</button>
     </div>
     ${edit?html`<${Tabela} st=${st} rows=${lista} api=${jg} vazio="Nenhum jogo." cols=${[{k:"data",l:"Data",t:"date"},{k:"hora",l:"Hora",t:"time"},{k:"competicao",l:"Competição",t:"select",opts:[...new Set([...COMPS,...st.jogos.map(j=>j.competicao).filter(Boolean)])],w:"130px"},{k:"fase",l:"Fase",w:"60px",ph:"1F"},{k:"_esc",l:"",t:"calc",f:r=>html`<${EscImg} src=${escudoDe(st.adversarios.find(a=>a.nome===r.adversario)||{nome:r.adversario})} size=${22}/>`},{k:"adversario",l:"Adversário",w:"140px"},{k:"mando",l:"Mando",t:"select",opts:["Casa","Fora","Neutro"],w:"80px"},{k:"gp",l:"Gols "+SG(),t:"num",w:"44px"},{k:"gc",l:"Gols adv.",t:"num",w:"44px"},{k:"pen",l:"Pênaltis",w:"60px",ph:"4-2"},{k:"xg",l:"xG",t:"num",w:"48px"},{k:"xga",l:"xGA",t:"num",w:"48px"},{k:"posse",l:"Posse %",t:"num",w:"48px"},{k:"fin",l:"Finaliz.",t:"num",w:"44px"}]}/>`
-    : grupos.length? grupos.map(g=>{ const js=lista.filter(j=>(j.competicao||"Outros")===g), r=resumoJogos(js), info=COMP_INFO[g];
+    : grupos.length? grupos.map(g=>{ const js=lista.filter(j=>(j.competicao||"Outros")===g), r=resumoJogos(js), info=raiz()&&COMP_INFO[g];
         return html`<section key=${g} class="card">
           <div class="card-h"><div><h2>${info?info.nome:g}</h2><p>${info?info.status+" · ":""}${r.J} jogos · ${r.V}V ${r.E}E ${r.D}D · ${r.gp}–${r.gc} · ${r.aprov??"—"}% de aproveitamento</p></div><${Forma} f=${r.forma}/></div>
           <div class="jogos">${js.map(j=>html`<${JogoCard} key=${j.id} st=${st} j=${j} up=${up}/>`)}</div>
@@ -1555,12 +1738,12 @@ function CalendarioJogos({st,up}){
   </div>`;
 }
 const advDe = (st,nome) => st.adversarios.find(a=>a.nome===nome)||{nome};
-const comSofa = j => { const f=SOFA_2026[j.data]; const inf=INFO_2026[j.data]||[]; if(!f) return j;
+const comSofa = j => { if(!raiz()) return j; const f=SOFA_2026[j.data]; const inf=INFO_2026[j.data]||[]; if(!f) return j;
   const as={}; Object.entries(f.as||{}).forEach(([i,v])=>{ as[i]=v; });
   return {...j, sofa:f.id, stats:f.st, eventos:f.ev, disp:f.disp||null, fm:f.fm||null, arbitro:j.arbitro||inf[0]||"", estadio:j.estadio||inf[1]||"", publico:j.publico||(inf[2]?String(inf[2]):""),
     posse:f.st.posse?String(f.st.posse[0]):j.posse, fin:f.st.fin?String(f.st.fin[0]):j.fin, xg:f.st.xg?String(f.st.xg[0]):j.xg, xga:f.st.xg?String(f.st.xg[1]):j.xga, assist:{...as}, fonte:"oGol + Sofascore"}; };
 /* troca os lances antigos pelos do Sofascore, preservando assistências digitadas à mão (casadas pelo minuto do gol) */
-const migrarSofa = j => { const f=SOFA_2026[j.data]; if(!f) return j; const novo=comSofa({...j,assist:{}});
+const migrarSofa = j => { if(!raiz()) return j; const f=SOFA_2026[j.data]; if(!f) return j; const novo=comSofa({...j,assist:{}});
   const velhas=Object.entries(j.assist||{}).filter(([,v])=>v&&String(v).trim()).map(([i,v])=>({ev:(j.eventos||[])[i],v})).filter(x=>x.ev);
   velhas.forEach(({ev,v})=>{ const k=(novo.eventos||[]).findIndex(e=>e[0]===1&&ehGol(e[1])&&String(e[2])===String(ev[2])); if(k>=0&&!novo.assist[k]) novo.assist[k]=v; });
   return novo; };
@@ -2080,8 +2263,8 @@ function AoVivo({st,up,toast,user}){
 /* Pacote do WilScout (vídeos de treino, análises pré/pós-jogo e súmulas): fica fora do código público e entra por importação */
 const PACOTE = () => (typeof window!=="undefined" && window.SCOUTPRO_PACOTE) || null;
 const treinoDoPacote = (t,i) => ({id:"tr-"+t.data+"-"+i,data:t.data,hora:t.hora||"",local:t.local||"",treinador:t.treinador||"",titulo:t.titulo||"Treino",video:t.video||"",compacto:t.compacto||"",obs:"",fonte:"WilScout"});
-function arquivoPadrao(){ const p=PACOTE(); return p?(p.arquivo||[]).map(a=>({...a,id:"aw-"+a.ws})):[]; }
-function treinosPadrao(){ const p=PACOTE(); return p?(p.treinos||[]).map(treinoDoPacote):[]; }
+function arquivoPadrao(){ const p=raiz()&&PACOTE(); return p?(p.arquivo||[]).map(a=>({...a,id:"aw-"+a.ws})):[]; }
+function treinosPadrao(){ const p=raiz()&&PACOTE(); return p?(p.treinos||[]).map(treinoDoPacote):[]; }
 function aplicarPacote(s,p){
   if(!p||p.tipo!=="scoutpro-pacote-wilscout") throw new Error("Arquivo não é um pacote do WilScout");
   p={...p,treinos:(p.treinos||[]).filter(t=>(t.data||"")>=ANO_INICIAL+"-01-01"),arquivo:(p.arquivo||[]).filter(t=>(t.data||"")>=ANO_INICIAL+"-01-01"),jogos:Object.fromEntries(Object.entries(p.jogos||{}).filter(([d])=>d>=ANO_INICIAL+"-01-01"))};
@@ -2148,8 +2331,8 @@ function Treinos({st,up,toast}){
 /* ---------- Mídias e escalação do jogo (WilScout) ---------- */
 /* Transmissões da Série C 2026 no canal SportyNet (YouTube, públicas) */
 const SPORTYNET = {"2026-10-10": "-ejBIOl3WN4", "2026-10-03": "iQOnqmNfM-A", "2026-09-26": "-Ulq77Aj0RI", "2026-09-20": "YEi12llK-Gk", "2026-09-12": "9xDdzYiiPng", "2026-09-06": "p5_eoZ2W1zc", "2026-08-29": "jHcBb3xNpbA", "2026-08-22": "U1C2LbGbIuM", "2026-08-15": "kb0svA-ej1c", "2026-08-08": "9Te_BiaJQdU", "2026-07-25": "5grTXQFKdo8", "2026-07-12": "hBqba5traok", "2026-07-04": "JuV5NzROnLI", "2026-06-27": "NkxhbZNM1PA", "2026-06-20": "Ls0sF0gsqf4", "2026-06-14": "J6FL2Pol0_E", "2026-05-31": "-7H70q_vpWQ", "2026-05-23": "Rrgq7h0EgqM", "2026-05-16": "xdYuFCeDozo", "2026-05-11": "O9TRCOmyNCE", "2026-05-02": "u2tydS3Xy8M", "2026-04-26": "oLRJcfuFUzo", "2026-04-18": "lzcXK84Ag60", "2026-04-11": "3Gru7GMJV9c", "2026-04-06": "_21iNpiPuf0"};
-const comSporty = j => { const v=SPORTYNET[j.data]; if(!v||(j.pos&&j.pos.transmissao)) return j; return {...j,pos:{...(j.pos||{}),transmissao:v}}; };
-const comWS = j => { const f=((PACOTE()||{}).jogos||{})[j.data]||{}; const e=WS_ESC[j.data]; return {...j, pre:j.pre||f.pre||null, pos:j.pos||f.pos||null, escalacao:j.escalacao||e||null}; };
+const comSporty = j => { if(!raiz()) return j; const v=SPORTYNET[j.data]; if(!v||(j.pos&&j.pos.transmissao)) return j; return {...j,pos:{...(j.pos||{}),transmissao:v}}; };
+const comWS = j => { if(!raiz()) return j; const f=((PACOTE()||{}).jogos||{})[j.data]||{}; const e=WS_ESC[j.data]; return {...j, pre:j.pre||f.pre||null, pos:j.pos||f.pos||null, escalacao:j.escalacao||e||null}; };
 const LINHAS_F = f => { const p=String(f||"").split("-").map(Number).filter(x=>x>0); return p.length&&p.reduce((s,x)=>s+x,0)===10?p:[4,4,2]; };
 function Campo({esc}){
   const lin=LINHAS_F(esc.f); const t=esc.t||[]; const rows=[[t[0]]]; let i=1; lin.forEach(c=>{ rows.push(t.slice(i,i+c)); i+=c; });
@@ -2229,10 +2412,15 @@ const sumulaUrl = u => { const m=String(u||"").match(/sumula\/([\w.-]+)\.pdf$/i)
 
 /* ---------- Identificação do atleta pelo nome (foto e números em todo o app) ---------- */
 const ALIAS_ATL = {"vinicius hora":"vini hora","patrick allan":"patrick alan","jefferson bahia":"jeferson bahia","ze mario":"ze mario","gabriel g":"gabriel galhardo","w balotelli":"wagner balotelli","m castilho":"mateus castilho","matheus castilho":"mateus castilho","diego quirino":"quirino","pedro":"pedro costa","matheus v":"matheus vinicius","thiago h":"thiago henrique","ariel n":"ariel nahuelpan","edson alves":"edson miranda","eurico lima":"eurico","willian alves":"william alves","adniellyson silva":"silva","gabriel rodrigues":"rodrigues","jeferson santos":"jeferson bahia","nahuelpan a":"ariel nahuelpan","cassiano":"cassiano bouzon"};
-const _atlMemo = new Map();
+const _atlMemo = new Map(); let _elencoVisto = null;
+/* Atletas do clube aberto: no Santa Cruz, a base de 2026; nos outros, o elenco cadastrado no app */
+let ATL_CLUBE = [];
+const POS_LONGA = {GOL:"Goleiro",ZAG:"Zagueiro",LD:"Lateral Direito",LE:"Lateral Esquerdo",VOL:"Volante",MEI:"Meia",EXT:"Extremo",ATA:"Atacante"};
+const atletasBase = st => raiz() ? ATLETAS_2026 : ((st&&st.elenco)||[]).filter(j=>j.nome).map(j=>({nome:j.nome,pos:POS_LONGA[j.pos]||j.pos,alt:n(j.alt)?String(n(j.alt)<3?Math.round(n(j.alt)*100):n(j.alt)):"",nasc:j.nascData||(n(j.nasc)?n(j.nasc)+"-01-01":""),fotoUrl:j.fotoUrl||""}));
+const indexarAtletas = st => { const e=raiz()?ATLETAS_2026:(st&&st.elenco); if(e===_elencoVisto) return; _elencoVisto=e; _atlMemo.clear(); ATL_CLUBE=atletasBase(st); };
 function acharAtleta(nome){
   const q0=normNome(nome); if(!q0) return null; if(_atlMemo.has(q0)) return _atlMemo.get(q0);
-  const q=ALIAS_ATL[q0]||q0; const L=(typeof ATLETAS_2026!=="undefined"?ATLETAS_2026:[]); let r=L.find(a=>normNome(a.nome)===q)||null;
+  const q=(raiz()&&ALIAS_ATL[q0])||q0; const L=raiz()?ATLETAS_2026:ATL_CLUBE; let r=L.find(a=>normNome(a.nome)===q)||null;
   if(!r){ const qt=q.split(" "); r=L.find(a=>{ const ct=normNome(a.nome).split(" "); return qt.length===ct.length&&qt.every((t,i)=>t===ct[i]||(t.length<=2&&ct[i].startsWith(t))); })||null;
     if(!r&&qt.length>=2) r=L.find(a=>{ const ct=normNome(a.nome).split(" "); return ct.length>=2&&ct[0]===qt[0]&&ct[ct.length-1].startsWith(qt[qt.length-1]); })||null; }
   _atlMemo.set(q0,r); return r;
@@ -2286,7 +2474,7 @@ function Jogos({st,up,toast,go}){
 const PERFIL_POS = {"Goleiro":"GOL","Zagueiro":"ZAG","Lateral Direito":"LD","Lateral Esquerdo":"LE","Volante":"VOL","Meia":"MEI","Extremo":"EXT","Atacante":"ATA","Defensor":"DEF","Meio-campo":"MC"};
 const atlKey = a => a._k || normNome(a.nome);
 /* Atletas do scout: base do WilScout/Sofascore + edições feitas no app (scoutAtl[chave].dados) */
-const atletasScout = st => ATLETAS_2026.map(a=>{ const k=normNome(a.nome); const d=(((st&&st.scoutAtl)||{})[k]||{}).dados; return d?{...a,...d,_k:k}:{...a,_k:k}; });
+const atletasScout = st => atletasBase(st).map(a=>{ const k=normNome(a.nome); const d=(((st&&st.scoutAtl)||{})[k]||{}).dados; return d?{...a,...d,_k:k}:{...a,_k:k}; });
 const FOTO_BASE="https://cicer0liveira27-star.github.io/Scout-Pro/fotos/";
 const SOFA_FOTO_LOCAL = new Set([1105596,1856447,936929,1633929,979876,2028071,931510,1885685,922580,1523834]);
 const fotosAtl = a => [a.fotoUrl||null, a.foto?FOTO_BASE+a.foto+".webp":null, a.sofa&&SOFA_FOTO_LOCAL.has(a.sofa)?FOTO_BASE+"sofa-"+a.sofa+".webp":null, a.sofa?`https://api.sofascore.app/api/v1/player/${a.sofa}/image`:null].filter(Boolean);
@@ -2307,7 +2495,7 @@ const COMP_SOFA = [["","Temporada 2026"],["C","Série C"],["P","Pernambucano"],[
 function avaliacaoAtl(st,a){
   const rel=(st.relScout||[]).filter(r=>r.atleta===atlKey(a)).sort((x,y)=>(y.data||"").localeCompare(x.data||""))[0];
   if(rel&&(n(rel.nivel)!=null||n(rel.potencial)!=null)) return {nv:n(rel.nivel),pt:n(rel.potencial),fonte:"Relatório",rec:rel.recomendacao,rel};
-  const ws=(WS_SCOUT[a.nome]||[]).filter(r=>r[3]!=null); const av=i=>ws.length?ws.reduce((s,r)=>s+r[i],0)/ws.length:null;
+  const ws=((raiz()&&WS_SCOUT[a.nome])||[]).filter(r=>r[3]!=null); const av=i=>ws.length?ws.reduce((s,r)=>s+r[i],0)/ws.length:null;
   return {nv:av(3),pt:av(4),fonte:ws.length?"Média das partidas":"",rec:rel?rel.recomendacao:"",rel};
 }
 const REC = [["Avançar","var(--good)","Jogador aprovado para a próxima etapa: contato, reunião, negociação ou apresentação à comissão/diretoria."],["Manter no radar","var(--info)","Interessante, sem urgência imediata. Deve seguir acompanhado."],["Observar mais","var(--warn)","Ainda não há segurança suficiente. Precisa de mais jogos, vídeos ou contexto."],["Apenas oportunidade","#b48cff","Só vale em condição favorável: baixo custo, fim de contrato ou necessidade emergencial."],["Não recomendado","var(--bad)","Não atende ao perfil desejado ou apresenta riscos relevantes."]];
@@ -2319,7 +2507,7 @@ function Nota({r}){ return r==null?html`<span class="note">—</span>`:html`<spa
 
 function jogosDoAtleta(st,a){
   const k=atlKey(a), alias=k==="patrick alan"?"patrick allan":k;
-  const ws=Object.fromEntries((WS_SCOUT[a.nome]||[]).map(r=>[r[0],r]));
+  const ws=Object.fromEntries(((raiz()&&WS_SCOUT[a.nome])||[]).map(r=>[r[0],r]));
   return st.jogos.filter(j=>resJ(j)).sort((x,y)=>y.data.localeCompare(x.data)).map(j=>{
     const nota=a.sofa?(SOFA_NOTAS[j.data]||{})[a.sofa]:null;
     const ev=(j.eventos||[]).filter(e=>e[0]===1);
@@ -2363,7 +2551,7 @@ function ScoutAtletas({st,up,toast,go}){
     <div class="card"><div class="toolbar" style=${{marginBottom:0}}>
       <input class="field grow" id="sa-q" placeholder="Buscar atleta" value=${q} onInput=${e=>setQ(e.target.value)} style=${{maxWidth:"240px"}}/>
       <select class="field" id="sa-pos" style=${{width:"auto"}} value=${fp} onChange=${e=>setFp(e.target.value)}><option value="">Todas as posições</option>${posicoes.map(p=>html`<option key=${p}>${p}</option>`)}</select>
-      <div class="seg">${COMP_SOFA.map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)}>${l}</button>`)}</div>
+      <div class="seg">${(raiz()?COMP_SOFA:COMP_SOFA.slice(0,1)).map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)}>${l}</button>`)}</div>
       <select class="field" id="sa-fonte" style=${{width:"auto"}} value=${fonte} onChange=${e=>setFonte(e.target.value)}><option value="elenco">Elenco atual</option><option value="todos">Elenco + quem passou em 2026</option></select>
       ${aba==="Atletas"?html`<select class="field" id="sa-ord" style=${{width:"auto"}} value=${ord} onChange=${e=>{ setOrd(e.target.value); setDir(-1); }}>${[["rating","Ordenar: nota"],["minutesPlayed","Minutos"],["goals","Gols"],["assists","Assistências"],["ga","G+A"],["nv","Nível"],["pt","Potencial"],["nome","Nome"]].map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select>`:null}
     </div></div>`:null}
@@ -2423,7 +2611,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
         <button class="btn sm primary ro-hide" onClick=${()=>setNovo({atleta:atlKey(a),nome:a.nome,data:hoje(),nivel:av.nv!=null?(Math.round(av.nv*2)/2).toFixed(1):"",potencial:av.pt!=null?(Math.round(av.pt*2)/2).toFixed(1):"",recomendacao:"",fortes:["","",""],fracos:["","",""],carreira:"",fisicas:"",taticas:"",tecnicas:"",parecer:""})}>+ Relatório de scout</button>
       </div>
     </div>
-    <div class="seg" style=${{alignSelf:"start",flexWrap:"wrap"}}>${COMP_SOFA.map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)} disabled=${k&&!(a.st||{})[k]}>${l}</button>`)}</div>
+    <div class="seg" style=${{alignSelf:"start",flexWrap:"wrap"}}>${(raiz()?COMP_SOFA:COMP_SOFA.slice(0,1)).map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)} disabled=${k&&!(a.st||{})[k]}>${l}</button>`)}</div>
     ${a.st?html`<div class="grid g-kpi q4">${kp.map(([l,v,d])=>html`<${Kpi} key=${l} l=${l} v=${v??0} d=${d}/>`)}</div>`:html`<div class="empty">O Sofascore não tem números deste atleta em 2026.</div>`}
     ${(()=>{ const l=lancesDe(st,a.nome,{C:"Série C",P:"Pernambucano",B:"Copa do Brasil"}[comp]||""); return l.g||l.a||l.am||l.vm||l.ent?html`<div class="card" style=${{padding:"12px 16px"}}><b class="eyebrow" style=${{color:"var(--mute)"}}>Nos lances dos jogos</b>
       <div class="numatl" style=${{marginTop:"6px",fontSize:"14px"}}><span><b>${l.g}</b> ${l.g===1?"gol":"gols"}</span><span><b>${l.a}</b> ${l.a===1?"assistência":"assistências"}</span><span><i class="evi card-a"></i><b>${l.am}</b> ${l.am===1?"amarelo":"amarelos"}</span><span><i class="evi card-v"></i><b>${l.vm}</b> ${l.vm===1?"expulsão":"expulsões"}</span><span><b>${l.ent}</b> ${l.ent===1?"entrada":"entradas"} no decorrer</span></div>
@@ -2511,7 +2699,7 @@ function CompararAtletas({st,comp,setComp}){
   const M=[["rating","Nota média",v=>v?v.toFixed(2):"—",0],["minutesPlayed","Minutos",v=>v??0,0],["goals","Gols /90",null,1],["assists","Assistências /90",null,1],["totalShots","Finalizações /90",null,1],["keyPasses","Passes decisivos /90",null,1],["successfulDribbles","Dribles /90",null,1],["totalDuelsWon","Duelos ganhos /90",null,1],["aerialDuelsWon","Aéreos ganhos /90",null,1],["ballRecovery","Recuperações /90",null,1],["passPct","Passes certos %",v=>v!=null?Math.round(v)+"%":"—",0]];
   const cores=["var(--clube)","var(--info)","var(--warn)"];
   return html`<div class="card"><div class="card-h"><div><h2>Atletas do elenco</h2><p>Números do Sofascore, por 90 minutos quando indicado</p></div>
-      <div class="seg">${COMP_SOFA.map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)}>${l}</button>`)}</div></div>
+      <div class="seg">${(raiz()?COMP_SOFA:COMP_SOFA.slice(0,1)).map(([k,l])=>html`<button key=${l} class=${comp===k?"on":""} onClick=${()=>setComp(k)}>${l}</button>`)}</div></div>
     <div class="toolbar">${[0,1,2].map(i=>html`<select key=${i} class="field" id=${"ca-"+i} style=${{width:"auto",borderLeft:"3px solid "+cores[i]}} value=${sel[i]} onChange=${e=>{ const c=[...sel]; c[i]=e.target.value; setSel(c); }}><option value="">Atleta ${i+1}…</option>${atl.map(a=>html`<option key=${a.nome} value=${atlKey(a)}>${a.nome} (${PERFIL_POS[a.pos]||a.pos})</option>`)}</select>`)}</div>
     ${esc.length?html`<div class="cmp-atl">${M.map(([k,l,fmt,p90])=>{ const vs=sel.map(x=>{ const a=atl.find(z=>atlKey(z)===x); if(!a) return null; const s=statsAtl(a,comp); return p90?s.p90(k):k==="passPct"?s.passPct:s[k]; }); const mx=Math.max(...vs.filter(v=>v!=null),0.0001);
       return html`<div key=${k} class="cmp-r"><span class="note">${l}</span>${vs.map((v,i)=>sel[i]?html`<div key=${i} class="cmp-c"><div class="bar"><i style=${{width:(v||0)/mx*100+"%",background:cores[i]}}></i></div><b class="num">${fmt?fmt(v):v==null?"—":f2(v)}</b></div>`:html`<div key=${i}></div>`)}</div>`; })}</div>`
@@ -2523,8 +2711,8 @@ function CompararAtletas({st,comp,setComp}){
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const ANEXOS = [["pos","sumula","Súmula","link"],["pos","relatorio","Relatório do jogo","link"],["pre","relatorio","Relatório do adversário","link"],["pos","desempenho","Desempenho do meu elenco","link"],["pos","transmissao","Vídeo da transmissão","yt"],["pos","camera","Câmera aberta","yt"],["pos","banco","Banco de reservas","yt"],["pos","video","Pós-jogo (vídeo)","yt"],["pre","video","Pré-jogo (vídeo)","yt"],["pre","penaltis","Relatório de pênaltis","link"],["pre","zz","ZeroZero/oGol do adversário","link"]];
 const TIPOS_PESSOA = ["Jogador","Comissão técnica","Diretoria","Funcionário"];
-const compsDe = st => [...new Set([...(st.competicoes||[]).map(c=>c.nome),...COMPS,...st.jogos.map(j=>j.competicao)].filter(Boolean))];
-const novaPartida = st => ({data:hoje(),hora:"",competicao:(st.config&&st.config.competicao)||"Série C",fase:"",rodada:"",mando:"Casa",adversario:"",estadio:"",gp:"",gc:"",pen:"",acr1:"",acr2:"",pre:{},pos:{}});
+const compsDe = st => [...new Set([...(st.competicoes||[]).map(c=>c.nome),...(raiz()?COMPS:[]),...st.jogos.map(j=>j.competicao)].filter(Boolean))];
+const novaPartida = st => ({data:hoje(),hora:"",competicao:(st.config&&st.config.competicao)||compsDe(st)[0]||"",fase:"",rodada:"",mando:"Casa",adversario:"",estadio:"",gp:"",gc:"",pen:"",acr1:"",acr2:"",pre:{},pos:{}});
 function salvarPartida(up,x){
   up(s=>{ const j=x.id?x:{...x,id:"jg-"+uid("")};
     const jogos=x.id?s.jogos.map(o=>o.id===x.id?{...o,...x}:o):[...s.jogos,j];
@@ -2622,28 +2810,17 @@ function salvarPessoa(up,f){
     return {...s,pessoas:[...(s.pessoas||[]),{id:uid("p"),...dados}]};
   });
 }
-function Cadastros({st,up,toast,user,sub}){
+function Cadastros({st,up,toast,user,sub,store,adm}){
   const [q,setQ]=useState(""); const [form,setForm]=useState(null); const [ft,setFt]=useState("");
   const match=t=>!q||normNome(t).includes(normNome(q));
   const busca=ph=>html`<input class="field grow" id="cad-q" placeholder=${ph||"Buscar"} value=${q} onInput=${e=>setQ(e.target.value)} style=${{maxWidth:"280px"}}/>`;
   if(sub==="Usuário"){
-    const usuarios={...USUARIOS_PADRAO,...((st.config||{}).usuarios||{})}; const perfis=Object.keys(perfisDe(st)); const pes=pessoasTodas(st);
-    const setU=(nick,k,v)=>up(s=>{ const us={...USUARIOS_PADRAO,...((s.config||{}).usuarios||{})}; return {...s,config:{...s.config,usuarios:{...us,[nick]:{...us[nick],[k]:v}}}}; });
-    const [nu,setNu]=[form||{nick:"",nome:"",email:"",perfil:"Comissão Técnica",pessoa:""},setForm];
-    const criar=()=>{ const nick=nu.nick.trim().toLowerCase().replace(/[^a-z0-9._]/g,""); if(!nick){ toast("Informe o usuário"); return; } if(usuarios[nick]){ toast("Esse usuário já existe"); return; }
-      up(s=>({...s,config:{...s.config,usuarios:{...USUARIOS_PADRAO,...((s.config||{}).usuarios||{}),[nick]:{nome:nu.nome||nick,email:nu.email,perfil:nu.perfil,pessoa:nu.pessoa}}}})); setForm(null); toast("Usuário "+nick+" cadastrado"); };
+    const usuarios={...(raiz()?USUARIOS_PADRAO:{}),...((st.config||{}).usuarios||{})}; const perfis=Object.keys(perfisDe(st)); const pes=pessoasTodas(st);
+    const setU=(nick,k,v)=>up(s=>{ const us={...(raiz()?USUARIOS_PADRAO:{}),...((s.config||{}).usuarios||{})}; return {...s,config:{...s.config,usuarios:{...us,[nick]:{...us[nick],[k]:v}}}}; });
     return html`<div class="grid" style=${{gap:"14px"}}>
-      <div class="card ro-hide"><div class="card-h"><div><h2>Novo usuário</h2><p>Quem entra no app, com perfil e pessoa vinculada</p></div></div>
-        <div class="rs-grid">
-          <${Campo_} l="Usuário *"><input class="field" id="cu-nick" value=${nu.nick} onInput=${e=>setNu({...nu,nick:e.target.value})} placeholder="apelido, sem espaço"/><//>
-          <${Campo_} l="Nome"><input class="field" id="cu-nome" value=${nu.nome} onInput=${e=>setNu({...nu,nome:e.target.value})}/><//>
-          <${Campo_} l="E-mail"><input class="field" type="email" id="cu-mail" value=${nu.email} onInput=${e=>setNu({...nu,email:e.target.value})}/><//>
-          <${Campo_} l="Perfil *"><select class="field" id="cu-perfil" value=${nu.perfil} onChange=${e=>setNu({...nu,perfil:e.target.value})}>${perfis.map(p=>html`<option key=${p}>${p}</option>`)}</select><//>
-          <${Campo_} l="Pessoa vinculada"><select class="field" id="cu-pes" value=${nu.pessoa} onChange=${e=>setNu({...nu,pessoa:e.target.value})}><option value="">—</option>${pes.map(p=>html`<option key=${p.id} value=${p.id}>${p.apelido} · ${p.tipo}</option>`)}</select><//>
-        </div>
-        <div style=${{display:"flex",gap:"8px",marginTop:"10px"}}><button class="btn primary" onClick=${criar}>Salvar usuário</button><button class="btn" onClick=${()=>setForm(null)}>Limpar</button></div>
-        <p class="note" style=${{margin:"8px 0 0"}}>O usuário fica cadastrado com perfil e permissões. Para ele conseguir entrar com senha, o login dele precisa ser liberado no banco (Firebase): me avise o apelido que eu libero.</p></div>
-      <div class="toolbar" style=${{marginBottom:0}}>${busca("Buscar usuário")}<select class="field" id="cu-fp" style=${{width:"auto"}} value=${ft} onChange=${e=>setFt(e.target.value)}><option value="">Todos os perfis</option>${perfis.map(p=>html`<option key=${p}>${p}</option>`)}</select></div>
+      ${store&&store.modo==="nuvem"&&adm?html`<${Equipe} st=${st} store=${store} toast=${toast}/>`:store&&store.modo==="nuvem"?html`<div class="empty">Só o administrador do clube convida e aprova pessoas.</div>`:html`<p class="note" style=${{margin:0}}>Os convites da equipe aparecem com o app conectado ao banco.</p>`}
+      ${raiz()&&Object.keys(usuarios).length?html`<h2 style=${{margin:"8px 0 -4px"}}>Contas com apelido</h2>`:null}
+      ${raiz()?html`<div class="toolbar" style=${{marginBottom:0}}>${busca("Buscar usuário")}<select class="field" id="cu-fp" style=${{width:"auto"}} value=${ft} onChange=${e=>setFt(e.target.value)}><option value="">Todos os perfis</option>${perfis.map(p=>html`<option key=${p}>${p}</option>`)}</select></div>
       <div class="tablewrap"><table><thead><tr><th>Usuário</th><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Pessoa vinculada</th><th>Login</th></tr></thead><tbody>
         ${Object.entries(usuarios).filter(([k,u])=>(match(k)||match(u.nome))&&(!ft||u.perfil===ft)).map(([nick,u])=>html`<tr key=${nick}><td style=${{padding:"8px"}}><b>${nick}</b></td>
           <td><input class="cell" id=${"cu-n-"+nick} value=${u.nome||""} onChange=${e=>setU(nick,"nome",e.target.value)}/></td>
@@ -2651,7 +2828,7 @@ function Cadastros({st,up,toast,user,sub}){
           <td><select class="cell" id=${"cu-p-"+nick} value=${u.perfil} onChange=${e=>setU(nick,"perfil",e.target.value)}>${perfis.map(p=>html`<option key=${p}>${p}</option>`)}</select></td>
           <td><select class="cell" id=${"cu-v-"+nick} value=${u.pessoa||""} onChange=${e=>setU(nick,"pessoa",e.target.value)}><option value="">—</option>${pes.map(p=>html`<option key=${p.id} value=${p.id}>${p.apelido}</option>`)}</select></td>
           <td>${USUARIOS[nick]?html`<${Chip} txt="Liberado" cor="var(--good)"/>`:html`<${Chip} txt="Aguardando liberação" cor="var(--warn)"/>`}</td></tr>`)}
-      </tbody></table></div>
+      </tbody></table></div>`:null}
     </div>`;
   }
   if(sub==="Time"){
@@ -2659,16 +2836,15 @@ function Cadastros({st,up,toast,user,sub}){
     const setEsc=a=>(img,erro)=>{ if(erro){toast(erro);return;} ad.set(a.id,"escudo",img); };
     const cl=clubeDoEstado(st); const setCl=(k,v)=>up(x=>({...x,config:{...x.config,clube:{...clubeDoEstado(x),[k]:v}}}));
     return html`<div class="grid" style=${{gap:"14px"}}>
-      <div class="card"><div class="card-h"><div><h2>Meu clube</h2><p>O clube em que você trabalha agora. Nome, sigla, escudo e cor aparecem no app todo. Se mudar de clube, troque aqui.</p></div></div>
+      <div class="card"><div class="card-h"><div><h2>Meu clube</h2><p>O clube em que você trabalha agora. Nome, sigla, escudo e cor aparecem no app todo. Para trabalhar em outro clube, toque no escudo do topo.</p></div></div>
         <div style=${{display:"flex",gap:"14px",alignItems:"center",flexWrap:"wrap"}}>
           <${ClubMark} t=${{id:"meu-clube",nome:cl.nome,sigla:cl.sigla||siglaDe(cl.nome),escudo:CRESTC()}} onSet=${(img,erro)=>{ if(erro){toast(erro);return;} setCl("escudo",img); }}/>
           <div class="rs-grid" style=${{flex:1,minWidth:"260px"}}>
-            <${Campo_} l="Nome popular"><input class="field" id="mc-nome" value=${cl.nome} list="mc-clubes" onChange=${e=>{ const v=e.target.value.trim()||CLUBE_PADRAO.nome; up(x=>({...x,config:{...x.config,clube:trocarClube(clubeDoEstado(x),v)}})); }}/><//>
+            <${Campo_} l="Nome popular"><input class="field" id="mc-nome" value=${cl.nome} onChange=${e=>setCl("nome",e.target.value.trim()||cl.nome)}/><//>
             <${Campo_} l="Nome completo"><input class="field" id="mc-comp" value=${cl.nomeCompleto} onChange=${e=>setCl("nomeCompleto",e.target.value)}/><//>
             <${Campo_} l="Sigla"><input class="field" id="mc-sig" value=${cl.sigla} onChange=${e=>setCl("sigla",e.target.value.toUpperCase().slice(0,4))}/><//>
             <${Campo_} l="Cidade"><input class="field" id="mc-cid" value=${cl.cidade} onChange=${e=>setCl("cidade",e.target.value)}/><//>
             <${Campo_} l="Estado"><select class="field" id="mc-uf" value=${cl.uf} onChange=${e=>setCl("uf",e.target.value)}><option value="">—</option>${UFS.map(u=>html`<option key=${u}>${u}</option>`)}</select><//>
-            <datalist id="mc-clubes">${CLUBES.map(c=>html`<option key=${c[1]} value=${c[1]}/>`)}</datalist>
             <${CampoCor} cl=${cl} setCl=${setCl} toast=${toast}/>
           </div></div>
         <p class="note" style=${{margin:"8px 0 0"}}>Toque no escudo para trocar a imagem. Os jogos, atletas e relatórios já lançados continuam guardados.</p></div>
@@ -2820,13 +2996,13 @@ function Estatisticas({st,go}){
     <div class="grid g-3">${comSt.length?html`<div class="card"><div class="card-h"><div><h2>Posse e resultado</h2><p>Aproveitamento</p></div></div>${dl(posse.map(([l,x])=>[l,x.J?x.aprov+"%":"—",ved(x)]))}</div>`:null}
       <div class="card"><div class="card-h"><div><h2>Pênaltis</h2><p>No tempo de jogo, sem disputas</p></div></div>${dl([["A favor",`${ct(1,["GP"])} de ${ct(1,P)}`,"convertidos"],["Contra",`${ct(0,["GP"])} de ${ct(0,P)}`,"convertidos pelo adversário"]])}</div>
       <div class="card"><div class="card-h"><div><h2>Maiores sequências</h2><p>Em jogos seguidos</p></div></div>${dl([["Vitórias",r.seq.V],["Sem perder",r.seq.inv],["Sem vencer",r.seq.semV],["Derrotas",r.seq.D]])}</div></div>
-    <div class="card"><div class="card-h"><h2>Competições</h2></div><div class="alerts">${comps.map(c=>{ const x=resumoJogos(st.jogos.filter(j=>j.competicao===c)), info=COMP_INFO[c]; return html`<div key=${c} class="need" style=${{display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}><div style=${{flex:"1 1 260px"}}><b>${c}</b><div class="note">${ved(x)}${info?". "+info.status:""}</div></div><${Forma} f=${x.forma}/><b class="num" style=${{fontSize:"22px",minWidth:"62px",textAlign:"right"}}>${x.aprov??"—"}%</b></div>`; })}</div></div>
+    <div class="card"><div class="card-h"><h2>Competições</h2></div><div class="alerts">${comps.map(c=>{ const x=resumoJogos(st.jogos.filter(j=>j.competicao===c)), info=raiz()&&COMP_INFO[c]; return html`<div key=${c} class="need" style=${{display:"flex",alignItems:"center",gap:"12px",flexWrap:"wrap"}}><div style=${{flex:"1 1 260px"}}><b>${c}</b><div class="note">${ved(x)}${info?". "+info.status:""}</div></div><${Forma} f=${x.forma}/><b class="num" style=${{fontSize:"22px",minWidth:"62px",textAlign:"right"}}>${x.aprov??"—"}%</b></div>`; })}</div></div>
     <div class="card"><div class="card-h"><div><h2>Jogadores nos lances</h2><p>Gols, assistências, cartões e trocas${contra?`. Mais ${contra} ${contra===1?"gol contra":"gols contra"} a favor`:""}</p></div><${Seg} rot="Ordenar por" itens=${Object.entries(ORD).map(([k,[l]])=>[k,l])} v=${ordJ} set=${setOrdJ}/></div>
       ${lista.length?html`<div class="tablewrap rol"><table><thead><tr><th>Jogador</th>${["Gols","Pên.","Assist.","Amar.","Exp.","Entrou","Saiu"].map(x=>html`<th key=${x} class="r">${x}</th>`)}</tr></thead><tbody>${lista.slice(0,25).map(x=>html`<tr key=${x.nome}><td style=${{fontWeight:600,whiteSpace:"nowrap"}}><span style=${{display:"flex",alignItems:"center",gap:"10px"}}><${AvJ} nome=${x.nome} size=${30}/>${(acharAtleta(x.nome)||{}).nome||x.nome}</span></td>${[x.g,x.pen,x.a,x.am,x.v,x.ent,x.sai].map((v,i)=>html`<td key=${i} class="r num">${v||""}</td>`)}</tr>`)}</tbody></table></div>`:html`<div class="empty">Sem lances registrados nesse filtro.</div>`}</div>
     ${comSt.length?html`<details class="card"><summary><h2>Posse e finalizações, jogo a jogo</h2></summary><div class="grid g-2"><div><p class="note">Posse de bola</p><${Serie} pts=${comSt.map(j=>({x:fmtD(j.data),y:j.stats.posse[0]}))} ymin=${0} ymax=${100} refY=${50} refTxt="50%" fmt=${v=>Math.round(v)+"%"}/></div><div><p class="note">Finalizações do ${NC()}</p><${Serie} pts=${comFin.map(j=>({x:fmtD(j.data),y:j.stats.fin[0]}))} fmt=${v=>Math.round(v)}/></div></div></details>`:null}
     ${arb.length?html`<details class="card"><summary><h2>Árbitros (${arb.length})</h2></summary><div class="tablewrap rol"><table><thead><tr><th>Árbitro</th>${["Jogos","V","E","D","Aprov.","Amarelos "+SG(),"Expulsões "+SG(),"Cartões por jogo","Pênaltis"].map(x=>html`<th key=${x} class="r">${x}</th>`)}</tr></thead><tbody>${arb.map(x=>html`<tr key=${x.nome}><td style=${{fontWeight:600}}>${x.nome}</td>${[x.js.length,x.r.V,x.r.E,x.r.D,(x.r.aprov??"—")+"%",x.am,x.vm,f1(x.tot/x.js.length),x.pen].map((v,i)=>html`<td key=${i} class="r num">${v}</td>`)}</tr>`)}</tbody></table></div></details>`:null}
     <details class="card"><summary><h2>Confrontos (${h2h.length} adversários)</h2></summary><div class="h2h">${h2h.map(x=>html`<div key=${x.nome} class="h2h-i">${escudoDe(advDe(st,x.nome))?html`<${EscImg} src=${escudoDe(advDe(st,x.nome))} size=${30}/>`:html`<span class="club">${siglaDe(x.nome)}</span>`}<div style=${{minWidth:0,flex:1}}><b>${x.nome}</b><div class="note">${ved(x.r)}</div></div><${Forma} f=${x.js.map(resJ)}/></div>`)}</div></details>
-    <p class="note">Lances, posse, xG e finalizações: Sofascore, consulta de 30/10/2026.</p>
+    ${raiz()?html`<p class="note">Lances, posse, xG e finalizações: Sofascore, consulta de 30/10/2026.</p>`:null}
   </div>`;
 }
 function AnalisePre({st,up,toast}){
@@ -2967,11 +3143,11 @@ function HistoricoLogin({st}){
     ${L.length?html`<div class="tablewrap"><table><thead><tr><th>Data e hora</th><th>Usuário</th><th>Aparelho</th></tr></thead><tbody>${L.map((x,i)=>html`<tr key=${i}><td class="num" style=${{padding:"8px"}}>${new Date(x.at).toLocaleString("pt-BR")}</td><td><b>${x.nick}</b></td><td class="note">${x.disp}</td></tr>`)}</tbody></table></div>`:html`<div class="empty">Os acessos passam a ser registrados a partir de agora.</div>`}
   </div>`;
 }
-function MinhaConta({st,up,user,toast}){
-  const nick=(user&&user.nick)||""; const u={...USUARIOS_PADRAO,...((st.config||{}).usuarios||{})}[nick]||{};
+function MinhaConta({st,up,user,toast,meuPerfil}){
+  const nick=(user&&user.nick)||""; const u={...(raiz()?USUARIOS_PADRAO:{}),...((st.config||{}).usuarios||{})}[nick]||{};
   const [f,setF]=useState({nome:u.nome||"",email:u.email||"",telefone:u.telefone||"",cidade:u.cidade||"",uf:u.uf||""});
-  const salvar=()=>{ up(s=>{ const us={...USUARIOS_PADRAO,...((s.config||{}).usuarios||{})}; return {...s,config:{...s.config,usuarios:{...us,[nick]:{...us[nick],...f}}}}; }); toast("Dados salvos"); };
-  return html`<div class="card" style=${{maxWidth:"760px"}}><div class="card-h"><div><h2>Minha conta</h2><p>Usuário <b>${nick||"—"}</b> · perfil ${perfilDoUsuario(st,nick)}</p></div></div>
+  const salvar=()=>{ up(s=>{ const us={...(raiz()?USUARIOS_PADRAO:{}),...((s.config||{}).usuarios||{})}; return {...s,config:{...s.config,usuarios:{...us,[nick]:{...us[nick],...f}}}}; }); toast("Dados salvos"); };
+  return html`<div class="card" style=${{maxWidth:"760px"}}><div class="card-h"><div><h2>Minha conta</h2><p>Usuário <b>${nick||"—"}</b>, perfil ${meuPerfil||perfilDoUsuario(st,nick)}</p></div></div>
     <b class="eyebrow" style=${{color:"var(--mute)"}}>Dados pessoais</b>
     <div class="rs-grid"><${Campo_} l="Nome"><input class="field" id="mc-n" value=${f.nome} onInput=${e=>setF({...f,nome:e.target.value})}/><//></div>
     <b class="eyebrow" style=${{color:"var(--mute)",display:"block",marginTop:"10px"}}>Contato e localização</b>
@@ -2997,7 +3173,7 @@ function TrocarSenha({trocarSenha,toast}){
 }
 function Sair({sair,user}){
   return html`<div class="card" style=${{maxWidth:"520px"}}><div class="card-h"><div><h2>Sair</h2><p>${user?"Conectado como "+user.nick:"Sessão local"}</p></div></div>
-    <p class="note">Ao sair, é preciso entrar de novo com usuário (ou CPF) e senha neste aparelho.</p><button class="btn primary" onClick=${()=>sair&&sair()}>Sair do Scout Pro</button></div>`;
+    <p class="note">Ao sair, é preciso entrar de novo neste aparelho.</p><button class="btn primary" onClick=${()=>sair&&sair()}>Sair do Scout Pro</button></div>`;
 }
 
 /* ---------- Perfis e acessos ---------- */
@@ -3016,26 +3192,26 @@ const USUARIOS_PADRAO = {ciceroav:{nome:"Cícero",perfil:"Administrador"},phsouz
 function perfisDe(st){ return {...PERFIS_PADRAO,...((st.config||{}).perfis||{})}; }
 function perfilDoUsuario(st,nick){ const u=((st.config||{}).usuarios||USUARIOS_PADRAO)[nick]; return (u&&u.perfil)||"Administrador"; }
 function podeVer(st,perfil,k){ const p=perfisDe(st)[perfil]; if(!p) return true; if(p.mods==="*") return true; const m=p.mods||[]; return SEMPRE.includes(k)||m.includes(k)||m.some(x=>(MOD_NOVO[x]||[]).includes(k)); }
-function Acessos({st,up,user,toast,verComo,setVerComo}){
-  const perfis=perfisDe(st); const nomes=Object.keys(perfis); const usuarios={...USUARIOS_PADRAO,...((st.config||{}).usuarios||{})};
-  const meu=perfilDoUsuario(st,user&&user.nick);
+function Acessos({st,up,user,toast,verComo,setVerComo,aoMudarPerfil,meuPerfil}){
+  const perfis=perfisDe(st); const nomes=Object.keys(perfis); const usuarios={...(raiz()?USUARIOS_PADRAO:{}),...((st.config||{}).usuarios||{})};
+  const meu=meuPerfil||perfilDoUsuario(st,user&&user.nick);
   const setP=fn=>up(s=>{ const ps={...PERFIS_PADRAO,...((s.config||{}).perfis||{})}; return {...s,config:{...s.config,perfis:fn(ps)}}; });
   const toggle=(p,k)=>setP(ps=>{ const cur=MODULOS().map(m=>m[0]).filter(x=>ps[p].mods==="*"||SEMPRE.includes(x)||(ps[p].mods||[]).includes(x)||(ps[p].mods||[]).some(o=>(MOD_NOVO[o]||[]).includes(x))); const nx=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k]; return {...ps,[p]:{...ps[p],mods:nx}}; });
-  const setU=(nick,k,v)=>up(s=>{ const us={...USUARIOS_PADRAO,...((s.config||{}).usuarios||{})}; const novo={...us,[nick]:{...us[nick],[k]:v}}; if(!Object.values(novo).some(u=>u.perfil==="Administrador")){ toast&&toast("Mantenha pelo menos um Administrador"); return s; } return {...s,config:{...s.config,usuarios:novo}}; });
+  const setU=(nick,k,v)=>up(s=>{ const us={...(raiz()?USUARIOS_PADRAO:{}),...((s.config||{}).usuarios||{})}; const novo={...us,[nick]:{...us[nick],[k]:v}}; if(!Object.values(novo).some(u=>u.perfil==="Administrador")){ toast&&toast("Mantenha pelo menos um Administrador"); return s; } return {...s,config:{...s.config,usuarios:novo}}; });
   const [np,setNp]=useState("");
   const grupos=NAV.map(([g,it])=>[g,it]);
   return html`<div class="grid" style=${{gap:"14px"}}>
-    <div class="grid g-kpi"><${Kpi} l="Seu perfil" v=${meu} d=${perfis[meu]&&perfis[meu].edita?"pode editar":"somente leitura"}/><${Kpi} l="Perfis" v=${nomes.length}/><${Kpi} l="Usuários com acesso" v=${Object.keys(usuarios).length}/></div>
-    <div class="card"><div class="card-h"><div><h2>Usuários</h2><p>Quem entra no app e com qual perfil</p></div></div>
+    <div class="grid g-kpi"><${Kpi} l="Seu perfil" v=${meu} d=${perfis[meu]&&perfis[meu].edita?"pode editar":"somente leitura"}/><${Kpi} l="Perfis" v=${nomes.length}/>${raiz()?html`<${Kpi} l="Contas com apelido" v=${Object.keys(usuarios).length}/>`:null}</div>
+    ${raiz()?html`<div class="card"><div class="card-h"><div><h2>Contas com apelido</h2><p>Quem já entrava antes dos convites</p></div></div>
       <div class="tablewrap"><table><thead><tr><th>Usuário</th><th>Nome</th><th>Perfil</th><th>Acesso</th></tr></thead><tbody>
         ${Object.entries(usuarios).map(([nick,u])=>html`<tr key=${nick}><td style=${{padding:"8px"}}><b>${nick}</b></td><td><input class="cell" id=${"u-n-"+nick} value=${u.nome||""} onChange=${e=>setU(nick,"nome",e.target.value)}/></td>
           <td><select class="cell" id=${"u-p-"+nick} value=${u.perfil} onChange=${e=>setU(nick,"perfil",e.target.value)}>${nomes.map(p=>html`<option key=${p}>${p}</option>`)}</select></td><td class="note" style=${{padding:"8px"}}>${perfis[u.perfil]&&perfis[u.perfil].edita?"Edita":"Somente leitura"}</td></tr>`)}
       </tbody></table></div>
-      <p class="note" style=${{marginTop:"8px"}}>Novos logins (apelido ou CPF + senha) precisam ser liberados no banco de dados. Peça a inclusão e o usuário aparece aqui para receber um perfil.</p></div>
+      <p class="note" style=${{marginTop:"8px"}}>Para dar acesso a mais gente, use o convite em <a href="#cad-usuario" style=${{color:"var(--marca)"}}>Cadastro, Usuário</a>.</p></div>`:null}
     <div class="card"><div class="card-h"><div><h2>Perfis e permissões</h2><p>Marque os módulos que cada perfil enxerga no menu</p></div>
       <div class="actions ro-hide"><input class="field" id="np" placeholder="Novo perfil" value=${np} onInput=${e=>setNp(e.target.value)} style=${{width:"160px"}}/><button class="btn" onClick=${()=>{ const x=np.trim(); if(!x||perfis[x]) return; setP(ps=>({...ps,[x]:{edita:false,mods:["inicio"]}})); setNp(""); }}>${I.plus}Criar</button></div></div>
       <div class="tablewrap planilha" style=${{maxHeight:"none"}}><table><thead><tr><th>Módulo</th>${nomes.map(p=>html`<th key=${p} class="r" style=${{minWidth:"110px"}}>${p}</th>`)}</tr></thead><tbody>
-        <tr><td style=${{padding:"8px"}}><b>Pode editar</b></td>${nomes.map(p=>html`<td key=${p} class="r"><input type="checkbox" aria-label=${p+" pode editar"} checked=${!!perfis[p].edita} disabled=${p==="Administrador"} onChange=${()=>setP(ps=>({...ps,[p]:{...ps[p],edita:!ps[p].edita}}))} style=${{accentColor:"var(--marca)",width:"16px",height:"16px"}}/></td>`)}</tr>
+        <tr><td style=${{padding:"8px"}}><b>Pode editar</b></td>${nomes.map(p=>html`<td key=${p} class="r"><input type="checkbox" aria-label=${p+" pode editar"} checked=${!!perfis[p].edita} disabled=${p==="Administrador"} onChange=${()=>{ const v=!perfis[p].edita; setP(ps=>({...ps,[p]:{...ps[p],edita:v}})); aoMudarPerfil&&aoMudarPerfil(p,v); }} style=${{accentColor:"var(--marca)",width:"16px",height:"16px"}}/></td>`)}</tr>
         ${grupos.map(([g,it])=>[html`<tr key=${"g"+g}><td colspan=${nomes.length+1} class="eyebrow" style=${{padding:"10px 8px 4px",color:"var(--mute)"}}>${g}</td></tr>`,...it.map(([k,l])=>html`<tr key=${k}><td style=${{padding:"6px 8px"}}>${l}</td>${nomes.map(p=>html`<td key=${p} class="r"><input type="checkbox" aria-label=${p+" vê "+l} checked=${podeVer(st,p,k)} disabled=${p==="Administrador"||k==="inicio"} onChange=${()=>toggle(p,k)} style=${{accentColor:"var(--marca)",width:"16px",height:"16px"}}/></td>`)}</tr>`)])}
       </tbody></table></div></div>
     <div class="card"><div class="card-h"><div><h2>Visualizar como</h2><p>Veja o app exatamente como outro perfil vê. Vale só neste aparelho.</p></div></div>
@@ -3158,8 +3334,6 @@ function CampoCor({cl,setCl,toast}){
     ${cor?html`<button type="button" class="btn sm ghost ro-hide" onClick=${()=>salvar("")}>Voltar às cores do escudo</button>`:null}
   </div><p class="note" style=${{margin:"6px 0 0"}}>${cor?"Você escolheu esta cor. O escudo não muda mais a cor principal.":pal===null?"Não deu para ler as cores deste escudo. Toque no escudo e envie a imagem, ou escolha a cor aqui.":"Tiradas do escudo. Ao trocar o escudo, o app muda junto. Toque em uma cor para ela virar a principal."}</p></div>`;
 }
-/* trocar o nome para outro clube do catálogo traz sigla, escudo e cores dele */
-const trocarClube = (c,nome) => { const a=clubeDe(c.nome), b=clubeDe(nome); if(!b||(a&&a[1]===b[1])||normNome(nome)===normNome(c.nome)) return {...c,nome}; return {...c,nome:b[1],nomeCompleto:"",sigla:siglaDe(b[1]),cidade:"",uf:"",escudo:"",cor:""}; };
 
 /* ---------- Componentes dos painéis ---------- */
 const semMov = () => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return true; } };
@@ -3361,7 +3535,7 @@ function Disponibilidade({at,go}){
       <ul>${K.map(([l,k,q])=>html`<li key=${k}><i style=${{background:SAUDE_COR[k]}}></i>${l}<b class="num">${q}</b></li>`)}</ul></div>
     <div class="posl">${POS.map(p=>[p,at.filter(j=>j.pos===p.k)]).filter(x=>x[1].length).map(([p,l])=>html`<span key=${p.k}><b class="num">${l.filter(j=>(j.saude||"Liberado")==="Liberado").length}/${l.length}</b> ${p.n.toLowerCase()}</span>`)}</div></div>`;
 }
-function Inicio({st,up,user,go}){
+function Inicio({st,up,user,go,adm}){
   const h=new Date().getHours(); const sauda=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
   const [met,setMet]=useAbaLivre("home","pts"); const [mes,setMes]=useState(()=>hoje().slice(0,7)); const [dia,setDia]=useState(hoje()); const ev=crud(up,"eventos");
   const J=st.jogos.filter(j=>resJ(j)).sort((a,b)=>b.data.localeCompare(a.data)); const prox=st.jogos.filter(j=>!resJ(j)&&j.data>=hoje()).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")))[0]; const foco=prox||J[0];
@@ -3374,6 +3548,8 @@ function Inicio({st,up,user,go}){
   const sete=Array.from({length:7},(_,i)=>addDias(hoje(),i)).flatMap(tudo); const cheio=dias.some(d=>d.slice(0,7)===mes&&tudo(d).length);
   const muda=k=>{ const d=new Date(y,m-1+k,1); setMes(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`); };
   const novo=()=>ev.add({data:dia,hora:"",tipo:"Treino",titulo:"",local:""}); const doSel=[...jogosDia(dia)];
+  if(!at.length&&!st.jogos.length) return html`<div class="grid"><p class="ola"><b>${sauda}.</b> O ${NC()} ainda está vazio.</p><div class="card"><div class="card-h"><div><h2>Comece por aqui</h2><p>A Home, as estatísticas e o calendário se preenchem com o que você cadastrar</p></div></div>
+    ${[["cad-pessoa","Cadastrar os atletas","Nome, posição e nascimento. Eles entram no elenco e na fisioterapia."],["cad-partida","Lançar as partidas","Data, adversário e placar. O escudo aparece no calendário."],...(adm?[["cad-usuario","Convidar a equipe","Mande o link e aprove quem pode entrar."]]:[])].map(([k,l,d])=>html`<div key=${k} class="eq-l"><span><b>${l}</b><small>${d}</small></span><a class="btn" href=${"#"+k}>${l.split(" ")[0]}</a></div>`)}</div></div>`;
   return html`<div class="grid">
     <p class="ola"><b>${sauda}, ${USUARIOS[user?.nick]||user?.nick||"equipe"}.</b> ${fmtDL(hoje()).replace(/^./,c=>c.toUpperCase())}.</p>
     ${foco?html`<${Placar} st=${st} j=${foco} go=${go}/>`:html`<div class="empty">Nenhum jogo cadastrado. Lance a primeira partida em <a href="#cad-partida">Cadastro, Partida</a>.</div>`}
@@ -3919,7 +4095,7 @@ function planilhas0(st){
   const extras=Object.entries(ROT).map(([k,t])=>[t,(st[k]||[]).map(r=>{ const o={}; Object.entries(r).forEach(([c,v])=>{ if(c==="id"||c==="escudo"||(v&&typeof v==="object")) return; o[c==="atleta"?"Atleta":c]=c==="atleta"?nomeA(st,v):v; }); return o; })]).filter(([,rows])=>rows.length);
   const lances=st.jogos.slice().sort((a,b)=>(a.data||"").localeCompare(b.data||"")).flatMap(j=>(j.eventos||[]).map((e,i)=>({"Data":j.data,"Competição":j.competicao,"Adversário":j.adversario,"Minuto":e[2],"Equipe":e[0]===1?NC():j.adversario,"Lance":EV_NOME[e[1]]||e[1],"Jogador":e[3],"Detalhe":e[1]==="S"?"sai "+(e[4]||""):e[4]==="banco"?"no banco":"","Assistência":e[0]===1&&ehGol(e[1])?assistDe(j,i):""})));
   if(lances.length) extras.push(["Lances dos jogos",lances]);
-  const atlS=ATLETAS_2026.filter(a=>a.st).map(a=>{ const x=statsAtl(a,""), av=avaliacaoAtl(st,a); return {"Atleta":a.nome,"Posição":a.pos,"Nascimento":a.nasc||"","Jogos":x.appearances,"Titular":x.matchesStarted,"Minutos":x.minutesPlayed,"Nota média (Sofascore)":x.rating!=null?+x.rating.toFixed(2):null,"Gols":x.goals,"Assistências":x.assists,"Finalizações":x.totalShots,"No alvo":x.shotsOnTarget,"Passes certos %":x.passPct!=null?Math.round(x.passPct):null,"Passes decisivos":x.keyPasses,"Dribles":x.successfulDribbles,"Duelos ganhos":x.totalDuelsWon,"Aéreos ganhos":x.aerialDuelsWon,"Recuperações":x.ballRecovery,"Amarelos":x.yellowCards,"Vermelhos":x.redCards,"Defesas":x.saves,"Nível":av.nv!=null?+av.nv.toFixed(1):null,"Potencial":av.pt!=null?+av.pt.toFixed(1):null}; });
+  const atlS=atletasBase(st).filter(a=>a.st).map(a=>{ const x=statsAtl(a,""), av=avaliacaoAtl(st,a); return {"Atleta":a.nome,"Posição":a.pos,"Nascimento":a.nasc||"","Jogos":x.appearances,"Titular":x.matchesStarted,"Minutos":x.minutesPlayed,"Nota média (Sofascore)":x.rating!=null?+x.rating.toFixed(2):null,"Gols":x.goals,"Assistências":x.assists,"Finalizações":x.totalShots,"No alvo":x.shotsOnTarget,"Passes certos %":x.passPct!=null?Math.round(x.passPct):null,"Passes decisivos":x.keyPasses,"Dribles":x.successfulDribbles,"Duelos ganhos":x.totalDuelsWon,"Aéreos ganhos":x.aerialDuelsWon,"Recuperações":x.ballRecovery,"Amarelos":x.yellowCards,"Vermelhos":x.redCards,"Defesas":x.saves,"Nível":av.nv!=null?+av.nv.toFixed(1):null,"Potencial":av.pt!=null?+av.pt.toFixed(1):null}; });
   extras.push(["Scout de atletas",atlS]);
   const jg=porJogador(st.jogos).sort((a,b)=>b.g-a.g||b.a-a.a).map(x=>({"Jogador":x.nome,"Gols":x.g,"Pênaltis":x.pen,"Assistências":x.a,"Amarelos":x.am,"Expulsões":x.v,"Entrou":x.ent,"Saiu":x.sai}));
   if(jg.length) extras.push(["Jogadores (lances)",jg]);
@@ -4101,17 +4277,18 @@ function useTema(){
 function App(){
   const store=useStore();
   const {state:st, sync, modo, user, entrar, sair, podeEditar:podeEditar0}=store;
-  CLUBE_ATUAL=clubeDoEstado(st);
-  const meuPerfil=perfilDoUsuario(st,user&&user.nick);
+  CLUBE_ATUAL=clubeDoEstado(st); indexarAtletas(st);
+  const {ficha,clubes,clube,pronto}=store; const dentro=modo!=="nuvem"||!!(user&&ficha&&ficha.status==="ativo");
+  const meuPerfil=ficha&&ficha.perfil?ficha.perfil:perfilDoUsuario(st,user&&user.nick); const admin=meuPerfil==="Administrador"; const [troca,setTroca]=useState(false), [novoC,setNovoC]=useState(false), [bv,setBv]=useState(false);
   const [tema,setTema]=useTema();
   const ler=()=>{ let h=(location.hash||"").slice(1); h=ALIAS[h]||h; return TITULOS[h]?h:"inicio"; };
   const celular = () => { try{ return window.matchMedia("(max-width: 860px)").matches; }catch(e){ return false; } };
   const [tab,setTab]=useState(()=>{ if(celular()){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} return "inicio"; } return ler(); });
-  const [menu,setMenu]=useState(false); const btMenu=useRef(null), subRef=useRef(null);
+  const [menu,setMenu]=useState(false); const btMenu=useRef(null), subRef=useRef(null), resumoR=useRef("");
   const [fixo,setFixo0]=useState(()=>{ try{ return localStorage.getItem("scoutpro.menufixo")==="1"; }catch(e){ return false; } });
   const setFixo=v=>{ setFixo0(v); setMenu(false); try{ localStorage.setItem("scoutpro.menufixo",v?"1":""); }catch(e){} };
   const [largo,setLargo]=useState(()=>innerWidth>=1200); useEffect(()=>{ const f=()=>setLargo(innerWidth>=1200); addEventListener("resize",f); return ()=>removeEventListener("resize",f); },[]);
-  usePaletaClube(st,tema);
+  usePaletaClube(dentro&&pronto?st:null,tema);
   useEffect(()=>{ const c=subRef.current, a=c&&c.querySelector(".on"); if(a) c.scrollLeft=a.offsetLeft-c.clientWidth/2+a.offsetWidth/2; },[tab]);
   const [verComo,setVerComo]=useState(()=>{ try{ return sessionStorage.getItem("scoutpro.vercomo")||""; }catch(e){ return ""; } });
   const setVerComoS=v=>{ setVerComo(v); try{ sessionStorage.setItem("scoutpro.vercomo",v); }catch(e){} };
@@ -4120,10 +4297,14 @@ function App(){
   const [msg,setMsg]=useState(null); const tm=useRef();
   const toast=useCallback(t=>{ setMsg(t); clearTimeout(tm.current); tm.current=setTimeout(()=>setMsg(null),3200); },[]);
   useEffect(()=>{ // Histórico de login: um registro por sessão do navegador, depois que o banco sincronizou
-    if(!user||sync!=="online") return; const ch="scoutpro.login."+user.nick; try{ if(sessionStorage.getItem(ch)) return; sessionStorage.setItem(ch,"1"); }catch(e){ return; }
+    if(!user||!pronto||sync!=="online") return; const ch="scoutpro.login."+CLUBE_ID+"."+user.nick; try{ if(sessionStorage.getItem(ch)) return; sessionStorage.setItem(ch,"1"); }catch(e){ return; }
     const ua=navigator.userAgent||""; const disp=(/iPhone|iPad/.test(ua)?"iPhone/iPad":/Android/.test(ua)?"Android":/Mac/.test(ua)?"Mac":/Windows/.test(ua)?"Windows":"Outro")+" · "+(/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":/Firefox\//.test(ua)?"Firefox":"navegador");
     store.update(s=>({...s,logins:[{nick:user.nick,at:new Date().toISOString(),disp},...(s.logins||[])].slice(0,500)}));
-  },[user&&user.nick,sync]);
+  },[user&&user.nick,sync,pronto,clube]);
+  useEffect(()=>{ if(!pronto||!user||modo!=="nuvem") return; try{ const k="scoutpro.bv."+user.uid; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(e){ return; } setBv(true); },[pronto,user&&user.uid]);
+  useEffect(()=>{ // nome, escudo e cor do clube também ficam no resumo usado na troca de clube
+    if(modo!=="nuvem"||!pronto||!admin||!podeEditar0||store.falta) return; const c=clubeDoEstado(st), r=(clubes||[]).find(x=>x.id===clube); if(user.dono&&!r) return; if(r&&!r.novo&&["nome","nomeCompleto","sigla","cidade","uf","escudo","cor"].every(k=>(r[k]||"")===(c[k]||""))) return; if(!user.dono&&resumoR.current===JSON.stringify(c)) return; resumoR.current=JSON.stringify(c); const tmr=setTimeout(()=>store.resumirClube(c).catch(()=>{}),900); return ()=>clearTimeout(tmr);
+  },[clube,pronto,clubes,JSON.stringify((st.config||{}).clube||null)]);
   useEffect(()=>{ const f=()=>{ setTab(ler()); setMenu(false); window.scrollTo(0,0); }; window.addEventListener("hashchange",f); return ()=>window.removeEventListener("hashchange",f); },[]);
   const go=k=>{ location.hash=k; };
   useEffect(()=>{ // rótulos das colunas em cada célula (usados no layout de celular)
@@ -4141,16 +4322,18 @@ function App(){
     m.setAttribute("content", tab==="gestao-elenco" ? base+",minimum-scale=0.3,maximum-scale=5,user-scalable=yes" : base+",maximum-scale=1,user-scalable=no");
     document.body.classList.toggle("zoom-ok", tab==="gestao-elenco");
   },[tab]);
-  if(modo==="offline" || (modo==="nuvem" && !user) || (modo==="conectando" && window.SCOUTPRO_FIREBASE && window.SCOUTPRO_FIREBASE.apiKey)) return html`<${TelaLogin} entrar=${entrar} modo=${modo}/>`;
+  if(modo==="offline" || (modo==="nuvem" && !user) || (modo==="conectando" && window.SCOUTPRO_FIREBASE && window.SCOUTPRO_FIREBASE.apiKey)) return html`<${TelaLogin} store=${store}/>`;
+  if(!dentro) return html`<${TelaSemClube} store=${store}/>`;
+  if(modo==="nuvem"&&!pronto) return html`<div class="bv quieto" role="status"><div class="bv-t"><b>Abrindo o clube…</b></div></div>`;
   const t=TIT_H[tab]||TITULOS[tab][1], s=TITULOS[tab][2];
   const gNav=NAV.find(([,it])=>it.some(([k])=>k===tab)); const irmas=gNav?gNav[1].filter(([k])=>podeVer(st,perfil,k)):[];
-  const nome=USUARIOS[user?.nick]||user?.nick;
+  const nome=(((st.config||{}).usuarios||{})[user?.nick]||{}).nome||USUARIOS[user?.nick]||user?.nome||user?.nick;
   const fechar=foco=>{ setMenu(false); if(foco&&btMenu.current) btMenu.current.focus(); };
-  const P_ = {st, up, toast, go, user};
+  const P_ = {st, up, toast, go, user, store, adm:admin, meuPerfil};
   const Fx=(aba,el)=>html`<${Fixo} aba=${aba}>${el}<//>`;
   const cad=sub=>html`<${Cadastros} key=${sub} ...${P_} sub=${sub}/>`;
   const pagina = {
-    "inicio":html`<${Inicio} ...${P_}/>`,
+    "inicio":html`<${Inicio} key=${clube} ...${P_}/>`,
     "cad-usuario":cad("Usuário"), "cad-time":cad("Time"), "cad-estadio":cad("Estádio"), "cad-pessoa":cad("Pessoa"), "cad-competicao":cad("Competição"), "cad-partida":cad("Partida"), "cad-anexo":cad("Anexo"),
     "ao-vivo":html`<${AoVivo} ...${P_}/>`, "jogos":html`<${Jogos} ...${P_}/>`, "treinos":html`<${Treinos} ...${P_}/>`, "elenco":html`<${ElencoWS} ...${P_}/>`,
     "mercado-dashboard":Fx(["Jogadores","Cadastro"],html`<${Mercado} ...${P_}/>`), "mercado-sombra":Fx("Equipe sombra",html`<${Mercado} ...${P_}/>`),
@@ -4161,15 +4344,16 @@ function App(){
     "fisio-dashboard":Fx("Painel clínico",html`<${Fisioterapia} ...${P_}/>`), "fisio-lesoes":Fx("Lesões",html`<${Fisioterapia} ...${P_}/>`), "fisio-atendimentos":Fx("Atendimentos",html`<${Fisioterapia} ...${P_}/>`),
     "fisio-queixa":html`<${Queixas} ...${P_}/>`, "fisio-recovery":html`<${Recovery} ...${P_}/>`, "fisio-historico":html`<${HistoricoFisio} key="h" st=${st}/>`, "fisio-historico-jogador":html`<${HistoricoFisio} key="hj" st=${st} porJogador=${true}/>`,
     "fisio-status":html`<${StatusFisio} ...${P_}/>`, "fisio-condutas":html`<${Condutas} ...${P_}/>`,
-    "adm-logins":html`<${HistoricoLogin} st=${st}/>`, "adm-acessos":html`<${Acessos} ...${P_} verComo=${verComo} setVerComo=${setVerComoS}/>`,
-    "conta":html`<${MinhaConta} ...${P_}/>`, "conta-senha":html`<${TrocarSenha} trocarSenha=${store.trocarSenha} toast=${toast}/>`, "conta-sair":html`<${Sair} sair=${sair} user=${user}/>`,
+    "adm-logins":html`<${HistoricoLogin} st=${st}/>`, "adm-acessos":html`<${Acessos} ...${P_} verComo=${verComo} setVerComo=${setVerComoS} aoMudarPerfil=${(p,v)=>{ if(modo!=="nuvem"||store.falta) return; const parar=store.equipe.ouvir(clube,x=>{ if(!x.membros) return; setTimeout(()=>parar(),0); x.membros.filter(m=>m.status==="ativo"&&m.perfil===p&&m.edita!==v).forEach(m=>store.equipe.salvar(clube,m.uid,{edita:v}).catch(()=>{})); },()=>{}); }}/>`,
+    "conta":html`<div class="grid"><${MinhaConta} key=${clube} ...${P_}/>${modo==="nuvem"&&user?html`<${Conexoes} store=${store} toast=${toast}/>`:null}</div>`, "conta-senha":html`<${TrocarSenha} trocarSenha=${store.trocarSenha} toast=${toast}/>`, "conta-sair":html`<${Sair} sair=${sair} user=${user}/>`,
   }[tab];
   const liberado=podeVer(st,perfil,tab); const preso=fixo&&largo;
   return html`<${EDIT.Provider} value=${podeEditar}><div class=${"shell"+(preso?" fixado":"")}>
     <header class="topo">${preso?null:html`<button type="button" class="bt-menu" ref=${btMenu} aria-expanded=${menu} aria-controls="menu-flut" onClick=${()=>setMenu(!menu)}>${menu?IC_X:IC_MENU}Menu</button>`}<a class="brand" href="#inicio" aria-label="Scout Pro, ir para a Home">${LOGO}<b>Scout<em>Pro</em></b></a>
-      <div class="topo-d"><a class="clube-t" href="#cad-time" aria-label=${NC()+", editar o clube"}><img src=${CRESTC()} alt=""/><span>${NC()}</span></a>
+      <div class="topo-d">${user&&user.dono?html`<button type="button" class="clube-t" aria-haspopup="dialog" aria-expanded=${troca} aria-label=${NC()+", trocar de clube"} onClick=${()=>setTroca(!troca)}><img src=${CRESTC()} alt=""/><span>${NC()}</span>${SETA}</button>`:html`<a class="clube-t" href=${podeVer(st,perfil,"cad-time")?"#cad-time":"#inicio"} aria-label=${NC()}><img src=${CRESTC()} alt=""/><span>${NC()}</span></a>`}
         <button type="button" class="bt-red" aria-label="Alternar entre claro e escuro" title="Claro ou escuro" onClick=${e=>setTema(temaEscuro(tema)?"light":"black",e)}>${IC_TEMA}</button>
         <a class="bt-red" href="#conta" aria-label="Minha conta">${user?iniciais(nome):IC.conta}</a></div></header>
+    ${troca&&user&&user.dono?html`<${TrocaClube} store=${store} fechar=${()=>setTroca(false)} novo=${()=>setNovoC(true)}/>`:null}${novoC?html`<${NovoClube} store=${store} toast=${toast} fechar=${()=>setNovoC(false)}/>`:null}${bv?html`<${BoasVindas} nome=${(nome||"").includes("@")?"":(nome||"").split(" ")[0]} fim=${()=>setBv(false)}/>`:null}
     ${menu&&!preso?html`<div class="flut-fora" onClick=${()=>fechar()}></div>`:null}
     ${menu||preso?html`<${MenuFlut} st=${st} perfil=${perfil} tab=${tab} fixo=${preso} setFixo=${setFixo} fechar=${fechar}>
       <div class="themes" role="group" aria-label="Tema">${TEMAS.map(x=>html`<button key=${x.k} type="button" class=${tema===x.k?"on":""} aria-pressed=${tema===x.k} onClick=${e=>setTema(x.k,e)}>${x.n}</button>`)}</div>

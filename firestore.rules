@@ -1,12 +1,59 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Só usuários cadastrados (login por nickname ou CPF) leem e gravam.
-    function editor() {
-      return request.auth != null
-        && request.auth.token.email in ['ciceroav@scoutpro.app', 'phsouzaleao@scoutpro.app', 'teste@scoutpro.app'];
+    // Dono do Scout Pro: único que cria clubes e troca entre eles.
+    function logado() { return request.auth != null; }
+    function dono() { return logado() && request.auth.token.email == 'ciceroav@scoutpro.app'; }
+    // Contas que já existiam antes dos vários clubes: continuam só no Santa Cruz.
+    function antigo(clube) { return logado() && clube == 'santa-cruz' && request.auth.token.email in ['phsouzaleao@scoutpro.app', 'teste@scoutpro.app']; }
+    // Ficha de membro: só vale para o clube onde está gravada e depois de aprovada.
+    function ativo(clube) { return logado() && exists(/databases/$(database)/documents/clubes/$(clube)/membros/$(request.auth.uid)) && ficha(clube).status == 'ativo'; }
+    function ficha(clube) { return get(/databases/$(database)/documents/clubes/$(clube)/membros/$(request.auth.uid)).data; }
+    function membro(clube) { return dono() || antigo(clube) || ativo(clube); }
+    function editor(clube) { return dono() || antigo(clube) || (ativo(clube) && ficha(clube).edita == true); }
+    function admin(clube) { return dono() || antigo(clube) || (ativo(clube) && ficha(clube).perfil == 'Administrador'); }
+
+    // Dados do Santa Cruz: ficam onde sempre estiveram.
+    match /scoutpro_dados/{area} {
+      allow read: if membro('santa-cruz');
+      allow write: if editor('santa-cruz');
     }
-    match /scoutpro_dados/{area} { allow read, write: if editor(); }
+
+    match /clubes/{clube} {
+      allow get: if membro(clube);
+      allow list, create, delete: if dono();
+      allow update: if admin(clube);
+
+      match /dados/{area} {
+        allow read: if membro(clube);
+        allow write: if editor(clube);
+      }
+      match /membros/{uid} {
+        allow get: if logado() && (request.auth.uid == uid || admin(clube));
+        allow list: if admin(clube);
+        // Pedido de acesso: a própria pessoa, sempre pendente, e só com um convite válido deste clube.
+        allow create: if admin(clube) || (logado() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['nome', 'email', 'status', 'perfil', 'edita', 'convite', 'em'])
+          && request.resource.data.status == 'pendente' && request.resource.data.perfil == '' && request.resource.data.edita == false
+          && request.resource.data.email == request.auth.token.email
+          && exists(/databases/$(database)/documents/convites/$(request.resource.data.convite))
+          && get(/databases/$(database)/documents/convites/$(request.resource.data.convite)).data.clube == clube);
+        allow update: if admin(clube);
+        allow delete: if admin(clube) || (logado() && request.auth.uid == uid);
+      }
+      match /privado/{item} { allow read, write: if admin(clube); }
+    }
+
+    // Convite: quem tem o código vê o nome e o escudo do clube. Ninguém consegue listar os códigos.
+    match /convites/{codigo} {
+      allow get: if true;
+      allow list, update: if false;
+      allow create: if admin(request.resource.data.clube);
+      allow delete: if admin(resource.data.clube);
+    }
+    // Em qual clube cada conta entra. O acesso de verdade é conferido na ficha de membro.
+    match /usuarios/{uid} { allow read, write: if logado() && request.auth.uid == uid; }
+
     match /{document=**} { allow read, write: if false; }
   }
 }

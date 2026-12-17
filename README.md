@@ -2,7 +2,7 @@
 
 # Scout Pro
 
-App web de scout, análise e gestão de elenco para departamentos de análise de futebol. Não fica preso a um clube: o clube atual (nome, sigla, escudo) é definido em **Cadastro › Time › Meu clube**. Em 2026 o clube é o **Santa Cruz F.C.** (Recife-PE). Os dados começam em 2026.
+App web de scout, análise e gestão de elenco para departamentos de análise de futebol. Não fica preso a um clube: o clube atual (nome, sigla, escudo) é editado em **Cadastro › Time › Meu clube**. Em 2026 o clube é o **Santa Cruz F.C.** (Recife-PE). Os dados começam em 2026.
 
 **Acesse:** https://cicer0liveira27-star.github.io/Scout-Pro/
 
@@ -21,10 +21,12 @@ App web de scout, análise e gestão de elenco para departamentos de análise de
 - **Conta:** Minha Conta, Trocar Senha e Sair.
 
 ## Acesso e banco de dados
-O app só abre com login. Cada pessoa entra com o **nickname** ou o **CPF** e a senha. Os dados ficam no **Firebase Firestore** (projeto `scout-pro-736bc`, região São Paulo) e sincronizam em tempo real entre quem está conectado.
+O app só abre com login: Google, Apple, e-mail e senha, ou o apelido/CPF das contas antigas. Os dados ficam no **Firebase Firestore** (projeto `scout-pro-736bc`, região São Paulo) e sincronizam em tempo real.
 
-No primeiro acesso de cada pessoa, a conta é criada automaticamente quando ela entra com o nickname (ou CPF) e a senha inicial combinada. A sessão não fica salva: ao fechar o navegador é preciso entrar de novo.
+**Vários clubes.** Cada clube tem os próprios dados e a própria equipe. Só a conta `ciceroav` cria clubes e troca entre eles, pelo escudo no topo. O Santa Cruz continua em `scoutpro_dados`; os outros ficam em `clubes/{clube}/dados`.
 
-**Adicionar uma pessoa:** inclua o nickname em `USUARIOS` no `index.html` (e o hash do CPF em `CPF_HASH`, se ela for entrar pelo CPF) e o e-mail interno `NICKNAME@scoutpro.app` na função `editor()` das regras do Firestore.
+**Dar acesso a alguém.** Cadastro › Usuário › Criar convite. A pessoa abre o link, cria a conta e pede acesso; o administrador do clube aprova e escolhe o perfil. Ela só enxerga aquele clube.
+
+**Quem garante a separação** são as regras em `firestore.rules`, que precisam ser publicadas no Console do Firebase (Firestore Database › Regras) sempre que o arquivo mudar. Google e Apple são ligados em Authentication › Método de login.
 
 Arquivo único: `index.html` (React 18 + htm + SheetJS via CDN).
