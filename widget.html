@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Jogos no 365Scores</title>
+<style>html,body{margin:0;background:transparent;font-family:system-ui,sans-serif}iframe{border:0;width:100%;height:100vh;display:block}#powered-by{font-size:12px;color:#777;padding:8px 4px}#powered-by a{color:inherit}</style></head>
+<body><script>
+/* Página isolada: roda o widget oficial do 365Scores sem acesso ao login nem aos dados do Scout Pro */
+(function(){
+  var q=new URLSearchParams(location.search), id=q.get("id")||"", tipo=q.get("tipo")||"entityScores", ent=q.get("ent")||"team", w=q.get("w")||"";
+  if(!/^\d{1,8}$/.test(id)||!/^[A-Za-z]{3,30}$/.test(tipo)||!/^[A-Za-z]{3,20}$/.test(ent)||!/^[0-9a-f-]{0,40}$/i.test(w)) return;
+  if(window.origin!=="null"){ /* aberta direto: entra na caixa isolada */ var f=document.createElement("iframe"); f.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox"); f.src=location.href; f.title="Jogos no 365Scores"; document.body.appendChild(f); return; }
+  var d=document.createElement("div"); d.dataset.widgetType=tipo; d.dataset.entityType=ent; d.dataset.entityId=id; d.dataset.lang="pt-br"; if(w) d.dataset.widgetId=w; document.body.appendChild(d);
+  var p=document.createElement("div"); p.id="powered-by"; p.innerHTML='Desenvolvido por <a id="powered-by-link" href="https://www.365scores.com" target="_blank" rel="noopener">365Scores.com</a>'; document.body.appendChild(p);
+  var s=document.createElement("script"); s.src="https://widgets.365scores.com/main.js"; document.body.appendChild(s);
+  var u=0, mede=function(){ var h=Math.ceil(Math.max(d.getBoundingClientRect().bottom,p.getBoundingClientRect().bottom)); if(h!==u){ u=h; parent.postMessage({scoutproWidget:1,h:h,ok:d.childElementCount>0},"*"); } };
+  new ResizeObserver(mede).observe(document.body); setInterval(mede,1000); s.onerror=function(){ parent.postMessage({scoutproWidget:1,erro:1},"*"); };
+})();
+</script></body></html>

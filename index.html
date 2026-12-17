@@ -1017,6 +1017,10 @@ html.abrindo,html.abrindo body{background:#0a0b0c!important}html.abrindo{min-hei
 .dp-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:4px 0}.dp-l>div{display:grid;gap:4px;align-content:start;min-width:0}.dp-i{display:flex;gap:8px;min-width:0}.dp-i .btn{flex:none}.dp-e{margin:0;font-size:13px;color:var(--bad)}.dp-b{display:flex;gap:8px;flex-wrap:wrap}
 .rs-form label.dp-m{flex-direction:row;align-items:flex-start;gap:12px;padding:8px 0;cursor:pointer}.dp-m input{width:22px;height:22px;flex:none;accent-color:var(--marca)}.dp-m span{display:grid;font-size:15px}.dp-m small{font-size:13px;color:var(--mute)}
 .rs-grid>label{justify-content:flex-end}
+
+/* 365Scores */
+.w3{display:grid;gap:10px;min-width:0}.w3 header{display:flex;justify-content:space-between;align-items:center;gap:12px}.w3 h2{font-size:18px;margin:0}.w3 iframe{width:100%;border:0;border-radius:var(--r);background:#fff;display:block;color-scheme:light}.w3 .note{margin:0}
+.w3-ok,.w3-c{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}.w3-c .field{flex:1 1 220px;min-width:0;max-width:none}.w3-c small{flex-basis:100%}.w3-ok a{color:var(--marca)}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -2612,6 +2616,14 @@ function NumerosAtl({st,nome}){
 }
 
 /* ---------- Jogos (cartões com vídeos, como no WilScout) ---------- */
+/* Widget oficial do 365Scores: aceita o código copiado do site ou o link do time */
+function lerW365(t){ const s=String(t||""), at=k=>(s.match(new RegExp("data-"+k+"=[\"']([\\w-]{1,40})[\"']"))||[])[1]||""; const id=at("entity-id"); if(id&&/^\d+$/.test(id)) return {id,tipo:at("widget-type")||"entityScores",ent:at("entity-type")||"team",w:at("widget-id")}; const m=s.match(/365scores\.com\/\S*?team\/[\w-]*?-(\d{1,8})(?:[/?#]|$)/i); return m?{id:m[1],tipo:"entityScores",ent:"team",w:""}:null; }
+function Campo365({v,salvar}){ const [t,setT]=useState(""), [e,setE]=useState(""); const usar=x=>{ const r=lerW365(x); if(!r){ setE("Cole o código do widget ou o link do time no 365Scores."); return; } setE(""); setT(""); salvar(r); };
+  return v&&v.id?html`<div class="w3-ok"><span>Ligado ao time ${v.id} do 365Scores. Aparece em <a href="#jogos">Jogos</a>.</span><button type="button" class="btn sm ghost ro-hide" onClick=${()=>salvar("")}>Remover</button></div>`:html`<div class="w3-c"><input class="field" id="mc-w365" placeholder="Cole o código do widget ou o link do time" value=${t} onInput=${x=>setT(x.target.value)} onPaste=${x=>{ const c=x.clipboardData&&x.clipboardData.getData("text"); if(c&&lerW365(c)){ x.preventDefault(); usar(c); } }}/><button type="button" class="btn ro-hide" disabled=${!t.trim()} onClick=${()=>usar(t)}>Ligar</button>${e?html`<small class="dp-e">${e}</small>`:null}</div>`; }
+function Widget365({v}){ const ref=useRef(null), [h,setH]=useState(0), [erro,setErro]=useState(false), [ab,setAb]=useState(()=>{ try{ return localStorage.getItem("scoutpro.w365")!=="0"; }catch(e){ return true; } });
+  useEffect(()=>{ if(!ab) return; let ok=false; setErro(false); setH(0); const f=e=>{ if(!ref.current||e.source!==ref.current.contentWindow||!e.data||!e.data.scoutproWidget) return; if(e.data.erro){ setErro(true); return; } if(e.data.ok){ ok=true; setErro(false); setH(Math.min(1400,Math.max(120,+e.data.h||0))); } }; addEventListener("message",f); const t=setTimeout(()=>{ if(!ok) setErro(true); },15000); return ()=>{ removeEventListener("message",f); clearTimeout(t); }; },[ab,v.id]);
+  const alt=()=>{ setAb(!ab); try{ localStorage.setItem("scoutpro.w365",ab?"0":"1"); }catch(e){} };
+  return html`<section class="w3"><header><h2>Agenda e placar no 365Scores</h2><button type="button" class="btn sm" aria-expanded=${ab} onClick=${alt}>${ab?"Esconder":"Mostrar"}</button></header>${ab?html`${erro?html`<p class="note">O 365Scores não respondeu. Pode ser a internet ou um bloqueador de anúncios.</p>`:!h?html`<p class="note" role="status">Carregando…</p>`:null}<iframe ref=${ref} key=${v.id} title="Jogos do clube no 365Scores" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade" src=${"widget.html?"+new URLSearchParams({id:v.id,tipo:v.tipo||"entityScores",ent:v.ent||"team",w:v.w||""})} style=${{height:(h||1)+"px"}}></iframe>`:null}</section>`; }
 function Jogos({st,up,toast,go}){
   const [comp,setComp]=useState(""); const [vid,setVid]=useState(null); const [edit,setEdit]=useState(null); const [ini]=useState(()=>{ const x=JOGO_ABRIR; JOGO_ABRIR=null; return x; });
   const comps=[...new Set(st.jogos.map(j=>j.competicao).filter(Boolean))];
@@ -2620,6 +2632,7 @@ function Jogos({st,up,toast,go}){
   const lk=(u,l)=>u?html`<a class="btn sm ghost" href=${u} target="_blank" rel="noopener">${l}</a>`:null;
   return html`<div class="grid">
     <div class="toolbar" style=${{marginBottom:0,justifyContent:"space-between"}}><${Seg} rot="Competição" itens=${[["","Todas"],...comps.map(c=>[c,c])]} v=${comp} set=${setComp}/><button class="btn primary ro-hide" onClick=${()=>setEdit(novaPartida(st))}>${I.plus}Nova partida</button></div>
+    ${clubeDoEstado(st).w365?html`<${Widget365} v=${clubeDoEstado(st).w365}/>`:null}
     <${JogosPorMes} lista=${lista} linha=${j=>{ const po=j.pos||{}, pre=j.pre||{}; return html`<${JogoLinha} key=${j.id} st=${st} j=${j} up=${up} ini=${ini===j.id}>
       <div class="jg-acoes" style=${{borderTop:0,paddingTop:0}}>${v(j,"transmissao","Transmissão")}${v(j,"camera","Câmera aberta")}${v(j,"banco","Banco de reservas")}${v(j,"video","Pós-jogo")}${v(j,"video","Pré-jogo","pre")}
         ${po.sumula?lk(sumulaUrl(po.sumula),"Súmula"):null}${lk(po.relatorio,"Relatório do jogo")}${lk(pre.relatorio,"Relatório do adversário")}${lk(po.desempenho,"Desempenho do elenco")}
@@ -3522,7 +3535,7 @@ function Cadastros({st,up,toast,user,sub,store,adm}){
             <${CampoCor} cl=${cl} setCl=${setCl} toast=${toast}/>
           </div></div>
         <p class="note" style=${{margin:"8px 0 0"}}>Toque no escudo para trocar a imagem. O que você muda aqui é salvo sozinho.</p>
-        <div class="cor-lin" style=${{marginTop:"14px"}}><${Campo_} l="Página no ZeroZero ou oGol"><${CampoSalva} id="mc-zz" placeholder="https://…" v=${cl.zz} salvar=${v=>setCl("zz",v)}/><//><button class="btn primary ro-hide" style=${{alignSelf:"end"}} onClick=${()=>setImp(true)}>Trazer elenco e jogos</button></div><${ExcluirClube} st=${st} store=${store} toast=${toast}/></div>
+        <div class="cor-lin" style=${{marginTop:"14px"}}><${Campo_} l="Página no ZeroZero ou oGol"><${CampoSalva} id="mc-zz" placeholder="https://…" v=${cl.zz} salvar=${v=>setCl("zz",v)}/><//><button class="btn primary ro-hide" style=${{alignSelf:"end"}} onClick=${()=>setImp(true)}>Trazer elenco e jogos</button></div><div style=${{marginTop:"14px"}}><${Campo_} l="Widget do 365Scores"/><${Campo365} v=${cl.w365} salvar=${v=>setCl("w365",v)}/></div><${ExcluirClube} st=${st} store=${store} toast=${toast}/></div>
       ${imp?html`<${Importar} st=${st} up=${up} toast=${toast} zz=${cl.zz||(st.adversarios.find(a=>normNome(a.nome)===normNome(NC()))||{}).zz} sofa=${cl.sofa} setLink=${setCl} fechar=${()=>setImp(false)}/>`:null}
       <div style=${{margin:"10px 0 -2px"}}><h2>Adversários</h2><p class="note" style=${{margin:"2px 0 0"}}>Times contra quem o ${NC()} joga. Cada campo é salvo quando você sai dele.</p></div>
       <div class="toolbar" style=${{marginBottom:0}}>${busca("Buscar time")}<button class="btn primary ro-hide" onClick=${()=>{ ad.add({nome:"",nomeCompleto:"",sigla:"",escudo:"",serie:"",estadio:"",uf:"",zz:"",sistema:"",fortes:"",fracos:"",obs:""}); toast("Novo time no topo da lista"); }}>${I.plus}Novo adversário</button><${BotaoEscudos} st=${st} up=${up} toast=${toast} cl=${cl} setCl=${setCl}/><${ImportarEscudos} up=${up} toast=${toast}/></div>
