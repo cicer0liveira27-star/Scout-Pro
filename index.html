@@ -917,10 +917,10 @@ body.t-black .ent-conta img.apple,body.t-dark .ent-conta img.apple{filter:none}
 .bv-g{animation:gira .95s cubic-bezier(.2,.9,.25,1.15) calc(.1s + var(--t)) both}.bv-e{animation:balanca 3.6s ease-in-out calc(1.05s + var(--t)) infinite}
 .bv-e img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;backface-visibility:visible}.bv-e img.lado{filter:brightness(.42) saturate(.85)}
 .bv-b{position:absolute;inset:0;transform:translateZ(7.6px);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) 150% 0/280% 100% no-repeat;animation:brilho .85s ease-in-out calc(.95s + var(--t)) both}
-.bv-s{position:absolute;left:14%;right:14%;bottom:-26px;height:20px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(10px);animation:sombra .95s ease-out calc(.1s + var(--t)) both}
+.bv-s{position:absolute;left:6%;right:6%;bottom:-30px;height:26px;background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.38) 45%,transparent);animation:sombra .95s cubic-bezier(.2,.9,.25,1.15) calc(.1s + var(--t)) both,sombra2 3.6s ease-in-out calc(1.05s + var(--t)) infinite}
 .bv-o{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:onda 1.1s ease-out calc(.8s + var(--t)) both}.bv-o.dois{animation-delay:calc(1s + var(--t))}
 @keyframes gira{0%{opacity:0;transform:rotateY(-190deg) rotateX(20deg) scale(.55)}45%{opacity:1}100%{opacity:1;transform:none}}@keyframes balanca{0%,100%{transform:none}25%{transform:rotateY(24deg) rotateX(3deg) translateY(-4px)}75%{transform:rotateY(-24deg) rotateX(-3deg) translateY(-4px)}}
-@keyframes brilho{from{background-position:150% 0}to{background-position:-50% 0}}@keyframes sombra{from{opacity:0;transform:scaleX(.4)}}@keyframes onda{0%{opacity:0;transform:scale(.9)}20%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
+@keyframes brilho{from{background-position:150% 0}to{background-position:-50% 0}}@keyframes sombra{0%{opacity:0;transform:scale(.55)}45%{opacity:1}100%{opacity:1;transform:none}}@keyframes sombra2{0%,100%{transform:none}25%,75%{transform:scale(.9,.94)}}@keyframes onda{0%{opacity:0;transform:scale(.9)}20%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
 .bv.parado *{animation:none!important}.bv.parado .bv-o,.bv.parado .bv-b{display:none}
 .bv-t{text-align:center;display:flex;flex-direction:column;gap:8px;padding:0 24px;animation:sobe .6s calc(.6s + var(--t,0ms)) var(--ease) backwards}.bv-t span{font-size:15px}.bv-t b{font-size:clamp(28px,4vw,42px);font-weight:600;letter-spacing:-.03em}
 /* ---------- Clubes e equipe ---------- */
@@ -1003,6 +1003,13 @@ html.abrindo,html.abrindo body{background:#0a0b0c!important}html.abrindo{min-hei
 .pa-r{display:flex;align-items:center;gap:8px;text-align:right}.pa-r>span>b{display:block;font-size:15px;font-weight:600}.pa-r>span>small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
 .pa-x{padding:2px 14px 14px 78px;display:grid;gap:8px;font-size:14px;color:var(--mute)}.pa-x p{margin:0}.pa-x .mm{display:flex;flex-wrap:wrap;gap:8px}.pa-x .btn{min-height:44px}
 @media (min-width:761px){.planilha select.cell[id^="pos-"]{min-width:76px}.planilha select.cell[id^="st-"]{min-width:136px}}
+
+/* trazer dados do atleta */
+.td{display:grid;gap:10px}.td label{font-size:14px;color:var(--mute)}.td .field{width:100%;max-width:none;min-height:46px;font-size:16px}.td .note{margin:0}.td .btn,.td-r>.btn{min-height:46px;justify-content:center}
+.td-c,.td-r{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.td-c p,.td-r p{margin:0}.td-c .btn{display:grid;justify-items:start;gap:2px;text-align:left;border-radius:14px;padding:10px 16px}.td-c small{font-size:13px;color:var(--mute);font-weight:400}
+.td-r ul{list-style:none;margin:0;padding:0}.td-r li+li{border-top:1px solid var(--line)}.td-r li label{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 0;cursor:pointer}.td-r input{width:22px;height:22px;accent-color:var(--marca);flex:none}.td-r li span{display:grid}.td-r li b{font-size:16px;font-weight:600}.td-r li small{font-size:13px;color:var(--mute)}
+.pa-b .todo{grid-column:1/-1}
+.td-r ul li label{flex-direction:row!important;justify-content:flex-start;align-items:center!important}.td-r ul li span{display:grid!important;flex:1;min-width:0;text-align:left}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1363,10 +1370,10 @@ function useStore(){
     try{ await fsM.setDoc(ref,{...pedido,foto}); }catch(e){ if(!negado(e)) throw e; await fsM.setDoc(ref,pedido); } // regras anteriores à foto
     await fsM.setDoc(fsM.doc(db,"usuarios",u.uid),{clube:c.clube,foto}); setUser(q=>({...q,foto})); seguirFicha(c.clube,u.uid); return c; };
   const desistir = async () => { const {fsM,db,auth}=nuvem(), u=auth.currentUser; if(ficha&&ficha.clube) try{ await fsM.deleteDoc(fsM.doc(db,"clubes",ficha.clube,"membros",u.uid)); }catch(e){} try{ await fsM.setDoc(fsM.doc(db,"usuarios",u.uid),{clube:"",foto:(user&&user.foto)||""}); }catch(e){} await aoEntrar(u); };
-  const trocarDeClube = async id => { if(id===CLUBE_ID) return; const c=(clubes||[]).find(x=>x.id===id); clubeLembrado(id); await abrirClube(id,c); };
+  const trocarDeClube = async id => { if(id===CLUBE_ID) return; const c=(clubes||[]).find(x=>x.id===id); clubeLembrado(id); try{ await palcoDaTroca(c||{nome:""}); await abrirClube(id,c); }catch(e){ palcoTira(0); throw e; } };
   const criarClube = async c => { const {fsM,db}=nuvem(); let id=normNome(c.nome).replace(/ /g,"-").slice(0,40)||"clube"; const usados=new Set((clubes||[]).map(x=>x.id)); let k=id,i=2; while(usados.has(k)) k=id+"-"+i++; id=k;
     const d={nome:c.nome,nomeCompleto:c.nomeCompleto||"",sigla:c.sigla||siglaDe(c.nome),cidade:c.cidade||"",uf:c.uf||"",escudo:c.escudo||"",cor:""};
-    await fsM.setDoc(fsM.doc(db,"clubes",id),{...d,em:new Date().toISOString()}); clubeLembrado(id); await abrirClube(id,d); return id; };
+    await fsM.setDoc(fsM.doc(db,"clubes",id),{...d,em:new Date().toISOString()}); clubeLembrado(id); try{ await palcoDaTroca(d); await abrirClube(id,d); }catch(e){ palcoTira(0); throw e; } return id; };
   /* apaga tudo do clube; o documento do clube sai por último, para dar para repetir se a internet cair no meio */
   const excluirClube = async id => { const {fsM,db}=nuvem(); if(!user||!user.dono||!id||id===CLUBE_RAIZ) throw {code:"permission-denied"};
     if(id===CLUBE_ID){ clearTimeout(timer.current); pend.current=null; writer.current=null; prontoR.current=false; setPronto(false); if(writing.current) await writing.current; if(subClube.current){ subClube.current(); subClube.current=null; } }
@@ -1481,16 +1488,20 @@ function Palco({img,clube,nome,cor,sai}){ const t=useRef(null); if(t.current===n
     <div class="bv-t"><span>${clube||""}</span><b>${nome?`Boas-vindas, ${nome}`:"Boas-vindas"}</b></div></div>`; }
 /* enquanto a sessão abre: usa o escudo da última entrada neste aparelho */
 function Abrindo({senao}){ const [a]=useState(lerAbre), tem=!!(a&&a.img); React.useLayoutEffect(()=>{ if(!tem) return; palcoMostra({...a,cor:a.v===2&&a.cor?a.cor:COR_PALCO}); return ()=>palcoTira(150); },[]); return tem?null:senao; }
-const COR_PALCO="#4a4f57", corDoPalco=p=>{ const c=CLUBE_ATUAL, x=hexOk(c.cor)?c.cor:p&&p[0]; return x&&!NEUTRA(x)?x:COR_PALCO; };
-function BoasVindas({nome,fim}){ const r=useRef(fim); r.current=fim; const src=CRESTC(), k=chaveCor(src), ant=useRef(lerAbre()).current, mesmo=ant&&ant.k===k&&ant.clube===NC(); const [img,setImg]=useState(mesmo?ant.img:null); const [sai,setSai]=useState(false); const [cor,setCor]=useState(()=>CACHE_CORES[k]?corDoPalco(CACHE_CORES[k]):mesmo&&ant.v===2&&ant.cor||COR_PALCO);
+/* troca de clube: o palco do clube tocado entra na hora, e o preparo começa quando a lista de clubes abre */
+const PALCOS={}; function prepararPalco(c){ const src=crestDe(c), k=chaveCor(src); return PALCOS[k]||(PALCOS[k]=Promise.all([recortarEscudo(src).catch(()=>src),coresDoClube(c.nome,src).catch(()=>null)]).then(([img,p])=>PALCOS[k].ok={v:2,k,img,clube:c.nome,cor:corDoPalco(p,c),troca:1})); }
+async function palcoDaTroca(c){ const nome=(lerAbre()||{}).nome||"", p=prepararPalco(c); ABRE_T0=0; if(!p.ok) palcoMostra({img:null,clube:c.nome,nome,cor:COR_PALCO}); const a={...(p.ok||await p),nome}; ABRE_T0=0; gravaAbre(a); palcoMostra(a); Object.keys(sessionStorage).filter(k=>k.startsWith("scoutpro.bv.")).forEach(k=>sessionStorage.removeItem(k)); }
+const COR_PALCO="#4a4f57", corDoPalco=(p,c=CLUBE_ATUAL)=>{ const x=hexOk(c.cor)?c.cor:p&&p[0]; return x&&!NEUTRA(x)?x:COR_PALCO; };
+function BoasVindas({nome,fim}){ const r=useRef(fim); r.current=fim; const src=CRESTC(), k=chaveCor(src), ant=useRef(lerAbre()).current, mesmo=ant&&ant.clube===NC()&&(ant.k===k||ant.troca); const [img,setImg]=useState(mesmo?ant.img:null); const [sai,setSai]=useState(false); const [cor,setCor]=useState(()=>CACHE_CORES[k]?corDoPalco(CACHE_CORES[k]):mesmo&&ant.v===2&&ant.cor||COR_PALCO);
   React.useLayoutEffect(()=>{ palcoMostra({img,clube:NC(),nome,cor,sai}); },[img,cor,sai,nome]); React.useLayoutEffect(()=>()=>palcoTira(0),[]);
   useEffect(()=>{ let v=true; coresDoClube(NC(),src).then(p=>v&&setCor(corDoPalco(p))); if(!mesmo){ ABRE_T0=0; const lim=setTimeout(()=>v&&setImg(x=>x||src),900); recortarEscudo(src).then(d=>{ if(v) setImg(x=>x||d); },()=>{ if(v) setImg(x=>x||src); }).then(()=>clearTimeout(lim)); } return ()=>{ v=false; }; },[]);
   useEffect(()=>{ if(!img) return; const falta=semMov()?600:Math.max(450,2300-tAbre()), a=setTimeout(()=>setSai(true),falta), b=setTimeout(()=>r.current(),falta+260); return ()=>{ clearTimeout(a); clearTimeout(b); }; },[img]);
-  useEffect(()=>{ if(!img) return; const g=setTimeout(()=>gravaAbre({v:2,k,img,clube:NC(),nome,cor}),300); return ()=>clearTimeout(g); },[img,cor]);
+  useEffect(()=>{ if(!img) return; const clube=NC(), g=setTimeout(()=>{ if(!ant||!ant.troca||ant.k===k) gravaAbre({v:2,k,img,clube,nome,cor}); else recortarEscudo(src).then(d=>gravaAbre({v:2,k,img:d,clube,nome,cor}),()=>{}); },300); return ()=>clearTimeout(g); },[img,cor]);
   return null; }
 
 /* Trocar de clube: só o dono vê */
 function TrocaClube({store,fechar,novo}){
+  useEffect(()=>{ (store.clubes||[]).forEach(c=>{ if(c.id!==store.clube) prepararPalco(c); }); },[]);
   const ref=useRef(null); useEffect(()=>{ const b=ref.current&&ref.current.querySelector("button"); if(b) b.focus(); const k=e=>e.key==="Escape"&&fechar(); addEventListener("keydown",k); return ()=>removeEventListener("keydown",k); },[]);
   return html`<div class="flut-fora" onClick=${fechar}></div><div class="flut tc" ref=${ref} role="dialog" aria-label="Trocar de clube"><div class="flut-l">${(store.clubes||[]).map(c=>html`<button key=${c.id} type="button" class=${"it"+(c.id===store.clube?" on":"")} aria-current=${c.id===store.clube?"true":null} onClick=${()=>{ fechar(); store.trocarDeClube(c.id); }}><img src=${crestDe(c)} alt=""/><span>${c.nome}</span></button>`)}</div>
     <div class="flut-p">${store.falta?html`<p class="note" style=${{margin:0}}>Para ter mais de um clube, falta ativar as regras novas no banco (Firebase).</p>`:html`<button type="button" class="btn" onClick=${()=>{ fechar(); novo(); }}>${I.plus}Adicionar clube</button>`}<a class="btn sm ghost" href="#cad-time" onClick=${fechar}>Editar este clube</a></div></div>`;
@@ -2735,7 +2746,44 @@ function ScoutAtletas({st,up,toast,go}){
 }
 
 /* Perfil do atleta no celular: o que existe de dado, sem campo vazio, e jogos em lista */
-function PerfilCelular({st,a,s,av,js,kp,notas,idd,extra,mm,comp,setComp,voltar,editar,relatorio,ficha,addVideo,verVideo,delMM}){
+/* Trazer dados do atleta. O link do Sofascore diz quem é; a ficha vem da Wikidata, que permite leitura por aplicativos. */
+const WDATA="https://www.wikidata.org/w/api.php?format=json&formatversion=2&origin=*&";
+const wdPede = async (base,q) => { let r; try{ r=await fetch(base+q); }catch(e){ throw new Error("Não consegui falar com a Wikidata. Confira a internet e tente de novo."); } if(!r.ok) throw new Error("A Wikidata não respondeu agora. Tente de novo em alguns minutos."); const d=await r.json(); if(d.error) throw new Error("A Wikidata não aceitou a busca. Tente de novo em alguns minutos."); return d; };
+const linkSofa = t => { const s=String(t||"").trim(), m=s.match(/sofascore\.com\/(?:[\w-]+\/)*player\/([^/?#]+)\/(\d{2,9})/i); if(m) return {id:+m[2],nome:decodeURIComponent(m[1]).replace(/-/g," ")}; return /^\d{2,9}$/.test(s)?{id:+s,nome:""}:null; };
+const wdV = (e,p) => { const l=((e.claims||{})[p]||[]).filter(c=>c.rank!=="deprecated"&&c.mainsnak&&c.mainsnak.datavalue), b=l.filter(c=>c.rank==="preferred"); return (b.length?b:l).map(c=>c.mainsnak.datavalue.value); };
+const wdNome = e => { const l=(e||{}).labels||{}; return ((l["pt-br"]||l.pt||l.en||{}).value)||""; };
+const wdNasc = e => { const v=wdV(e,"P569")[0]; return v&&v.precision>=11?v.time.slice(1,11):""; };
+async function buscarFicha({nome,nasc,clube,sofa}){
+  let ids=[], certo=false;
+  if(sofa){ const d=await wdPede(WDATA,"action=query&list=search&srlimit=3&srsearch="+encodeURIComponent("haswbstatement:P12302="+sofa)); ids=((d.query||{}).search||[]).map(x=>x.title); certo=ids.length===1; }
+  if(!ids.length){ const [w,d]=await Promise.all([wdPede(WIKI,"action=query&generator=search&gsrlimit=8&prop=pageprops&ppprop=wikibase_item&gsrsearch="+encodeURIComponent(`${nome} ${clube} footballer`)),wdPede(WDATA,"action=query&list=search&srlimit=8&srsearch="+encodeURIComponent(`${nome} haswbstatement:P106=Q937857`))]);
+    ids=[...((w.query||{}).pages||[]).sort((a,b)=>a.index-b.index).map(p=>(p.pageprops||{}).wikibase_item),...((d.query||{}).search||[]).map(x=>x.title)].filter((x,i,l)=>x&&l.indexOf(x)===i).slice(0,16); }
+  if(!ids.length) return [];
+  const ent=(await wdPede(WDATA,"action=wbgetentities&props=claims|labels|aliases&languages=pt-br|pt|en&ids="+ids.join("|"))).entities||{}, toks=normNome(nome).split(" ").filter(x=>x.length>2);
+  let L=ids.map(i=>ent[i]).filter(e=>e&&wdV(e,"P106").some(v=>v.id==="Q937857"));
+  if(!certo) L=L.filter(e=>{ const ns=[...Object.values(e.labels||{}),...Object.values(e.aliases||{}).flat()].map(x=>" "+normNome(x.value)+" "); return toks.every(t=>ns.some(x=>x.includes(" "+t+" "))); }).filter(e=>{ const d=wdNasc(e); return !nasc||!d||d===nasc; });
+  const iguais=nasc?L.filter(e=>wdNasc(e)===nasc):[]; if(iguais.length) L=iguais; L=L.slice(0,6);
+  const ref=[...new Set(L.flatMap(e=>[wdV(e,"P27")[0],wdV(e,"P19")[0],wdV(e,"P8006")[0]]).filter(Boolean).map(v=>v.id))], nm=ref.length?(await wdPede(WDATA,"action=wbgetentities&props=labels&languages=pt-br|pt|en&ids="+ref.slice(0,50).join("|"))).entities||{}:{}, rot=v=>v?wdNome(nm[v.id]):"";
+  const med=(v,a,b,f)=>{ if(!v) return ""; let x=+v.amount; const u=String(v.unit); if(/Q11573$/.test(u)) x*=100; else if(/Q100995$/.test(u)) x*=.4536; return x>a&&x<b?String(Math.round(x)):""; };
+  return L.map(e=>{ const pe=rot(wdV(e,"P8006")[0]), s=wdV(e,"P12302")[0]; return {q:e.id,nome:wdNome(e),certo:certo||(!!nasc&&wdNasc(e)===nasc),d:{nasc:wdNasc(e),alt:med(wdV(e,"P2048")[0],140,220),peso:med(wdV(e,"P2067")[0],40,130),pe:/amb|both/i.test(pe)?"A":/left|esquerd|canhot/i.test(pe)?"C":/right|direit|destr/i.test(pe)?"D":"",cid:rot(wdV(e,"P19")[0]),pais:rot(wdV(e,"P27")[0]),instagram:usuarioIg(wdV(e,"P2003")[0]),sofa:sofa||(s&&/^\d+$/.test(s)?+s:"")}}; });
+}
+function TrazerDados({a,fechar,salvar}){
+  const [link,setLink]=useState(a.sofa?`https://www.sofascore.com/football/player/${normNome(a.nome).replace(/ /g,"-")}/${a.sofa}`:""), [busca,setBusca]=useState(null), [erro,setErro]=useState(""), [busy,setBusy]=useState(false), [r,setR]=useState(null), [sel,setSel]=useState({});
+  const C=[["nasc","Nascimento",v=>fmtDL(v).replace(/^[^,]+, /,"")],["alt","Altura",v=>f2(v/100)+" m"],["peso","Peso",v=>v+" kg"],["pe","Pé",v=>({D:"Destro",C:"Canhoto",A:"Ambidestro"})[v]||v],["cid","Naturalidade",v=>v],["pais","Nacionalidade",v=>v],["instagram","Instagram",v=>"@"+(usuarioIg(v)||v)],["sofa","Código no Sofascore",v=>v]];
+  const tem=k=>a[k]!=null&&String(a[k])!=="", novo=(d,k)=>d[k]!==""&&d[k]!=null&&String(d[k])!==String(k==="instagram"?usuarioIg(a[k]):a[k]??"");
+  const escolher=x=>{ setR(x); setSel(Object.fromEntries(C.filter(([k])=>novo(x.d,k)).map(([k])=>[k,!tem(k)]))); };
+  const ir=async e=>{ e.preventDefault(); setErro(""); setR(null); setBusca(null); const s=link.trim()?linkSofa(link):null; if(link.trim()&&!s){ setErro("Esse link não é de um atleta do Sofascore. Abra o atleta no Sofascore, toque em compartilhar e copie o link."); return; } setBusy(true);
+    try{ const L=await buscarFicha({nome:s&&s.nome.length>a.nome.length?s.nome:a.nome,nasc:a.nasc&&!/-01-01$/.test(a.nasc)?a.nasc:"",clube:NC(),sofa:s?s.id:0}); if(!L.length&&s){ const so={q:"",nome:a.nome,certo:true,vazio:true,d:{sofa:s.id}}; setBusca([so]); escolher(so); } else { setBusca(L); if(L.length===1) escolher(L[0]); } }catch(x){ setErro(x.message); } setBusy(false); };
+  const linhas=r?C.filter(([k])=>novo(r.d,k)):[], n_=Object.values(sel).filter(Boolean).length;
+  return html`<${Modal} titulo="Trazer dados" sub=${a.nome} fechar=${fechar} largura="520px"><form class="td" onSubmit=${ir}><label for="td-l">Link do atleta no Sofascore (opcional)</label><input class="field" id="td-l" type="text" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="https://www.sofascore.com/football/player/…" value=${link} onInput=${e=>setLink(e.target.value)}/>
+      <p class="note">O link identifica o atleta. A ficha vem da Wikidata, porque o Sofascore não libera os dados dele para outros aplicativos.</p><button class=${"btn"+(r?"":" primary")} disabled=${busy}>${busy?"Buscando…":busca?"Buscar de novo":"Buscar"}</button></form>
+    ${erro?html`<div class="err" role="alert">${erro}</div>`:null}
+    ${busca&&!busca.length?html`<div class="empty">Não achei este atleta. Cole o link dele no Sofascore ou preencha em Editar dados.</div>`:null}
+    ${busca&&busca.length>1&&!r?html`<div class="td-c"><p>Qual destes é o atleta?</p>${busca.map(x=>html`<button key=${x.q} type="button" class="btn" onClick=${()=>escolher(x)}><b>${x.nome}</b><small>${[x.d.nasc?fmtDL(x.d.nasc).replace(/^[^,]+, /,""):"sem data de nascimento",x.d.pais].filter(Boolean).join(", ")}</small></button>`)}</div>`:null}
+    ${r?html`<div class="td-r">${r.vazio?html`<p>A Wikidata ainda não tem a ficha deste atleta. Dá para guardar o link do Sofascore.</p>`:html`<p><b>${r.nome}</b>${r.d.nasc?", nascido em "+fmtDL(r.d.nasc).replace(/^[^,]+, /,""):""}${r.certo?"":". Confira se é ele antes de salvar."}</p>`}
+      ${linhas.length?html`<ul>${linhas.map(([k,l,f])=>html`<li key=${k}><label><input type="checkbox" id=${"td-"+k} checked=${!!sel[k]} onChange=${e=>setSel({...sel,[k]:e.target.checked})}/><span><small>${l}</small><b>${f(r.d[k])}</b>${tem(k)?html`<small>hoje está ${f(a[k])}</small>`:null}</span></label></li>`)}</ul><button type="button" class="btn primary" disabled=${!n_} onClick=${()=>salvar(Object.fromEntries(linhas.filter(([k])=>sel[k]).map(([k])=>[k,r.d[k]])))}>${n_?`Salvar ${n_} ${n_===1?"dado":"dados"}`:"Marque o que quer salvar"}</button>`:html`<p class="note">Tudo o que ele tem lá já está aqui.</p>`}</div>`:null}<//>`;
+}
+function PerfilCelular({st,a,s,av,js,kp,notas,idd,extra,mm,comp,setComp,voltar,editar,trazer,relatorio,ficha,addVideo,verVideo,delMM}){
   const [tudo,setTudo]=useState(false), [ab,setAb]=useState(null), ig=usuarioIg(a.instagram);
   const dados=[["Nascimento",a.nasc?fmtDL(a.nasc).replace(/^[^,]+, /,""):""],["Altura",a.alt?f2(a.alt/100)+" m":""],["Peso",a.peso?a.peso+" kg":""],["Pé",a.pe==="C"?"Canhoto":a.pe==="D"?"Destro":a.pe==="A"?"Ambidestro":""],["Naturalidade",a.cid?a.cid+(a.uf?"-"+a.uf:""):""],["Nacionalidade",a.pais||""],["Nível",av.nv!=null?f1(av.nv):""],["Potencial",av.pt!=null?f1(av.pt):""],["Parecer",av.rec||""]].filter(x=>x[1]);
   const cart=[s.yellowCards?s.yellowCards+(s.yellowCards===1?" amarelo":" amarelos"):"",s.redCards?s.redCards+(s.redCards===1?" vermelho":" vermelhos"):""].filter(Boolean).join(" e ");
@@ -2748,7 +2796,7 @@ function PerfilCelular({st,a,s,av,js,kp,notas,idd,extra,mm,comp,setComp,voltar,e
       ${on?html`<div class="pa-x"><p>${[x.ent?`Entrou aos ${x.ent}'`:x.min!=null&&x.min>0?"Começou jogando":"",x.sai?`saiu aos ${x.sai}'`:"",x.nv!=null?"nível "+f1(x.nv):"",x.pt!=null?"potencial "+f1(x.pt):""].filter(Boolean).join(", ")||"Sem minutagem registrada neste jogo."}</p><div class="mm">${v.map((m,i)=>html`<span key=${m.id} style=${{display:"inline-flex",alignItems:"center"}}><button type="button" class="btn" onClick=${()=>verVideo(m,x.j)}>${IC_PLAY}${m.titulo||(v.length>1?"Vídeo "+(i+1):"Vídeo")}</button><span class="ro-hide"><${Del} onYes=${()=>delMM(x.j.id,m.id)}/></span></span>`)}<button type="button" class="btn ro-hide" onClick=${()=>addVideo(x.j)}>Adicionar vídeo</button></div></div>`:null}</li>`; };
   return html`<div class="pa"><button type="button" class="pa-v" onClick=${voltar}><i aria-hidden="true"></i>Elenco</button>
     <header class="pa-h"><${FotoAtl} a=${a} size=${92}/><div><h1>${a.nome}</h1><p>${[a.pos,idd!=null?idd+" anos":"",a.numero?"camisa "+a.numero:""].filter(Boolean).join(", ")}${a.extra?html`<br/>Passou pelo elenco em 2026`:null}</p></div></header>
-    <div class="pa-b ro-hide"><button type="button" class="btn primary" onClick=${relatorio}>Novo relatório</button><button type="button" class="btn" onClick=${editar}>Editar dados</button></div>
+    <div class="pa-b ro-hide"><button type="button" class="btn primary" onClick=${relatorio}>Novo relatório</button><button type="button" class="btn" onClick=${editar}>Editar dados</button><button type="button" class="btn todo" onClick=${trazer}>Trazer dados do atleta</button></div>
     <section>${opc.length>1?html`<div class="el-chips" role="group" aria-label="Competição">${opc.map(([k,l])=>html`<button key=${l} type="button" aria-pressed=${comp===k} class=${comp===k?"on":""} onClick=${()=>{ setComp(k); setTudo(false); }}>${l}</button>`)}</div>`:null}
       ${a.st&&R.length?html`<dl class="pa-n">${R.map(([l,v,d])=>html`<div key=${l}><dt>${l}</dt><dd><b class="num">${v}</b>${d?html`<small>${d}</small>`:null}</dd></div>`)}${Array.from({length:(3-R.length%3)%3},(_,i)=>html`<div key=${"v"+i} class="vz"></div>`)}</dl>`:html`<div class="empty" style=${{marginTop:"12px"}}>Ainda não há jogo com este atleta na escalação ou nos lances.</div>`}</section>
     ${J.length?html`<section><h2>Jogos <span class="num" style=${{color:"var(--mute)",fontWeight:400}}>${J.length}</span></h2><ul class="pa-j">${vis.map(jogo)}</ul>${J.length>vis.length?html`<button type="button" class="btn" style=${{marginTop:"12px",minHeight:"46px"}} onClick=${()=>setTudo(true)}>Ver todos os ${J.length} jogos</button>`:null}</section>`:null}
@@ -2774,7 +2822,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
   const k90=k=>s.minutesPlayed?f2((s[k]||0)/s.minutesPlayed*90):"—";
   const kp=gk?[["Jogos",s.appearances,`${s.matchesStarted??0} como titular`],["Minutos",s.minutesPlayed?.toLocaleString("pt-BR"),""],["Nota média",s.rating?f2(s.rating):"—",""],["Defesas",s.saves,k90("saves")+" por 90 min"],["Gols sofridos",s.goalsConceded,s.minutesPlayed?f2((s.goalsConceded||0)/s.minutesPlayed*90)+" por 90 min":""],["Sem sofrer gol",s.cleanSheet,"jogos"],["Passes certos",s.passPct!=null?Math.round(s.passPct)+"%":"—",`${s.accuratePasses??0} de ${s.totalPasses??0}`],["Recuperações",s.ballRecovery,k90("ballRecovery")+" por 90 min"]]
     :[["Jogos",s.appearances,`${s.matchesStarted??0} como titular`],["Minutos",s.minutesPlayed?.toLocaleString("pt-BR"),""],["Nota média",s.rating?f2(s.rating):"—",""],["Gols",s.goals,k90("goals")+" por 90 min"],["Assistências",s.assists,k90("assists")+" por 90 min"],["Finalizações",s.totalShots,`${s.shotsOnTarget??0} no alvo`],["Passes certos",s.passPct!=null?Math.round(s.passPct)+"%":"—",`${s.keyPasses??0} decisivos`],["Dribles certos",s.successfulDribbles,k90("successfulDribbles")+" por 90 min"],["Duelos ganhos",s.totalDuelsWon,`${s.aerialDuelsWon??0} pelo alto`],["Recuperações",s.ballRecovery,`${s.clearances??0} cortes`],["Faltas",`${s.wasFouled??0}·${s.fouls??0}`,"sofridas · cometidas"],["Cartões",`${s.yellowCards??0}·${s.redCards??0}`,"amarelos · vermelhos"]];
-  const cel=useCelular(), novoRel=()=>setNovo({atleta:atlKey(a),nome:a.nome,data:hoje(),nivel:av.nv!=null?(Math.round(av.nv*2)/2).toFixed(1):"",potencial:av.pt!=null?(Math.round(av.pt*2)/2).toFixed(1):"",recomendacao:"",fortes:["","",""],fracos:["","",""],carreira:"",fisicas:"",taticas:"",tecnicas:"",parecer:""}), ficha=html`<div class="grid">
+  const [traz,setTraz]=useState(false), cel=useCelular(), novoRel=()=>setNovo({atleta:atlKey(a),nome:a.nome,data:hoje(),nivel:av.nv!=null?(Math.round(av.nv*2)/2).toFixed(1):"",potencial:av.pt!=null?(Math.round(av.pt*2)/2).toFixed(1):"",recomendacao:"",fortes:["","",""],fracos:["","",""],carreira:"",fisicas:"",taticas:"",tecnicas:"",parecer:""}), ficha=html`<div class="grid">
       <div class="card"><div class="card-h"><div><h2>Ficha do scout</h2><p>Observações internas</p></div></div>
         <div class="grid" style=${{gap:"8px"}}>
           <label class="note">Playlist do YouTube<input class="cell" id="pa-pl" value=${extra.playlist||""} onChange=${e=>setExtra("playlist",e.target.value.trim())} placeholder="https://youtube.com/playlist?list=…"/></label>
@@ -2787,7 +2835,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
         </div></div>
     </div>`;
   return html`<div class="grid" style=${{gap:"14px"}}>
-    ${cel?html`<${PerfilCelular} st=${st} a=${a} s=${s} av=${av} js=${js} kp=${kp} notas=${notas} idd=${idd} extra=${extra} mm=${mm} comp=${comp} setComp=${setComp} voltar=${voltar} editar=${()=>setEditar(true)} relatorio=${novoRel} ficha=${ficha} addVideo=${j=>setAddMM({jogo:j.id,url:"",titulo:""})} verVideo=${(v,j)=>setVid({id:v.url,titulo:(v.titulo||"Melhores momentos")+" · "+a.nome+" · "+tituloJogo(j)})} delMM=${delMM}/>`:html`
+    ${cel?html`<${PerfilCelular} st=${st} a=${a} s=${s} av=${av} js=${js} kp=${kp} notas=${notas} idd=${idd} extra=${extra} mm=${mm} comp=${comp} setComp=${setComp} voltar=${voltar} editar=${()=>setEditar(true)} trazer=${()=>setTraz(true)} relatorio=${novoRel} ficha=${ficha} addVideo=${j=>setAddMM({jogo:j.id,url:"",titulo:""})} verVideo=${(v,j)=>setVid({id:v.url,titulo:(v.titulo||"Melhores momentos")+" · "+a.nome+" · "+tituloJogo(j)})} delMM=${delMM}/>`:html`
     <div><button class="btn sm ghost" onClick=${voltar}>← Voltar aos atletas</button></div>
     <div class="card perfil-top">
       <${FotoAtl} a=${a} size=${150}/>
@@ -2801,7 +2849,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
           ${a.zz?html`<a class="btn sm" href=${"https://www.ogol.com.br/jogador/"+a.zz.replace(/^\d+$/,"x/$&")} target="_blank" rel="noopener">oGol / ZeroZero</a>`:null}
           ${extra.playlist?html`<a class="btn sm primary" href=${extra.playlist} target="_blank" rel="noopener">${IC_PLAY}Playlist YouTube</a>`:null}
           <button class="btn sm" onClick=${()=>window.print()}>Salvar em PDF</button>
-          <button class="btn sm ro-hide" onClick=${()=>setEditar(true)}>Editar dados</button>
+          <button class="btn sm ro-hide" onClick=${()=>setEditar(true)}>Editar dados</button><button class="btn sm ro-hide" onClick=${()=>setTraz(true)}>Trazer dados</button>
         </div>
       </div>
       <div class="perfil-av">
@@ -2836,6 +2884,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
       <${Campo_} l="Título"><input class="field" id="mm-t" value=${addMM.titulo} onInput=${e=>setAddMM({...addMM,titulo:e.target.value})} placeholder="Ex.: Defesas, 1º tempo"/><//>
       ${(mm[addMM.jogo]||[]).length?html`<p class="note" style=${{margin:0}}>Este jogo já tem ${(mm[addMM.jogo]||[]).length} vídeo(s). O novo entra junto.</p>`:null}
       <div style=${{display:"flex",justifyContent:"flex-end",gap:"8px"}}><button type="button" class="btn" onClick=${()=>setAddMM(null)}>Cancelar</button><button class="btn primary" type="submit">Salvar vídeo</button></div></form><//>`:null}
+    ${traz?html`<${TrazerDados} a=${a} fechar=${()=>setTraz(false)} salvar=${d=>{ up(S=>{ const k=atlKey(a), x=(S.scoutAtl||{})[k]||{}; return {...S,scoutAtl:{...(S.scoutAtl||{}),[k]:{...x,dados:{...(x.dados||{}),...d}}},elenco:S.elenco.map(j=>normNome(j.nome)!==normNome(a.nome)?j:{...j,...(d.alt&&!n(j.alt)?{alt:(d.alt/100).toFixed(2)}:{}),...(d.nasc&&!n(j.nasc)?{nasc:d.nasc.slice(0,4)}:{})})}; }); setTraz(false); toast("Dados do atleta salvos"); }}/>`:null}
     ${editar?html`<${FormAtletaScout} a=${a} fechar=${()=>setEditar(false)} salvar=${d=>{ setExtra("dados",d); setEditar(false); toast("Dados do atleta salvos"); }}/>`:null}
     ${novo?html`<${FormRelScout} st=${st} r=${novo} fechar=${()=>setNovo(null)} salvar=${r=>{ up(S=>{ const L=S.relScout||[]; return {...S,relScout:r.id?L.map(x=>x.id===r.id?r:x):[{...r,id:uid("rs")},...L]}; }); setNovo(null); toast&&toast("Relatório salvo"); }}/>`:null}
   </div>`;
