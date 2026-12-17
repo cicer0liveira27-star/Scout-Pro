@@ -929,6 +929,7 @@ button.clube-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align
 .fp-m{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--campo);font:600 13px/1 inherit;font-style:normal;color:var(--mute)}.bt-red img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .imp-ok{margin:0;padding:12px 14px;border-radius:14px;background:var(--campo);font-size:15px;font-weight:600}.imp>.btn{align-self:flex-start}
 .be{padding:14px 0;border-top:1px solid var(--line)}.be:first-child{border-top:0;padding-top:0}.be>b{font-size:16px}.be-l{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;-webkit-overflow-scrolling:touch}.be-l button{all:unset;cursor:pointer;box-sizing:border-box;flex:0 0 112px;padding:10px 8px;border-radius:14px;border:2px solid transparent;background:var(--campo);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.be-l button.on{border-color:var(--marca)}.be-l button:focus-visible{outline:2px solid var(--marca);outline-offset:2px}.be-l img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;box-sizing:border-box}.be-l span{font-size:12px;line-height:1.3;overflow-wrap:anywhere}.be-q{all:unset;display:flex;gap:8px;margin-top:6px}.be-q .field{flex:1;min-width:0;font-size:16px}.ent-lk:disabled{opacity:.5;cursor:default}
+.exc{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.btn.perigo{color:var(--bad);border-color:currentColor}.btn.perigo.cheio{background:#c0282d;color:#fff;border-color:#c0282d}.exc-t{margin:0;font-size:16px;line-height:1.5}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1288,6 +1289,14 @@ function useStore(){
   const criarClube = async c => { const {fsM,db}=nuvem(); let id=normNome(c.nome).replace(/ /g,"-").slice(0,40)||"clube"; const usados=new Set((clubes||[]).map(x=>x.id)); let k=id,i=2; while(usados.has(k)) k=id+"-"+i++; id=k;
     const d={nome:c.nome,nomeCompleto:c.nomeCompleto||"",sigla:c.sigla||siglaDe(c.nome),cidade:c.cidade||"",uf:c.uf||"",escudo:c.escudo||"",cor:""};
     await fsM.setDoc(fsM.doc(db,"clubes",id),{...d,em:new Date().toISOString()}); clubeLembrado(id); await abrirClube(id,d); return id; };
+  /* apaga tudo do clube; o documento do clube sai por último, para dar para repetir se a internet cair no meio */
+  const excluirClube = async id => { const {fsM,db}=nuvem(); if(!user||!user.dono||!id||id===CLUBE_RAIZ) throw {code:"permission-denied"};
+    if(id===CLUBE_ID){ clearTimeout(timer.current); pend.current=null; writer.current=null; prontoR.current=false; setPronto(false); if(writing.current) await writing.current; if(subClube.current){ subClube.current(); subClube.current=null; } }
+    try{ const cv=await fsM.getDoc(fsM.doc(db,"clubes",id,"privado","convite")); if(cv.exists()&&cv.data().codigo) await fsM.deleteDoc(fsM.doc(db,"convites",cv.data().codigo)).catch(e=>{ if(!negado(e)) throw e; }); await fsM.deleteDoc(fsM.doc(db,"clubes",id,"privado","convite"));
+      for(const parte of ["membros","dados"]){ const l=await fsM.getDocs(fsM.collection(db,"clubes",id,parte)); for(const d of l.docs) await fsM.deleteDoc(fsM.doc(db,"clubes",id,parte,d.id)); }
+      await fsM.deleteDoc(fsM.doc(db,"clubes",id)); }
+    catch(e){ if(id===CLUBE_ID) await abrirClube(id,(clubes||[]).find(x=>x.id===id)); throw e; }
+    if(id===CLUBE_ID){ limparLocal(); clubeLembrado(CLUBE_RAIZ); await abrirClube(CLUBE_RAIZ,(clubes||[]).find(x=>x.id===CLUBE_RAIZ)); } };
   const resumirClube = async c => { const {fsM,db}=nuvem(); await fsM.setDoc(fsM.doc(db,"clubes",CLUBE_ID),{nome:c.nome,nomeCompleto:c.nomeCompleto||"",sigla:c.sigla||"",cidade:c.cidade||"",uf:c.uf||"",escudo:c.escudo||"",cor:c.cor||""},{merge:true}); };
   /* equipe do clube aberto: convite, pedidos e membros */
   const equipe = useMemo(()=>({
@@ -1304,7 +1313,7 @@ function useStore(){
     await f.authM.reauthenticateWithCredential(u, cred);
     await f.authM.updatePassword(u, nova);
   };
-  return {state, update, sync, modo, user, entrar, sair, podeEditar, trocarSenha, clube, pronto, clubes, ficha, falta, entrarCom, conectar, cadastrar, salvarFoto, vincularAntigo, temCred:()=>!!ultimaCred.current, recuperar, verConvite, pedirAcesso, desistir, trocarDeClube, criarClube, resumirClube, equipe};
+  return {state, update, sync, modo, user, entrar, sair, podeEditar, trocarSenha, clube, pronto, clubes, ficha, falta, entrarCom, conectar, cadastrar, salvarFoto, vincularAntigo, temCred:()=>!!ultimaCred.current, recuperar, verConvite, pedirAcesso, desistir, trocarDeClube, criarClube, excluirClube, resumirClube, equipe};
 }
 
 /* Entradas ligadas no banco: pergunta ao Firebase, para não mostrar botão que não funciona */
@@ -2895,6 +2904,21 @@ function Importar({st,up,toast,fechar,zz,setZz}){
       <div class="imp-p"><button class="btn primary" disabled=${!at.length&&!jg.length} onClick=${salvar}>${nada?"Fechar":"Salvar no "+NC()}</button><button class="btn" onClick=${()=>setD(null)}>Voltar</button></div></div>`}<//>`;
 }
 
+/* Campo que deixa digitar à vontade (inclusive espaço e campo vazio) e só depois grava */
+function CampoSalva({v,salvar,obrig,ajuste,...p}){
+  const [t,setT]=useState(null); const tm=useRef(0), cb=useRef(); cb.current=x=>{ const y=x.replace(/\s+/g," ").trim(); if(y===(v||"")||(obrig&&!y)) return; salvar(y); };
+  useEffect(()=>()=>clearTimeout(tm.current),[]);
+  return html`<input class="field" ...${p} value=${t===null?(v||""):t} onFocus=${()=>setT(v||"")} onInput=${e=>{ const x=ajuste?ajuste(e.target.value):e.target.value; setT(x); clearTimeout(tm.current); tm.current=setTimeout(()=>cb.current(x),900); }} onBlur=${()=>{ clearTimeout(tm.current); if(t!==null) cb.current(t); setT(null); }} onKeyDown=${e=>{ if(e.key==="Enter") e.currentTarget.blur(); }}/>`;
+}
+function ExcluirClube({st,store,toast}){
+  const [ab,setAb]=useState(false); const [busy,setBusy]=useState(false); const [erro,setErro]=useState(""); const nome=NC();
+  if(!store||!store.user||!store.user.dono||raiz()) return null;
+  const q=(n_,a,b)=>n_?n_+" "+(n_===1?a:b):"", lista=[q(st.elenco.length,"atleta","atletas"),q(st.jogos.length,"jogo","jogos"),q((st.relatorios||[]).length,"relatório","relatórios")].filter(Boolean);
+  const ir=async()=>{ setBusy(true); setErro(""); try{ await store.excluirClube(store.clube); toast(nome+" excluído"); location.hash="inicio"; }catch(e){ setBusy(false); setErro(negado(e)?"O banco recusou a exclusão. Confira se as regras novas estão publicadas no Firebase.":"Não terminou de excluir. Confira a internet e tente de novo."); } };
+  return html`<div class="exc"><button type="button" class="btn perigo" onClick=${()=>setAb(true)}>Excluir clube</button></div>${ab?html`<${Modal} titulo=${"Excluir o "+nome+"?"} fechar=${()=>!busy&&setAb(false)}><div class="imp"><p class="exc-t">Tem certeza que deseja fazer isso? ${lista.length?`O ${nome} tem ${lista.join(", ").replace(/, ([^,]*)$/," e $1")}. `:""}Tudo o que foi cadastrado nele será apagado, e quem entra por convite perde o acesso. Não dá para desfazer.</p>${erro?html`<div class="err" role="alert">${erro}</div>`:null}
+    <div class="cor-lin"><button type="button" class="btn perigo cheio" disabled=${busy} onClick=${ir}>${busy?"Excluindo…":"Sim, excluir"}</button><button type="button" class="btn" disabled=${busy} onClick=${()=>setAb(false)}>Cancelar</button></div></div><//>`:null}`;
+}
+
 /* ---------- Escudos do blog "Escudos de Futebol do Mundo", pela busca pública do Blogger ---------- */
 const BLOG_ESC = "https://escudosfutebolmundo.blogspot.com";
 /* O Blogger responde com um script. Ele roda numa moldura isolada, sem acesso ao app, e só devolve texto. */
@@ -2963,15 +2987,15 @@ function Cadastros({st,up,toast,user,sub,store,adm}){
         <div style=${{display:"flex",gap:"14px",alignItems:"center",flexWrap:"wrap"}}>
           <${ClubMark} t=${{id:"meu-clube",nome:cl.nome,sigla:cl.sigla||siglaDe(cl.nome),escudo:CRESTC()}} onSet=${(img,erro)=>{ if(erro){toast(erro);return;} setCl("escudo",img); }}/>
           <div class="rs-grid" style=${{flex:1,minWidth:"260px"}}>
-            <${Campo_} l="Nome popular"><input class="field" id="mc-nome" value=${cl.nome} onChange=${e=>setCl("nome",e.target.value.trim()||cl.nome)}/><//>
-            <${Campo_} l="Nome completo"><input class="field" id="mc-comp" value=${cl.nomeCompleto} onChange=${e=>setCl("nomeCompleto",e.target.value)}/><//>
-            <${Campo_} l="Sigla"><input class="field" id="mc-sig" value=${cl.sigla} onChange=${e=>setCl("sigla",e.target.value.toUpperCase().slice(0,4))}/><//>
-            <${Campo_} l="Cidade"><input class="field" id="mc-cid" value=${cl.cidade} onChange=${e=>setCl("cidade",e.target.value)}/><//>
+            <${Campo_} l="Nome popular"><${CampoSalva} id="mc-nome" v=${cl.nome} obrig=${true} salvar=${v=>setCl("nome",v)}/><//>
+            <${Campo_} l="Nome completo"><${CampoSalva} id="mc-comp" v=${cl.nomeCompleto} salvar=${v=>setCl("nomeCompleto",v)}/><//>
+            <${Campo_} l="Sigla"><${CampoSalva} id="mc-sig" v=${cl.sigla} ajuste=${x=>x.toUpperCase().slice(0,4)} salvar=${v=>setCl("sigla",v)}/><//>
+            <${Campo_} l="Cidade"><${CampoSalva} id="mc-cid" v=${cl.cidade} salvar=${v=>setCl("cidade",v)}/><//>
             <${Campo_} l="Estado"><select class="field" id="mc-uf" value=${cl.uf} onChange=${e=>setCl("uf",e.target.value)}><option value="">—</option>${UFS.map(u=>html`<option key=${u}>${u}</option>`)}</select><//>
             <${CampoCor} cl=${cl} setCl=${setCl} toast=${toast}/>
           </div></div>
         <p class="note" style=${{margin:"8px 0 0"}}>Toque no escudo para trocar a imagem. O que você muda aqui é salvo sozinho.</p>
-        <div class="cor-lin" style=${{marginTop:"14px"}}><${Campo_} l="Página no ZeroZero ou oGol"><input class="field" id="mc-zz" placeholder="https://…" value=${cl.zz||""} onChange=${e=>setCl("zz",e.target.value.trim())}/><//><button class="btn primary ro-hide" style=${{alignSelf:"end"}} onClick=${()=>setImp(true)}>Trazer elenco e jogos</button></div></div>
+        <div class="cor-lin" style=${{marginTop:"14px"}}><${Campo_} l="Página no ZeroZero ou oGol"><${CampoSalva} id="mc-zz" placeholder="https://…" v=${cl.zz} salvar=${v=>setCl("zz",v)}/><//><button class="btn primary ro-hide" style=${{alignSelf:"end"}} onClick=${()=>setImp(true)}>Trazer elenco e jogos</button></div><${ExcluirClube} st=${st} store=${store} toast=${toast}/></div>
       ${imp?html`<${Importar} st=${st} up=${up} toast=${toast} zz=${cl.zz||(st.adversarios.find(a=>normNome(a.nome)===normNome(NC()))||{}).zz} setZz=${v=>setCl("zz",v)} fechar=${()=>setImp(false)}/>`:null}
       <div style=${{margin:"10px 0 -2px"}}><h2>Adversários</h2><p class="note" style=${{margin:"2px 0 0"}}>Times contra quem o ${NC()} joga. Cada campo é salvo quando você sai dele.</p></div>
       <div class="toolbar" style=${{marginBottom:0}}>${busca("Buscar time")}<button class="btn primary ro-hide" onClick=${()=>{ ad.add({nome:"",nomeCompleto:"",sigla:"",escudo:"",serie:"",estadio:"",uf:"",zz:"",sistema:"",fortes:"",fracos:"",obs:""}); toast("Novo time no topo da lista"); }}>${I.plus}Novo adversário</button><${BotaoEscudos} st=${st} up=${up} toast=${toast} cl=${cl} setCl=${setCl}/><${ImportarEscudos} up=${up} toast=${toast}/></div>
