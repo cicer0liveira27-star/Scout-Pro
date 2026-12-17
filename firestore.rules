@@ -33,12 +33,16 @@ service cloud.firestore {
         allow list: if admin(clube);
         // Pedido de acesso: a própria pessoa, sempre pendente, e só com um convite válido deste clube.
         allow create: if admin(clube) || (logado() && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['nome', 'email', 'status', 'perfil', 'edita', 'convite', 'em'])
+          && request.resource.data.keys().hasOnly(['nome', 'email', 'status', 'perfil', 'edita', 'convite', 'em', 'foto'])
+          && request.resource.data.foto.size() < 60000 && request.resource.data.foto.matches('data:image/jpeg.base64,.+')
           && request.resource.data.status == 'pendente' && request.resource.data.perfil == '' && request.resource.data.edita == false
           && request.resource.data.email == request.auth.token.email
           && exists(/databases/$(database)/documents/convites/$(request.resource.data.convite))
           && get(/databases/$(database)/documents/convites/$(request.resource.data.convite)).data.clube == clube);
-        allow update: if admin(clube);
+        // A pessoa pode trocar a própria foto, e só ela.
+        allow update: if admin(clube) || (logado() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['foto'])
+          && request.resource.data.foto.size() < 60000 && request.resource.data.foto.matches('data:image/jpeg.base64,.+'));
         allow delete: if admin(clube) || (logado() && request.auth.uid == uid);
       }
       match /privado/{item} { allow read, write: if admin(clube); }
