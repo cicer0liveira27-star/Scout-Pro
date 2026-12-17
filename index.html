@@ -927,6 +927,7 @@ button.clube-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align
 .imp-p{position:sticky;bottom:-22px;display:flex;gap:10px;padding:14px 0;background:var(--panel)}
 .fp{display:flex;align-items:center;gap:16px;margin:2px 0 8px}.fp-b{all:unset;cursor:pointer;width:84px;height:84px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--campo);color:var(--mute);border:1px solid var(--line2);box-sizing:border-box}.fp-b:focus-visible{outline:2px solid var(--marca);outline-offset:3px}.fp-b img,.fp-m img{width:100%;height:100%;object-fit:cover;display:block}.fp-b svg{width:30px;height:30px}.fp b{display:block;font-size:15px}.fp p{margin:0;font-size:13px;color:var(--mute)}.fp p.err{color:var(--bad)}
 .fp-m{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--campo);font:600 13px/1 inherit;font-style:normal;color:var(--mute)}.bt-red img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.imp-ok{margin:0;padding:12px 14px;border-radius:14px;background:var(--campo);font-size:15px;font-weight:600}.imp>.btn{align-self:flex-start}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -2831,10 +2832,13 @@ const COMP_COD = {CE1:"Cearense",CE2:"Cearense 2ª Divisão",CE3:"Cearense 3ª D
 const GRUPO_POS = [[/^(guarda.?redes|goleiros?|gr)$/,"GOL"],[/^(defesas?|defensor(es)?|zagueiros?)$/,"ZAG"],[/^(laterais?.direitos?|lateral direito)$/,"LD"],[/^(laterais?.esquerdos?|lateral esquerdo)$/,"LE"],[/^(volantes?)$/,"VOL"],[/^(medios?|meio.?campistas?|meio.?campo|meias?)$/,"MEI"],[/^(extremos?|pontas?)$/,"EXT"],[/^(avancados?|atacantes?|centroavantes?)$/,"ATA"],[/^(treinador(es)?|tecnicos?|equipa tecnica|comissao tecnica|staff)$/,"TEC"]];
 const semAc = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const RUIDO = /^(-|\||:|v|e|d|int|cd|ver.*|mais|foto.*|video.*|n\.?o?|nome|idade|posicao|jogos?|golos?|gols?|plantel.*|elenco.*|resumo.*|classifica.*|noticias.*|data|hora|\d{1,3}|[.,;·•]+)$/;
+const FIM_ELENCO = /^(jogos|resultados|proximos jogos|ultimos jogos|calendario|transferencias?|noticias|classificacao|estatisticas|estadio|historico|palmares|titulos|videos?|fotos?|comentarios|competicoes)\b/;
 /* Elenco: "número, nome, 27 anos" em linhas soltas ou na mesma linha, com o título do setor antes */
 function lerElenco(txt){
-  const L=txt.split(/[\n\t|·]+/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean); let pos="MEI", r=[], vis=new Set();
-  L.forEach((l,i)=>{ const g=GRUPO_POS.find(([x])=>x.test(semAc(l))); if(g){ pos=g[1]; return; }
+  const L=txt.split(/[\n\t|·]+/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean); let pos="MEI", r=[], vis=new Set(), setor=false; const temAnos=/\d{2}\s+anos\b/i.test(txt); const g0=L.findIndex(l=>GRUPO_POS.some(([x])=>x.test(semAc(l)))), primeiroNum=/^\d{1,2}$/.test(L[g0+1]||"");
+  L.forEach((l,i)=>{ const g=GRUPO_POS.find(([x])=>x.test(semAc(l))); if(g){ pos=g[1]; setor=true; return; }
+    if(!temAnos){ if(FIM_ELENCO.test(semAc(l))){ setor=false; return; } if(!setor||pos==="TEC") return; const a=l.match(/^(?:(\d{1,2})\.?\s+)?([^\d]{3,40}?)(?:\s+\(?(\d{2})\)?)?$/); if(!a||RUIDO.test(semAc(a[2]))||!/[a-zà-ú]/i.test(a[2])) return; const nome=a[2].trim(), k=normNome(nome); if(k.length<3||vis.has(k)||k===normNome(NC())) return;
+      const nx=/^\(?\d{2}\)?$/.test(L[i+1]||"")?Number((L[i+1]).replace(/\D/g,"")):0, an=/^\d{1,2}$/.test(L[i-1]||"")?L[i-1]:""; const id=Number(a[3]||0)||(primeiroNum?0:nx); vis.add(k); r.push({nome,num:a[1]||(primeiroNum?an:""),pos,idade:id>=15&&id<=45?id:""}); return; }
     const m=l.match(/^(?:(\d{1,2})\.?\s+)?(.*?)[\s,(]*(\d{2})\s+anos\b/i); if(!m||pos==="TEC") return; let nome=m[2].replace(/^[-–]\s*/,"").trim(), num=m[1]||"";
     if(!nome){ let k=i-1; while(k>=0&&i-k<4&&RUIDO.test(semAc(L[k]))) k--; if(k<0||i-k>=4) return; nome=L[k]; const a=nome.match(/^(\d{1,2})\.?\s+(.+)/); if(a){ num=a[1]; nome=a[2]; } else if(/^\d{1,2}$/.test(L[k-1]||"")) num=L[k-1]; }
     const k=normNome(nome); if(!k||k.length<2||/\d/.test(nome)||vis.has(k)) return; vis.add(k); r.push({nome,num,pos,idade:Number(m[3])}); });
@@ -2864,22 +2868,30 @@ function juntar(s,d){
   const at=new Set(s.adversarios.map(a=>normNome(a.nome))), adv=[...new Set(d.jogos.map(j=>j.adversario))].filter(x=>!at.has(normNome(x))).map(nome=>({id:uid("adv"),nome,nomeCompleto:"",sigla:siglaDe(nome),escudo:"",serie:"",sistema:"",fortes:"",fracos:"",obs:""}));
   return {s:{...s,elenco:[...s.elenco,...novos],decisoes:dec,jogos,adversarios:[...s.adversarios,...adv]},na,nj,up};
 }
-function Importar({st,up,toast,fechar,zz}){
-  const [txt,setTxt]=useState(""); const [d,setD]=useState(null); const [erro,setErro]=useState(""); const ref=useRef(); const [fora,setFora]=useState(()=>new Set());
-  const ler=t=>{ setErro(""); const r=lerImportacao(t,NC()); if(!r||(!r.atletas.length&&!r.jogos.length)){ setErro("Não achei atletas nem jogos nesse texto. Na página do clube, use Selecionar Tudo antes de copiar."); return; } if(r.arquivo&&r.clube&&normNome(r.clube)!==normNome(NC())){ setErro(`Este arquivo é do ${r.clube}, e você está no ${NC()}. Troque de clube antes.`); return; } setFora(new Set()); setD(r); };
+const EH_LINK = t => /^https?:\/\/\S+$/i.test(String(t||"").trim());
+function Importar({st,up,toast,fechar,zz,setZz}){
+  const [txt,setTxt]=useState(""); const [url,setUrl]=useState(zz||""); const [d,setD]=useState(null); const [erro,setErro]=useState(""); const ref=useRef(); const [fora,setFora]=useState(()=>new Set());
+  const guardar=t=>{ setUrl(t); if(EH_LINK(t)) setZz(t.trim()); };
+  const ler=t=>{ setErro(""); if(EH_LINK(t)){ guardar(t.trim()); setTxt(""); setErro("Isso é o link, e ele já ficou guardado. Falta o conteúdo: abra a página, copie tudo e toque em Colar."); return; }
+    const r=lerImportacao(t,NC()); if(!r||(!r.atletas.length&&!r.jogos.length)){ setErro("Não achei atletas nem jogos nesse texto. Na página do clube, use Selecionar Tudo antes de copiar."); return; } if(r.arquivo&&r.clube&&normNome(r.clube)!==normNome(NC())){ setErro(`Este arquivo é do ${r.clube}, e você está no ${NC()}. Troque de clube antes.`); return; } setFora(new Set()); setD(r); };
+  const colar=async()=>{ let t=""; try{ t=await navigator.clipboard.readText(); }catch(e){ setErro("O navegador não liberou a colagem. Segure o dedo no campo abaixo e toque em Colar."); return; } if(!t.trim()){ setErro("Não há texto copiado. Abra a página, copie tudo e volte aqui."); return; } setTxt(t.length>4000?t.slice(0,4000):t); ler(t); };
   const arq=async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(f) ler(await f.text()); };
   const alt=k=>setFora(s=>{ const n_=new Set(s); n_.has(k)?n_.delete(k):n_.add(k); return n_; }); const at=d?d.atletas.filter((_,i)=>!fora.has("a"+i)):[], jg=d?d.jogos.filter((_,i)=>!fora.has("j"+i)):[];
-  const temA=new Set(st.elenco.map(j=>normNome(j.nome)));
-  const salvar=()=>{ const r=juntar(st,{...d,atletas:at,jogos:jg}); up(s=>juntar(s,{...d,atletas:at,jogos:jg}).s); toast("Salvo: "+([r.na?r.na+(r.na===1?" atleta":" atletas"):"",r.nj?r.nj+(r.nj===1?" jogo":" jogos"):"",r.up?r.up+(r.up===1?" jogo completado":" jogos completados"):""].filter(Boolean).join(", ")||"nada novo")); fechar(); };
-  const link=/^https?:\/\//.test(zz||"")?zz:"https://www.zerozero.pt/";
-  return html`<${Modal} titulo=${"Trazer dados do "+NC()} sub=${d?"Confira antes de salvar. Desmarque o que não quiser.":"Elenco e jogos, do ZeroZero ou de um arquivo"} fechar=${fechar}>${!d?html`<div class="imp">
-      <ol><li>Abra a página do clube no <a href=${link} target="_blank" rel="noopener">ZeroZero</a> (ou oGol).</li><li>Copie a página inteira. No iPhone: segure uma palavra, toque em Selecionar Tudo e em Copiar.</li><li>Cole aqui embaixo.</li></ol>
-      <textarea class="field" id="imp-txt" rows="7" aria-label="Texto copiado" placeholder="Cole aqui" value=${txt} onInput=${e=>setTxt(e.target.value)}></textarea>
-      ${erro?html`<div class="err" role="alert">${erro}</div>`:null}<div class="cor-lin"><button class="btn primary" disabled=${!txt.trim()} onClick=${()=>ler(txt)}>Ler o texto</button><button class="btn" onClick=${()=>ref.current.click()}>Escolher arquivo</button><input type="file" id="imp-arq" accept=".json,.txt,application/json,text/plain" hidden ref=${ref} onChange=${arq}/></div></div>`
-    :html`<div class="imp">${d.fonte?html`<p class="note">Fonte: ${d.fonte}</p>`:null}
+  const temA=new Set(st.elenco.map(j=>normNome(j.nome))), temJ=j=>st.jogos.some(x=>x.data===j.data&&(normNome(x.adversario)===normNome(j.adversario)||!d.arquivo));
+  const prev=d?juntar(st,{...d,atletas:at,jogos:jg}):null, nada=!!prev&&(at.length+jg.length>0)&&!prev.na&&!prev.nj&&!prev.up;
+  const salvar=()=>{ if(nada){ fechar(); return; } up(s=>juntar(s,{...d,atletas:at,jogos:jg}).s); toast("Salvo: "+[prev.na?prev.na+(prev.na===1?" atleta":" atletas"):"",prev.nj?prev.nj+(prev.nj===1?" jogo":" jogos"):"",prev.up?prev.up+(prev.up===1?" jogo completado":" jogos completados"):""].filter(Boolean).join(", ")); fechar(); };
+  return html`<${Modal} titulo=${"Trazer dados do "+NC()} sub=${d?"Confira antes de salvar. Desmarque o que não quiser.":"Elenco e jogos, do ZeroZero ou do oGol"} fechar=${fechar}>${!d?html`<div class="imp">
+      <${Campo_} l="Link do clube"><input class="field" id="imp-url" type="url" inputmode="url" placeholder="https://www.zerozero.pt/equipa/…" value=${url} onInput=${e=>guardar(e.target.value)}/><//>
+      <a class="btn" href=${EH_LINK(url)?url.trim():"https://www.zerozero.pt/"} target="_blank" rel="noopener">Abrir a página</a>
+      <p class="note">Lá, segure uma palavra, toque em Selecionar Tudo e em Copiar. Volte e toque em Colar: o app lê na hora.</p>
+      <button class="btn primary" onClick=${colar}>Colar e ler</button>${erro?html`<div class="err" role="alert">${erro}</div>`:null}
+      <textarea class="field" id="imp-txt" rows="4" aria-label="Texto copiado" placeholder="Ou cole aqui" value=${txt} onPaste=${e=>{ const t=e.clipboardData&&e.clipboardData.getData("text"); if(t&&t.trim()){ e.preventDefault(); setTxt(t.slice(0,4000)); ler(t); } }} onInput=${e=>setTxt(e.target.value)}></textarea>
+      <div class="cor-lin"><button class="btn" disabled=${!txt.trim()} onClick=${()=>ler(txt)}>Ler o texto</button><button class="btn ghost" onClick=${()=>ref.current.click()}>Escolher arquivo</button><input type="file" id="imp-arq" accept=".json,.txt,application/json,text/plain" hidden ref=${ref} onChange=${arq}/></div></div>`
+    :html`<div class="imp">${d.fonte?html`<p class="note">Fonte: ${d.fonte}</p>`:null}${nada?html`<p class="imp-ok" role="status">Tudo isto já está salvo no ${NC()}. Não precisa importar de novo.</p>`:null}
+      ${!d.atletas.length&&!d.arquivo?html`<p class="note">Não achei o elenco neste texto, só jogos.</p>`:null}${!d.jogos.length?html`<p class="note">Não achei jogos neste texto, só o elenco.</p>`:null}
       ${d.atletas.length?html`<h2>Atletas (${at.length})</h2><p class="note">O ZeroZero separa só por setor. Ajuste a posição de quem for lateral, volante ou extremo. O ano de nascimento vem da idade e pode errar por um.</p>${d.atletas.map((a,i)=>html`<div key=${i} class="eq-l"><input type="checkbox" aria-label=${"Importar "+a.nome} checked=${!fora.has("a"+i)} onChange=${()=>alt("a"+i)}/><span><b>${a.nome}</b><small>${[a.num?"nº "+a.num:"",a.idade?a.idade+" anos":"",temA.has(normNome(a.nome))?"já está no elenco":""].filter(Boolean).join(", ")}</small></span><select class="field" aria-label=${"Posição de "+a.nome} style=${{width:"auto"}} value=${a.pos} onChange=${e=>setD({...d,atletas:d.atletas.map((x,k)=>k===i?{...x,pos:e.target.value}:x)})}>${POS.map(p=>html`<option key=${p.k} value=${p.k}>${p.s}</option>`)}</select></div>`)}`:null}
-      ${d.jogos.length?html`<h2>Jogos (${jg.length})</h2>${d.jogos.map((j,i)=>html`<div key=${i} class="eq-l"><input type="checkbox" aria-label=${"Importar jogo de "+fmtD(j.data)} checked=${!fora.has("j"+i)} onChange=${()=>alt("j"+i)}/><span><b>${j.gp!==""&&j.gp!=null?`${j.gp}–${j.gc} `:""}${j.adversario}</b><small>${[fmtD(j.data)+"/"+j.data.slice(0,4),j.mando==="Casa"?"casa":"fora",j.competicao,j.pen?"pênaltis "+j.pen:""].filter(Boolean).join(", ")}</small></span></div>`)}`:null}
-      <div class="imp-p"><button class="btn primary" disabled=${!at.length&&!jg.length} onClick=${salvar}>Salvar no ${NC()}</button><button class="btn" onClick=${()=>setD(null)}>Voltar</button></div></div>`}<//>`;
+      ${d.jogos.length?html`<h2>Jogos (${jg.length})</h2>${d.jogos.map((j,i)=>html`<div key=${i} class="eq-l"><input type="checkbox" aria-label=${"Importar jogo de "+fmtD(j.data)} checked=${!fora.has("j"+i)} onChange=${()=>alt("j"+i)}/><span><b>${j.gp!==""&&j.gp!=null?`${j.gp}–${j.gc} `:""}${j.adversario}</b><small>${[fmtD(j.data)+"/"+j.data.slice(0,4),j.mando==="Casa"?"casa":"fora",j.competicao,j.pen?"pênaltis "+j.pen:"",temJ(j)?"já salvo":""].filter(Boolean).join(", ")}</small></span></div>`)}`:null}
+      <div class="imp-p"><button class="btn primary" disabled=${!at.length&&!jg.length} onClick=${salvar}>${nada?"Fechar":"Salvar no "+NC()}</button><button class="btn" onClick=${()=>setD(null)}>Voltar</button></div></div>`}<//>`;
 }
 
 function Cadastros({st,up,toast,user,sub,store,adm}){
@@ -2921,7 +2933,7 @@ function Cadastros({st,up,toast,user,sub,store,adm}){
           </div></div>
         <p class="note" style=${{margin:"8px 0 0"}}>Toque no escudo para trocar a imagem. O que você muda aqui é salvo sozinho.</p>
         <div class="cor-lin" style=${{marginTop:"14px"}}><${Campo_} l="Página no ZeroZero ou oGol"><input class="field" id="mc-zz" placeholder="https://…" value=${cl.zz||""} onChange=${e=>setCl("zz",e.target.value.trim())}/><//><button class="btn primary ro-hide" style=${{alignSelf:"end"}} onClick=${()=>setImp(true)}>Trazer elenco e jogos</button></div></div>
-      ${imp?html`<${Importar} st=${st} up=${up} toast=${toast} zz=${cl.zz||(st.adversarios.find(a=>normNome(a.nome)===normNome(NC()))||{}).zz} fechar=${()=>setImp(false)}/>`:null}
+      ${imp?html`<${Importar} st=${st} up=${up} toast=${toast} zz=${cl.zz||(st.adversarios.find(a=>normNome(a.nome)===normNome(NC()))||{}).zz} setZz=${v=>setCl("zz",v)} fechar=${()=>setImp(false)}/>`:null}
       <div style=${{margin:"10px 0 -2px"}}><h2>Adversários</h2><p class="note" style=${{margin:"2px 0 0"}}>Times contra quem o ${NC()} joga. Cada campo é salvo quando você sai dele.</p></div>
       <div class="toolbar" style=${{marginBottom:0}}>${busca("Buscar time")}<button class="btn primary ro-hide" onClick=${()=>{ ad.add({nome:"",nomeCompleto:"",sigla:"",escudo:"",serie:"",estadio:"",uf:"",zz:"",sistema:"",fortes:"",fracos:"",obs:""}); toast("Novo time no topo da lista"); }}>${I.plus}Novo adversário</button><${ImportarEscudos} up=${up} toast=${toast}/></div>
       <div class="tablewrap"><table><thead><tr><th>Escudo</th><th>Nome popular</th><th>Nome completo</th><th>Estádio</th><th>Estado</th><th>Série</th><th>ZeroZero/oGol</th><th></th></tr></thead><tbody>
