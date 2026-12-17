@@ -911,7 +911,7 @@ body.t-black .ent-conta img.apple,body.t-dark .ent-conta img.apple{filter:none}
 .ent-lk{all:unset;cursor:pointer;color:var(--marca);font-weight:600;font-size:15px;padding:6px 0}.ent-lk.dir{align-self:flex-end;font-size:14px}.ent-okm{font-size:14px;color:var(--good)}.ent .err{font-size:14px;margin-top:4px}
 @media (max-width:860px){.ent{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ent-a{padding:calc(26px + env(safe-area-inset-top,0px)) 22px 30px;min-height:190px;align-items:flex-end}.ent-m{flex-direction:row;align-items:center;gap:16px}.ent-m b{font-size:30px}.ent-m p{font-size:15px;margin-top:5px}.ent-logo .logo{width:52px;height:52px}.ent-esc{width:72px;height:72px;padding:9px;flex:none}.ent-b{place-items:start center;padding-top:28px;border-radius:22px 22px 0 0;margin-top:-20px;background:var(--panel);position:relative}.ent-c h1{font-size:32px}}
 /* ---------- Boas-vindas ---------- */
-.bv{--bv-cor:var(--dest,#17697a);position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#0a0b0c radial-gradient(ellipse 75% 52% at 50% 43%,color-mix(in srgb,var(--bv-cor) 38%,#3a3d43) 0%,color-mix(in srgb,var(--bv-cor) 12%,#141518) 58%,#0a0b0c 100%);color:#fff}
+.bv{--bv-cor:#4a4f57;position:fixed;inset:0 0 auto;height:var(--alt,100lvh);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#0a0b0c radial-gradient(ellipse 75% 52% at 50% 43%,color-mix(in srgb,var(--bv-cor) 38%,#3a3d43) 0%,color-mix(in srgb,var(--bv-cor) 12%,#141518) 58%,#0a0b0c 100%);color:#fff}
 .bv.sai{animation:some .26s ease-in forwards}.bv.quieto{background:var(--bg);color:var(--fg)}.bv.quieto b{font-size:20px!important}@keyframes some{to{opacity:0}}
 .bv-p{position:relative;width:184px;height:184px;perspective:800px}.bv-g,.bv-e{position:absolute;inset:0;transform-style:preserve-3d}
 .bv-g{animation:gira .95s cubic-bezier(.2,.9,.25,1.15) calc(.1s + var(--t)) both}.bv-e{animation:balanca 3.6s ease-in-out calc(1.05s + var(--t)) infinite}
@@ -972,6 +972,36 @@ button.clube-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align
 .rk-v{display:grid;justify-items:end;min-width:52px}.rk-v b{font-size:22px;font-weight:600;line-height:1.1}.rk-v small{font-size:12px;color:var(--mute)}
 @media (hover:hover){.rk button:hover{background:var(--panel2)}}
 .rol thead th:first-child{z-index:3}
+
+/* abertura de ponta a ponta: a tela inteira fica do palco, mesmo quando o iPhone mede a página menor que o aparelho */
+html.abrindo,html.abrindo body{background:#0a0b0c!important}html.abrindo{min-height:calc(100% + env(safe-area-inset-top,0px));overflow:hidden}html.abrindo #root{visibility:hidden}html.abrindo body::before{display:none}
+/* plantel no celular */
+.pl{display:grid;gap:14px;min-width:0}.pl>*{min-width:0}.pl-a{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pl .el-g h2{display:flex;align-items:baseline;gap:8px}.pl .el-g h2 small{margin-left:auto;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
+.pl .av{flex:none}.pl .fora .el-t b,.pl .fora .av{opacity:.55}
+.pl-c{flex:none;text-align:right}.pl-c small{display:block;font-size:12px;color:var(--mute)}.pl-c b{font-size:16px;font-weight:600}.pl-c.r b{color:var(--bad)}
+.pl-s{flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);margin-right:4px}
+.pl-x{gap:10px;padding:12px;flex-wrap:wrap}.pl-x .btn{margin-left:auto}
+.fpl{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;outline:0;animation:fp-in .22s var(--ease,ease-out)}@keyframes fp-in{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){.fpl{animation:none}}
+.fpl-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}.fpl-h>div{flex:1;min-width:0}.fpl-h b{display:block;font-size:18px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpl-h small{font-size:13px;color:var(--mute)}.fpl-h .av{flex:none}
+.fpl-c{border:0;margin:0;min-width:0;display:grid;gap:28px;padding:20px 16px calc(40px + env(safe-area-inset-bottom,0px))}.fpl-c h2{font-size:18px;margin:0 0 12px}
+.fpl-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}.fpl-g.tres{grid-template-columns:repeat(3,minmax(0,1fr))}.fpl-g label{display:grid;gap:5px;font-size:13px;color:var(--mute);min-width:0;align-content:end}.fpl-g .todo{grid-column:1/-1}.fpl-g .field{width:100%;max-width:none;min-height:46px;font-size:16px;color:var(--fg)}
+.fpl-g .fpl-ck{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;color:var(--fg)}.fpl-ck input{width:22px;height:22px;accent-color:var(--marca);flex:none}.fpl-e{margin:0;font-size:13px;color:var(--bad)}.fpl-s{justify-content:center;min-height:46px;color:var(--bad)}
+
+/* perfil do atleta no celular */
+@media (max-width:760px){body.com-perfil .main>.top,body.com-perfil .main .abas:has([role=tab]):not(.pa .abas),body.com-perfil .main>.subnav{display:none}}
+.pa{display:grid;gap:22px;min-width:0}.pa>*{min-width:0}.pa h2{font-size:18px;margin:0 0 10px}
+.pa-v{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:500;color:var(--fg);cursor:pointer;justify-self:start}.pa-v i{width:9px;height:9px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 2px 0 4px}.pa-v:focus-visible{outline:2px solid var(--marca);border-radius:8px}
+.pa-h{display:flex;align-items:center;gap:16px;margin-top:-10px}.pa-h .av{flex:none;font-size:26px!important}.pa-h h1{font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:0;overflow-wrap:anywhere}.pa-h p{margin:5px 0 0;font-size:15px;color:var(--mute);line-height:1.35}
+.pa-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pa-b .btn{min-height:46px;justify-content:center;text-align:center}
+.pa-d{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.pa-d dt{font-size:13px;color:var(--mute)}.pa-d dd{margin:2px 0 0;font-size:16px;font-weight:500}
+.pa-l{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.pa-l a,.pa-l button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--marca);font-weight:500}
+.pa-n{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--borda);border-radius:var(--r);overflow:hidden}.pa-n>div{background:var(--panel);padding:14px 12px;min-width:0}.pa-n .vz{background:var(--panel)}.pa-n dt{font-size:13px;color:var(--mute);line-height:1.2}.pa-n dd{margin:4px 0 0}.pa-n b{display:block;font-size:24px;font-weight:600;line-height:1.1}.pa-n small{display:block;font-size:12px;color:var(--mute);margin-top:3px;line-height:1.25}
+.pa-j{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--borda);border-radius:var(--r);overflow:hidden}.pa-j>li+li{border-top:1px solid var(--line)}
+.pa-j>li>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:26px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;cursor:pointer}.pa-j>li>button:focus-visible{outline:2px solid var(--marca);outline-offset:-2px}
+.pa-j .res{width:24px;height:24px;display:grid;place-items:center;flex:none}.pa-e{width:28px;height:28px;display:grid;place-items:center}.pa-t b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pa-t small{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-r{display:flex;align-items:center;gap:8px;text-align:right}.pa-r>span>b{display:block;font-size:15px;font-weight:600}.pa-r>span>small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.pa-x{padding:2px 14px 14px 78px;display:grid;gap:8px;font-size:14px;color:var(--mute)}.pa-x p{margin:0}.pa-x .mm{display:flex;flex-wrap:wrap;gap:8px}.pa-x .btn{min-height:44px}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1439,16 +1469,24 @@ function recortarEscudo(src){ return new Promise((ok,erro)=>{ const im=new Image
   let x0=w,y0=h,x1=0,y1=0; for(let i=0;i<N;i++) if(d[i*4+3]>24){ const px=i%w, py=(i/w)|0; if(px<x0) x0=px; if(px>x1) x1=px; if(py<y0) y0=py; if(py>y1) y1=py; } if(x1<=x0||y1<=y0) throw new Error("vazio");
   const o=document.createElement("canvas"); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height); ok(o.toDataURL("image/png")); }catch(e){ erro(e); } }; im.src=src; }); }
 const CAMADAS=Array.from({length:13},(_,i)=>i-6);
+/* o palco vive fora das telas do app: a mesma animação segue inteira enquanto a sessão, o clube e os dados carregam */
+const PALCO={el:null,raiz:null,tmr:0,p:null};
+const alturaTela=()=>{ const cheia=navigator.standalone||matchMedia("(display-mode:standalone)").matches; const s=innerWidth>innerHeight?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height); return Math.max(innerHeight,cheia?s:0); };
+function palcoMostra(p){ clearTimeout(PALCO.tmr); if(!PALCO.el){ PALCO.el=document.createElement("div"); document.body.appendChild(PALCO.el); PALCO.raiz=ReactDOM.createRoot(PALCO.el); } PALCO.p=p; PALCO.el.style.setProperty("--alt",alturaTela()+"px"); document.documentElement.classList.toggle("abrindo",!p.sai); PALCO.raiz.render(html`<${Palco} key=${p.img?p.img.length+p.img.slice(-40):"vazio"} ...${p}/>`); }
+function palcoTira(ms){ clearTimeout(PALCO.tmr); const fim=()=>{ if(!PALCO.el) return; PALCO.raiz.unmount(); PALCO.el.remove(); PALCO.el=PALCO.raiz=PALCO.p=null; document.documentElement.classList.remove("abrindo"); }; if(!PALCO.el) return; if(!ms){ PALCO.tmr=setTimeout(fim,0); return; } PALCO.tmr=setTimeout(()=>{ if(PALCO.p) palcoMostra({...PALCO.p,sai:true}); PALCO.tmr=setTimeout(fim,280); },ms); }
 function Palco({img,clube,nome,cor,sai}){ const t=useRef(null); if(t.current===null&&img) t.current=Math.round(tAbre()); const mask=/^data:/.test(img||"")?{WebkitMaskImage:`url("${img}")`,maskImage:`url("${img}")`}:null;
   return html`<div class=${"bv"+(sai?" sai":"")+(semMov()?" parado":"")} role="status" style=${{"--t":`-${t.current||0}ms`,...(cor?{"--bv-cor":cor}:{})}}>
     <div class="bv-p">${img?html`<i class="bv-o"></i><i class="bv-o dois"></i><i class="bv-s"></i><div class="bv-g"><div class="bv-e">${CAMADAS.map(z=>html`<img key=${z} src=${img} alt="" draggable="false" class=${Math.abs(z)===6?"":"lado"} style=${{transform:`translateZ(${z*1.15}px)`}}/>`)}${mask?html`<i class="bv-b" style=${mask}></i>`:null}</div></div>`:null}</div>
     <div class="bv-t"><span>${clube||""}</span><b>${nome?`Boas-vindas, ${nome}`:"Boas-vindas"}</b></div></div>`; }
 /* enquanto a sessão abre: usa o escudo da última entrada neste aparelho */
-function Abrindo({senao}){ const [a]=useState(lerAbre); return a&&a.img?html`<${Palco} ...${a}/>`:senao; }
-function BoasVindas({nome,fim}){ const r=useRef(fim); r.current=fim; const src=CRESTC(), ant=useRef(lerAbre()).current, mesmo=ant&&ant.k===chaveCor(src)&&ant.clube===NC(); const [img,setImg]=useState(mesmo?ant.img:null); const [sai,setSai]=useState(false);
-  useEffect(()=>{ let v=true; if(!mesmo){ ABRE_T0=0; const lim=setTimeout(()=>v&&setImg(x=>x||src),900); recortarEscudo(src).then(d=>{ if(v) setImg(x=>x||d); },()=>{ if(v) setImg(x=>x||src); }).then(()=>clearTimeout(lim)); } return ()=>{ v=false; }; },[]);
-  useEffect(()=>{ if(!img) return; const falta=semMov()?600:Math.max(450,2300-tAbre()), a=setTimeout(()=>setSai(true),falta), b=setTimeout(()=>r.current(),falta+260); const g=setTimeout(()=>gravaAbre({k:chaveCor(src),img,clube:NC(),nome,cor:getComputedStyle(document.documentElement).getPropertyValue("--dest").trim()||getComputedStyle(document.body).getPropertyValue("--dest").trim()}),300); return ()=>{ clearTimeout(a); clearTimeout(b); clearTimeout(g); }; },[img]);
-  return html`<${Palco} img=${img} clube=${NC()} nome=${nome} sai=${sai}/>`; }
+function Abrindo({senao}){ const [a]=useState(lerAbre), tem=!!(a&&a.img); React.useLayoutEffect(()=>{ if(!tem) return; palcoMostra({...a,cor:a.v===2&&a.cor?a.cor:COR_PALCO}); return ()=>palcoTira(150); },[]); return tem?null:senao; }
+const COR_PALCO="#4a4f57", corDoPalco=p=>{ const c=CLUBE_ATUAL, x=hexOk(c.cor)?c.cor:p&&p[0]; return x&&!NEUTRA(x)?x:COR_PALCO; };
+function BoasVindas({nome,fim}){ const r=useRef(fim); r.current=fim; const src=CRESTC(), k=chaveCor(src), ant=useRef(lerAbre()).current, mesmo=ant&&ant.k===k&&ant.clube===NC(); const [img,setImg]=useState(mesmo?ant.img:null); const [sai,setSai]=useState(false); const [cor,setCor]=useState(()=>CACHE_CORES[k]?corDoPalco(CACHE_CORES[k]):mesmo&&ant.v===2&&ant.cor||COR_PALCO);
+  React.useLayoutEffect(()=>{ palcoMostra({img,clube:NC(),nome,cor,sai}); },[img,cor,sai,nome]); React.useLayoutEffect(()=>()=>palcoTira(0),[]);
+  useEffect(()=>{ let v=true; coresDoClube(NC(),src).then(p=>v&&setCor(corDoPalco(p))); if(!mesmo){ ABRE_T0=0; const lim=setTimeout(()=>v&&setImg(x=>x||src),900); recortarEscudo(src).then(d=>{ if(v) setImg(x=>x||d); },()=>{ if(v) setImg(x=>x||src); }).then(()=>clearTimeout(lim)); } return ()=>{ v=false; }; },[]);
+  useEffect(()=>{ if(!img) return; const falta=semMov()?600:Math.max(450,2300-tAbre()), a=setTimeout(()=>setSai(true),falta), b=setTimeout(()=>r.current(),falta+260); return ()=>{ clearTimeout(a); clearTimeout(b); }; },[img]);
+  useEffect(()=>{ if(!img) return; const g=setTimeout(()=>gravaAbre({v:2,k,img,clube:NC(),nome,cor}),300); return ()=>clearTimeout(g); },[img,cor]);
+  return null; }
 
 /* Trocar de clube: só o dono vê */
 function TrocaClube({store,fechar,novo}){
@@ -1554,6 +1592,7 @@ function Elenco({st,up,toast}){
   const numIn=(j,k,step,w,ph)=>html`<input class="cell n" id=${k+"-"+j.id} inputmode="decimal" style=${{width:w||"64px"}} value=${j[k]} placeholder=${ph==null?"":String(ph)} title=${ph!=null&&(j[k]===""||j[k]==null)?"Automático (Sofascore). Digite para substituir.":""} onInput=${e=>set(j.id,k,e.target.value)}/>`;
   const auto=j=>{ const a=acharAtleta(j.nome); const x=a&&a.st?statsAtl(a,""):null; const l=lancesDe(st,j.nome); return {jogos:x?x.appearances:null,gols:Math.max(l.g,x?x.goals||0:0)||null,assist:Math.max(l.a,x?x.assists||0:0)||null}; };
 
+  const cel=useCelular(); if(cel) return html`<div><${PlantelCelular} st=${st} up=${up} ex=${ex} setSaida=${setSaida} reintegrar=${reintegrar} set=${set} auto=${auto} novoAtleta=${pos=>{ const j=P("Novo atleta",pos||"MEI","","","Contratado"); up(s=>({...s,elenco:[...s.elenco,j],decisoes:{...s.decisoes,[j.id]:"Manter"}})); return j.id; }}/>${saida?html`<${FormSaida} j=${saida} fechar=${()=>setSaida(null)} salvar=${f=>registrarSaida(saida,f)}/>`:null}</div>`;
   return html`<div>
     <div class="toolbar">
       <input class="field grow" id="busca-elenco" placeholder="Buscar atleta" value=${q} onInput=${e=>setQ(e.target.value)}/>
@@ -2608,6 +2647,7 @@ function Estrelas({v}){ if(v==null) return html`<span class="note">—</span>`; 
 const corNota = r => r==null?"var(--mute)":r>=7.5?"#4cc0dc":r>=7?"#5fca8d":r>=6.5?"#a9cf63":r>=6?"#e8b752":"#f08a84";
 function Nota({r}){ return r==null?html`<span class="note">—</span>`:html`<span class="nota" style=${{background:corNota(r)}}>${f1(r)}</span>`; }
 
+const minDeJogo=(j,ent,sai,ev,nm)=>{ if(!j.escalacao||!(ent||(j.escalacao.t||[]).some(nm))) return null; const m=e=>Math.min(90,parseInt(e[2])||0), ex=ev.find(e=>(e[1]==="V"||e[1]==="2A")&&nm(e[3])); return Math.max(1,Math.min(sai?m(sai):90,ex?m(ex):90)-(ent?m(ent):0)); };
 function jogosDoAtleta(st,a){
   const k=atlKey(a), alias=k==="patrick alan"?"patrick allan":k;
   const ws=Object.fromEntries(((raiz()&&WS_SCOUT[a.nome])||[]).map(r=>[r[0],r]));
@@ -2622,7 +2662,7 @@ function jogosDoAtleta(st,a){
     const titular=(j.escalacao&&(j.escalacao.t||[]).some(nm))||(!ent&&(nota!=null||ws[j.data]));
     const w=ws[j.data];
     const jogou=nota!=null||w||g||ent||sai||titular&&(j.escalacao&&(j.escalacao.t||[]).some(nm));
-    return jogou?{j,nota,g:Math.max(g,w?w[5]:0),a:Math.max(as,w?w[6]:0),am,vm,ent:ent?ent[2]:(w&&w[2][0]==="E"?w[2].slice(1):""),sai:sai?sai[2]:(w&&w[2][0]==="S"?w[2].slice(1):""),min:w?w[1]:null,nv:w?w[3]:null,pt:w?w[4]:null,tit:!ent&&!(w&&w[2][0]==="E")}:null;
+    return jogou?{j,nota,g:Math.max(g,w?w[5]:0),a:Math.max(as,w?w[6]:0),am,vm,ent:ent?ent[2]:(w&&w[2][0]==="E"?w[2].slice(1):""),sai:sai?sai[2]:(w&&w[2][0]==="S"?w[2].slice(1):""),min:w?w[1]:minDeJogo(j,ent,sai,ev,nm),nv:w?w[3]:null,pt:w?w[4]:null,tit:!ent&&!(w&&w[2][0]==="E")}:null;
   }).filter(Boolean);
 }
 
@@ -2651,7 +2691,8 @@ function RankingAtletas({st,atl,abrir}){
 }
 function ScoutAtletas({st,up,toast,go}){
   const [aba,setAba]=useAba("scoutatl","Atletas"); const [vista,setVista]=useAbaLivre("elencovista2","lista");
-  const [sel,setSel]=useState(null);
+  const [sel,setSel0]=useState(null), yL=useRef(0), setSel=k=>{ if(k) yL.current=scrollY; setSel0(k); };
+  React.useLayoutEffect(()=>{ const ir=y=>scrollTo({top:y,behavior:"instant"}); if(!sel){ if(yL.current) ir(yL.current); return; } ir(0); document.body.classList.add("com-perfil"); return ()=>document.body.classList.remove("com-perfil"); },[sel]);
   const [q,setQ]=useState(""); const [fp,setFp]=useState(""); const [comp,setComp]=useState(""); const [ord,setOrd]=useState("pos"); const [dir,setDir]=useState(-1); const [fonte,setFonte]=useState("elenco");
   const atl=atletasScout(st);
   if(sel){ const a=atl.find(x=>atlKey(x)===sel); if(a) return html`<${PerfilAtleta} st=${st} up=${up} toast=${toast} a=${a} voltar=${()=>setSel(null)}/>`; }
@@ -2692,6 +2733,31 @@ function ScoutAtletas({st,up,toast,go}){
   </div>`;
 }
 
+/* Perfil do atleta no celular: o que existe de dado, sem campo vazio, e jogos em lista */
+function PerfilCelular({st,a,s,av,js,kp,notas,idd,extra,mm,comp,setComp,voltar,editar,relatorio,ficha,addVideo,verVideo,delMM}){
+  const [tudo,setTudo]=useState(false), [ab,setAb]=useState(null), ig=usuarioIg(a.instagram);
+  const dados=[["Nascimento",a.nasc?fmtDL(a.nasc).replace(/^[^,]+, /,""):""],["Altura",a.alt?f2(a.alt/100)+" m":""],["Peso",a.peso?a.peso+" kg":""],["Pé",a.pe==="C"?"Canhoto":a.pe==="D"?"Destro":a.pe==="A"?"Ambidestro":""],["Naturalidade",a.cid?a.cid+(a.uf?"-"+a.uf:""):""],["Nacionalidade",a.pais||""],["Nível",av.nv!=null?f1(av.nv):""],["Potencial",av.pt!=null?f1(av.pt):""],["Parecer",av.rec||""]].filter(x=>x[1]);
+  const cart=[s.yellowCards?s.yellowCards+(s.yellowCards===1?" amarelo":" amarelos"):"",s.redCards?s.redCards+(s.redCards===1?" vermelho":" vermelhos"):""].filter(Boolean).join(" e ");
+  const R=kp.map(([l,v,d])=>l==="Faltas"?[l,s.wasFouled,"sofridas"]:l==="Cartões"?[l,(s.yellowCards||0)+(s.redCards||0),cart]:[l,v,d]).filter(([l,v])=>v!=null&&v!=="—"&&(raiz()||v||l==="Gols")).map(([l,v,d])=>[l,v,/^—|^0,00/.test(d||"")?"":String(d||"")]);
+  if(!R.some(x=>x[0]==="Cartões")&&cart) R.push(["Cartões",(s.yellowCards||0)+(s.redCards||0),cart]);
+  const nomeC={C:"Série C",P:"Pernambucano",B:"Copa do Brasil"}[comp]||comp, J=js.filter(x=>!comp||x.j.competicao===nomeC), vis=tudo?J:J.slice(0,10), opc=compSofa(st).filter(([k])=>!k||(a.st||{})[k]);
+  const jogo=x=>{ const r=resJ(x.j), on=ab===x.j.id, v=mm[x.j.id]||[], lances=[x.g?x.g+(x.g===1?" gol":" gols"):"",x.a?x.a+(x.a===1?" assist.":" assist."):""].filter(Boolean).join(", ");
+    return html`<li key=${x.j.id}><button type="button" aria-expanded=${on} onClick=${()=>setAb(on?null:x.j.id)}><span class="res" style=${{background:COR_RES[r]}}>${r}</span><span class="pa-e"><${EscImg} src=${escudoDe(advDe(st,x.j.adversario))} size=${26}/></span><span class="pa-t"><b>${x.j.adversario} <span class="num">${x.j.gp} a ${x.j.gc}</span></b><small>${fmtD(x.j.data)}, ${x.j.competicao}${x.j.mando==="Fora"?", fora":""}</small></span>
+      <span class="pa-r">${x.am?html`<span class="evi card-a" title="Amarelo"></span>`:null}${x.vm?html`<span class="evi card-v" title="Vermelho"></span>`:null}<span>${lances?html`<b class="num">${lances}</b>`:null}${x.min!=null?html`<small class="num">${x.min} min</small>`:null}</span>${x.nota!=null?html`<${Nota} r=${x.nota}/>`:null}</span></button>
+      ${on?html`<div class="pa-x"><p>${[x.ent?`Entrou aos ${x.ent}'`:x.min!=null&&x.min>0?"Começou jogando":"",x.sai?`saiu aos ${x.sai}'`:"",x.nv!=null?"nível "+f1(x.nv):"",x.pt!=null?"potencial "+f1(x.pt):""].filter(Boolean).join(", ")||"Sem minutagem registrada neste jogo."}</p><div class="mm">${v.map((m,i)=>html`<span key=${m.id} style=${{display:"inline-flex",alignItems:"center"}}><button type="button" class="btn" onClick=${()=>verVideo(m,x.j)}>${IC_PLAY}${m.titulo||(v.length>1?"Vídeo "+(i+1):"Vídeo")}</button><span class="ro-hide"><${Del} onYes=${()=>delMM(x.j.id,m.id)}/></span></span>`)}<button type="button" class="btn ro-hide" onClick=${()=>addVideo(x.j)}>Adicionar vídeo</button></div></div>`:null}</li>`; };
+  return html`<div class="pa"><button type="button" class="pa-v" onClick=${voltar}><i aria-hidden="true"></i>Elenco</button>
+    <header class="pa-h"><${FotoAtl} a=${a} size=${92}/><div><h1>${a.nome}</h1><p>${[a.pos,idd!=null?idd+" anos":"",a.numero?"camisa "+a.numero:""].filter(Boolean).join(", ")}${a.extra?html`<br/>Passou pelo elenco em 2026`:null}</p></div></header>
+    <div class="pa-b ro-hide"><button type="button" class="btn primary" onClick=${relatorio}>Novo relatório</button><button type="button" class="btn" onClick=${editar}>Editar dados</button></div>
+    <section>${opc.length>1?html`<div class="el-chips" role="group" aria-label="Competição">${opc.map(([k,l])=>html`<button key=${l} type="button" aria-pressed=${comp===k} class=${comp===k?"on":""} onClick=${()=>{ setComp(k); setTudo(false); }}>${l}</button>`)}</div>`:null}
+      ${a.st&&R.length?html`<dl class="pa-n">${R.map(([l,v,d])=>html`<div key=${l}><dt>${l}</dt><dd><b class="num">${v}</b>${d?html`<small>${d}</small>`:null}</dd></div>`)}${Array.from({length:(3-R.length%3)%3},(_,i)=>html`<div key=${"v"+i} class="vz"></div>`)}</dl>`:html`<div class="empty" style=${{marginTop:"12px"}}>Ainda não há jogo com este atleta na escalação ou nos lances.</div>`}</section>
+    ${J.length?html`<section><h2>Jogos <span class="num" style=${{color:"var(--mute)",fontWeight:400}}>${J.length}</span></h2><ul class="pa-j">${vis.map(jogo)}</ul>${J.length>vis.length?html`<button type="button" class="btn" style=${{marginTop:"12px",minHeight:"46px"}} onClick=${()=>setTudo(true)}>Ver todos os ${J.length} jogos</button>`:null}</section>`:null}
+    ${notas.length>1?html`<section class="card"><h2>Nota por jogo</h2><${Area} h=${210} pts=${notas.map(x=>({y:x.nota,mes:mesC(x.j.data),dica:`${fmtD(x.j.data)} ${x.j.adversario}`}))} ymin=${5} ymax=${Math.max(9,Math.ceil(Math.max(...notas.map(x=>x.nota))))} ref1=${avg(notas.map(x=>x.nota))} fmt=${f1} rot="Nota por jogo"/><p class="note">A linha fina é a média: ${f2(avg(notas.map(x=>x.nota)))}.</p></section>`:null}
+    ${notas.length?html`<${RadarAtleta} st=${st} a=${a} comp=${comp}/>`:null}
+    ${dados.length||ig||a.sofa||a.zz||extra.playlist?html`<section class="card"><h2>Dados</h2>${dados.length?html`<dl class="pa-d">${dados.map(([k,v])=>html`<div key=${k}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`:null}
+      <div class="pa-l">${ig?html`<a href=${"https://www.instagram.com/"+ig+"/"} target="_blank" rel="noopener">@${ig}</a>`:html`<button type="button" class="ro-hide" onClick=${editar}>Adicionar Instagram</button>`}${a.sofa?html`<a href=${"https://www.sofascore.com/pt/football/player/"+normNome(a.nome).replace(/ /g,"-")+"/"+a.sofa} target="_blank" rel="noopener">Sofascore</a>`:null}${a.zz?html`<a href=${"https://www.ogol.com.br/jogador/"+a.zz.replace(/^\d+$/,"x/$&")} target="_blank" rel="noopener">oGol</a>`:null}${extra.playlist?html`<a href=${extra.playlist} target="_blank" rel="noopener">Playlist no YouTube</a>`:null}<button type="button" onClick=${()=>window.print()}>Salvar em PDF</button></div></section>`:null}
+    ${ficha}
+  </div>`;
+}
 function PerfilAtleta({st,up,toast,a,voltar}){
   const [comp,setComp]=useState(""); const [novo,setNovo]=useState(null); const [editar,setEditar]=useState(false); const [vid,setVid]=useState(null); const [addMM,setAddMM]=useState(null);
   const s=statsAtl(a,comp); const av=avaliacaoAtl(st,a); const gk=a.pos==="Goleiro";
@@ -2707,7 +2773,20 @@ function PerfilAtleta({st,up,toast,a,voltar}){
   const k90=k=>s.minutesPlayed?f2((s[k]||0)/s.minutesPlayed*90):"—";
   const kp=gk?[["Jogos",s.appearances,`${s.matchesStarted??0} como titular`],["Minutos",s.minutesPlayed?.toLocaleString("pt-BR"),""],["Nota média",s.rating?f2(s.rating):"—",""],["Defesas",s.saves,k90("saves")+" por 90 min"],["Gols sofridos",s.goalsConceded,s.minutesPlayed?f2((s.goalsConceded||0)/s.minutesPlayed*90)+" por 90 min":""],["Sem sofrer gol",s.cleanSheet,"jogos"],["Passes certos",s.passPct!=null?Math.round(s.passPct)+"%":"—",`${s.accuratePasses??0} de ${s.totalPasses??0}`],["Recuperações",s.ballRecovery,k90("ballRecovery")+" por 90 min"]]
     :[["Jogos",s.appearances,`${s.matchesStarted??0} como titular`],["Minutos",s.minutesPlayed?.toLocaleString("pt-BR"),""],["Nota média",s.rating?f2(s.rating):"—",""],["Gols",s.goals,k90("goals")+" por 90 min"],["Assistências",s.assists,k90("assists")+" por 90 min"],["Finalizações",s.totalShots,`${s.shotsOnTarget??0} no alvo`],["Passes certos",s.passPct!=null?Math.round(s.passPct)+"%":"—",`${s.keyPasses??0} decisivos`],["Dribles certos",s.successfulDribbles,k90("successfulDribbles")+" por 90 min"],["Duelos ganhos",s.totalDuelsWon,`${s.aerialDuelsWon??0} pelo alto`],["Recuperações",s.ballRecovery,`${s.clearances??0} cortes`],["Faltas",`${s.wasFouled??0}·${s.fouls??0}`,"sofridas · cometidas"],["Cartões",`${s.yellowCards??0}·${s.redCards??0}`,"amarelos · vermelhos"]];
+  const cel=useCelular(), novoRel=()=>setNovo({atleta:atlKey(a),nome:a.nome,data:hoje(),nivel:av.nv!=null?(Math.round(av.nv*2)/2).toFixed(1):"",potencial:av.pt!=null?(Math.round(av.pt*2)/2).toFixed(1):"",recomendacao:"",fortes:["","",""],fracos:["","",""],carreira:"",fisicas:"",taticas:"",tecnicas:"",parecer:""}), ficha=html`<div class="grid">
+      <div class="card"><div class="card-h"><div><h2>Ficha do scout</h2><p>Observações internas</p></div></div>
+        <div class="grid" style=${{gap:"8px"}}>
+          <label class="note">Playlist do YouTube<input class="cell" id="pa-pl" value=${extra.playlist||""} onChange=${e=>setExtra("playlist",e.target.value.trim())} placeholder="https://youtube.com/playlist?list=…"/></label>
+          <label class="note">Observações<textarea class="cell" rows="4" id="pa-obs" value=${extra.obs||""} onChange=${e=>setExtra("obs",e.target.value)}></textarea></label>
+          ${rels.length?html`<div class="alerts">${rels.map(r=>html`<div key=${r.id} class="need" style=${{flexDirection:"column",alignItems:"stretch",gap:"4px"}}>
+            <div style=${{display:"flex",justifyContent:"space-between",gap:"6px",flexWrap:"wrap"}}><b>${fmtD(r.data)} · nível ${String(r.nivel||"—").replace(".",",")} · potencial ${String(r.potencial||"—").replace(".",",")}</b>${r.recomendacao?html`<${Chip} txt=${r.recomendacao} cor=${corRec(r.recomendacao)}/>`:null}</div>
+            ${[...(r.fortes||[]),...(r.fracos||[])].some(Boolean)?html`<div style=${{display:"flex",gap:"4px",flexWrap:"wrap"}}>${(r.fortes||[]).filter(Boolean).map(t=>html`<span key=${"f"+t} class="chip tag-f">+ ${t}</span>`)}${(r.fracos||[]).filter(Boolean).map(t=>html`<span key=${"r"+t} class="chip tag-r">− ${t}</span>`)}</div>`:null}
+            ${r.parecer?html`<span class="note">${r.parecer}</span>`:null}
+            <div class="ro-hide" style=${{display:"flex",gap:"6px"}}><button class="btn sm ghost" onClick=${()=>setNovo({...r})}>Editar</button><${Del} onYes=${()=>up(S=>({...S,relScout:(S.relScout||[]).filter(x=>x.id!==r.id)}))}/></div></div>`)}</div>`:html`<p class="note">Nenhum relatório de scout ainda.</p>`}
+        </div></div>
+    </div>`;
   return html`<div class="grid" style=${{gap:"14px"}}>
+    ${cel?html`<${PerfilCelular} st=${st} a=${a} s=${s} av=${av} js=${js} kp=${kp} notas=${notas} idd=${idd} extra=${extra} mm=${mm} comp=${comp} setComp=${setComp} voltar=${voltar} editar=${()=>setEditar(true)} relatorio=${novoRel} ficha=${ficha} addVideo=${j=>setAddMM({jogo:j.id,url:"",titulo:""})} verVideo=${(v,j)=>setVid({id:v.url,titulo:(v.titulo||"Melhores momentos")+" · "+a.nome+" · "+tituloJogo(j)})} delMM=${delMM}/>`:html`
     <div><button class="btn sm ghost" onClick=${voltar}>← Voltar aos atletas</button></div>
     <div class="card perfil-top">
       <${FotoAtl} a=${a} size=${150}/>
@@ -2738,18 +2817,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
       <div class="numatl" style=${{marginTop:"6px",fontSize:"14px"}}><span><b>${l.g}</b> ${l.g===1?"gol":"gols"}</span><span><b>${l.a}</b> ${l.a===1?"assistência":"assistências"}</span><span><i class="evi card-a"></i><b>${l.am}</b> ${l.am===1?"amarelo":"amarelos"}</span><span><i class="evi card-v"></i><b>${l.vm}</b> ${l.vm===1?"expulsão":"expulsões"}</span><span><b>${l.ent}</b> ${l.ent===1?"entrada":"entradas"} no decorrer</span></div>
       ${l.cartoes.length?html`<p class="note" style=${{margin:"6px 0 0"}}>Cartões: ${l.cartoes.map(c=>`${fmtD(c.data)} (${c.tipo.toLowerCase()}) ${c.min}' × ${c.adv}`).join(" · ")}</p>`:null}</div>`:null; })()}
     <div class=${a.pos==="Goleiro"?"grid":"grid g-58"}><div class="card"><div class="card-h"><div><h2>Nota por jogo</h2><p>Sofascore, ${notas.length} ${notas.length===1?"jogo avaliado":"jogos avaliados"}${notas.length?". A linha fina é a média: "+f2(avg(notas.map(x=>x.nota))):""}</p></div></div>${notas.length?html`<${Area} h=${300} pts=${notas.map(x=>({y:x.nota,mes:mesC(x.j.data),dica:`${fmtD(x.j.data)} ${x.j.adversario}`}))} ymin=${5} ymax=${Math.max(9,Math.ceil(Math.max(...notas.map(x=>x.nota))))} ref1=${avg(notas.map(x=>x.nota))} fmt=${f1} rot="Nota por jogo"/>`:html`<p class="note">Sem nota registrada.</p>`}</div><${RadarAtleta} st=${st} a=${a} comp=${comp}/></div>
-    <div class="grid">
-      <div class="card"><div class="card-h"><div><h2>Ficha do scout</h2><p>Observações internas</p></div></div>
-        <div class="grid" style=${{gap:"8px"}}>
-          <label class="note">Playlist do YouTube<input class="cell" id="pa-pl" value=${extra.playlist||""} onChange=${e=>setExtra("playlist",e.target.value.trim())} placeholder="https://youtube.com/playlist?list=…"/></label>
-          <label class="note">Observações<textarea class="cell" rows="4" id="pa-obs" value=${extra.obs||""} onChange=${e=>setExtra("obs",e.target.value)}></textarea></label>
-          ${rels.length?html`<div class="alerts">${rels.map(r=>html`<div key=${r.id} class="need" style=${{flexDirection:"column",alignItems:"stretch",gap:"4px"}}>
-            <div style=${{display:"flex",justifyContent:"space-between",gap:"6px",flexWrap:"wrap"}}><b>${fmtD(r.data)} · nível ${String(r.nivel||"—").replace(".",",")} · potencial ${String(r.potencial||"—").replace(".",",")}</b>${r.recomendacao?html`<${Chip} txt=${r.recomendacao} cor=${corRec(r.recomendacao)}/>`:null}</div>
-            ${[...(r.fortes||[]),...(r.fracos||[])].some(Boolean)?html`<div style=${{display:"flex",gap:"4px",flexWrap:"wrap"}}>${(r.fortes||[]).filter(Boolean).map(t=>html`<span key=${"f"+t} class="chip tag-f">+ ${t}</span>`)}${(r.fracos||[]).filter(Boolean).map(t=>html`<span key=${"r"+t} class="chip tag-r">− ${t}</span>`)}</div>`:null}
-            ${r.parecer?html`<span class="note">${r.parecer}</span>`:null}
-            <div class="ro-hide" style=${{display:"flex",gap:"6px"}}><button class="btn sm ghost" onClick=${()=>setNovo({...r})}>Editar</button><${Del} onYes=${()=>up(S=>({...S,relScout:(S.relScout||[]).filter(x=>x.id!==r.id)}))}/></div></div>`)}</div>`:html`<p class="note">Nenhum relatório de scout ainda.</p>`}
-        </div></div>
-    </div>
+    ${ficha}
     <div class="card" style=${{padding:0}}><div class="card-h" style=${{padding:"16px 16px 0"}}><div><h2>Jogos em 2026</h2><p>Nota Sofascore, minutos, avaliação do WilScout e melhores momentos${totMM?` · ${totMM} vídeo${totMM>1?"s":""}`:""}. Use “+ vídeo” para incluir um ou mais vídeos por jogo.</p></div></div>
       ${js.length?html`<div class="tablewrap planilha" style=${{border:0,borderRadius:0}}><table><thead><tr><th>Data</th><th>Jogo</th><th class="r">Nota</th><th class="r">Min</th><th class="r">Entrou</th><th class="r">Saiu</th><th class="r">Gols</th><th class="r">Assist.</th><th class="r">Cartões</th><th class="r">Nível</th><th class="r">Pot.</th><th>Melhores momentos</th></tr></thead><tbody>
         ${js.map(x=>{ const adv=advDe(st,x.j.adversario); const r=resJ(x.j); return html`<tr key=${x.j.id}><td class="num" style=${{padding:"6px 8px",whiteSpace:"nowrap"}}>${fmtD(x.j.data)}</td>
@@ -2760,6 +2828,7 @@ function PerfilAtleta({st,up,toast,a,voltar}){
             <button class="btn sm ghost ro-hide" onClick=${()=>setAddMM({jogo:x.j.id,url:"",titulo:""})}>+ vídeo</button></div>
 </td></tr>`; })}
       </tbody></table></div>`:html`<div class="empty" style=${{margin:"16px"}}>Sem jogos registrados para este atleta.</div>`}</div>
+    `}
     <${VideoModal} v=${vid} fechar=${()=>setVid(null)}/>
     ${addMM?html`<${Modal} titulo="Melhores momentos" sub=${a.nome+" · "+tituloJogo(st.jogos.find(j=>j.id===addMM.jogo))} fechar=${()=>setAddMM(null)} largura="520px"><form class="grid" style=${{gap:"10px"}} onSubmit=${e=>{ e.preventDefault(); salvarMM(); }}>
       <${Campo_} l="Link do YouTube *"><input class="field" id="mm-u" value=${addMM.url} onInput=${e=>setAddMM({...addMM,url:e.target.value})} placeholder="https://youtu.be/…"/><//>
@@ -3789,10 +3858,10 @@ function paletaDaImagem(src){ return new Promise((ok,erro)=>{ const im=new Image
     const l=Object.entries(g).map(([q,o])=>{ const e=Object.values(o.f).sort((a,b)=>b[0]-a[0])[0]; return {q,p:o.n/tot,c:q==="preto"?"#101010":q==="branco"?"#ffffff":hexDe([e[1]/e[0],e[2]/e[0],e[3]/e[0]])}; }).sort((a,b)=>b.p-a.p);
     const cor=l.filter(o=>o.q[0]==="h"&&o.p>=.1), neu=l.filter(o=>o.q[0]!=="h"&&o.p>=.08); const r=[...cor.slice(0,1),...[...cor.slice(1),...neu].sort((a,b)=>b.p-a.p)].slice(0,3).map(o=>o.c); if(!r.length) throw new Error("sem cor"); ok(r); }catch(e){ erro(e); } };
   im.src=src; }); }
-const CACHE_CORES = {}; const chaveCor = s => s.length+":"+s.slice(-60);
+const CACHE_CORES = (()=>{ try{ return JSON.parse(localStorage.getItem("scoutpro.cores")||"{}")||{}; }catch(e){ return {}; } })(); const chaveCor = s => s.length+":"+s.slice(-60);
 async function coresDoClube(nome,src){ const k=chaveCor(src); if(CACHE_CORES[k]) return CACHE_CORES[k]; let r;
   if(/^data:image\/svg/.test(src)) r=null; else try{ r=await paletaDaImagem(src); }catch(e){ const c=clubeDe(nome), t=c&&CORES_CLUBES[normNome(c[1])]; r=t?t.split(" "):null; }
-  CACHE_CORES[k]=r; return r; }
+  CACHE_CORES[k]=r; if(r) try{ localStorage.setItem("scoutpro.cores",JSON.stringify(Object.fromEntries(Object.entries(CACHE_CORES).filter(x=>x[1]).slice(-12)))); }catch(e){} return r; }
 const VARS_CLUBE = ["--clube","--clube-fg","--marca","--marca-soft","--dest","--dest-fg","--faixa1","--faixa2"];
 /* veste o app com as cores do clube: destaque, links e dados. Contraste conferido em cada tema */
 function vestirClube(pal){
@@ -4554,11 +4623,45 @@ function VisaoGeral({st,up,go}){
 }
 
 /* ---------- Gestão de elenco ---------- */
+/* Plantel no celular: lista por posição e ficha de edição em tela cheia. No computador continua a tabela. */
+function useCelular(){ const q="(max-width:760px)"; const [c,setC]=useState(()=>matchMedia(q).matches); useEffect(()=>{ const m=matchMedia(q), f=()=>setC(m.matches); m.addEventListener("change",f); return ()=>m.removeEventListener("change",f); },[]); return c; }
+function FichaPlantel({j,ano,set,auto,fechar,sair,novo,descartar}){
+  const ed=React.useContext(EDIT), ref=useRef(null); const a=auto(j), k=(c,v)=>set(j.id,c,v), ruim=String(j.nasc??"").trim()!==""&&!nascOk(j.nasc);
+  useEffect(()=>{ const ant=document.activeElement, o=document.documentElement.style.overflow; document.documentElement.style.overflow="hidden"; if(ref.current) ref.current.focus({preventScroll:true}); const t=e=>{ if(e.key==="Escape") fechar(); }; addEventListener("keydown",t); return ()=>{ document.documentElement.style.overflow=o; removeEventListener("keydown",t); if(ant&&ant.focus) ant.focus({preventScroll:true}); }; },[]);
+  const campo=(c,l,x={})=>html`<label class=${x.cls||""}>${l}<input class="field" id=${"fpl-"+c} inputmode=${x.im||"decimal"} maxlength=${x.max} value=${j[c]??""} placeholder=${x.ph==null?"":String(x.ph)} onInput=${e=>k(c,x.so?e.target.value.replace(/\D/g,"").slice(0,4):e.target.value)}/></label>`;
+  return html`<div class="fpl" role="dialog" aria-modal="true" aria-label=${"Editar "+j.nome} tabindex="-1" ref=${ref}><header class="fpl-h"><${AvJ} nome=${j.nome} size=${44}/><div><b>${j.nome||"Sem nome"}</b><small>${[POSN[j.pos]?.s,idade(j,ano)!=null?idade(j,ano)+" anos":""].filter(Boolean).join(", ")}</small></div><button type="button" class="btn primary" onClick=${fechar}>Pronto</button></header>
+    <fieldset class="fpl-c" disabled=${!ed}>
+      <section><h2>Dados</h2><div class="fpl-g"><label class="todo">Nome<input class="field" id="fpl-nome" value=${j.nome} onInput=${e=>k("nome",e.target.value)}/></label>
+        <label class="todo">Posição<select class="field" id="fpl-pos" value=${j.pos} onChange=${e=>k("pos",e.target.value)}>${POS.map(p=>html`<option key=${p.k} value=${p.k}>${p.s}</option>`)}</select></label>
+        ${campo("nasc","Ano de nascimento",{im:"numeric",so:1,ph:"1998"})}${campo("alt","Altura em metros",{ph:"1,80"})}${ruim?html`<p class="fpl-e todo" role="alert">Use o ano com 4 dígitos, por exemplo 1998.</p>`:null}</div></section>
+      <section><h2>Contrato</h2><div class="fpl-g"><label>Vínculo<select class="field" id="fpl-status" value=${j.status} onChange=${e=>k("status",e.target.value)}>${Object.keys(STATUS).map(x=>html`<option key=${x}>${x}</option>`)}</select></label>${campo("contrato","Contrato até",{im:"text",ph:"2027"})}${campo("salario","Salário mensal (R$)",{cls:"todo money"})}
+        <label class="fpl-ck todo"><input type="checkbox" id="fpl-ap" checked=${!!j.aproveitado} onChange=${e=>k("aproveitado",e.target.checked)}/><span>Conta nas médias do elenco</span></label></div></section>
+      <section><h2>Temporada</h2><div class="fpl-g tres">${campo("jogos","Jogos",{ph:a.jogos})}${campo("gols","Gols",{ph:a.gols})}${campo("assist","Assistências",{ph:a.assist})}${campo("minutos","% de minutos")}${campo("nota","Nota")}</div>${a.jogos!=null||a.gols||a.assist?html`<p class="note">Os números em cinza vêm dos jogos. Digite só se quiser trocar.</p>`:null}</section>
+      ${ed?html`<button type="button" class="btn fpl-s" onClick=${novo?descartar:sair}>${novo?"Descartar este atleta":"Registrar saída do elenco"}</button>`:null}
+    </fieldset></div>`;
+}
+function PlantelCelular({st,up,ex,setSaida,reintegrar,set,auto,novoAtleta}){
+  const ano=st.temporada, [q,setQ]=useState(""), [fp,setFp]=useState(""), [fs,setFs]=useState(""), [vs,setVs]=useState("el"), [ab,setAb]=useState(null), [nv,setNv]=useState(null);
+  const L=st.elenco.filter(j=>(!fs||j.status===fs)&&(!q||normNome(j.nome).includes(normNome(q)))), vinc=[...new Set(st.elenco.map(j=>j.status))].filter(Boolean), sel=st.elenco.find(j=>j.id===ab), grupos=POS.filter(p=>L.some(j=>j.pos===p.k)), mostra=grupos.some(p=>p.k===fp)?grupos.filter(p=>p.k===fp):grupos, resto=fp?[]:L.filter(j=>!POSN[j.pos]);
+  const fim=j=>{ if(!String(j.contrato??"").trim()) return null; const s=situacaoContrato(j.contrato).k, r=/^(Crítico|Atenção|Expirado)/.test(s); return html`<span class=${"pl-c"+(r?" r":"")}><small>${s==="Expirado"?"venceu em":"contrato até"}</small><b class="num">${j.contrato}</b></span>`; };
+  const linha=j=>html`<li key=${j.id} class=${"el-i"+(j.aproveitado?"":" fora")}><button type="button" class="el-b" onClick=${()=>setAb(j.id)}><${AvJ} nome=${j.nome} size=${44}/><span class="el-t"><b>${j.nome}</b><small>${[idade(j,ano)!=null?idade(j,ano)+" anos":"Sem idade",n(j.alt)?f2(n(j.alt))+" m":"",vinc.length>1?j.status:"",j.aproveitado?"":"fora das médias"].filter(Boolean).join(", ")}</small></span>${fim(j)}<i class="pl-s" aria-hidden="true"></i></button></li>`;
+  return html`<div class="pl">
+    <div class="pl-a"><${Seg} rot="Plantel" itens=${[["el","Elenco"],["sa",ex.length?`Saídas (${ex.length})`:"Saídas"]]} v=${vs} set=${setVs}/><button type="button" class="btn primary ro-hide" onClick=${()=>{ const id=novoAtleta(fp); setVs("el"); setQ(""); setFs(""); setNv(id); setAb(id); }}>${I.plus}Atleta</button></div>
+    ${vs==="sa"?(ex.length?html`<ul class="el-l">${ex.slice().sort((a,b)=>((b.saida||{}).data||"").localeCompare((a.saida||{}).data||"")).map(j=>{ const s=j.saida||{}; return html`<li key=${j.id} class="el-i pl-x"><${AvJ} nome=${j.nome} size=${44}/><span class="el-t"><b>${j.nome}</b><small>${[s.motivo||"Saída",s.data?fmtD(s.data)+"/"+s.data.slice(2,4):"",s.destino?"para "+s.destino:""].filter(Boolean).join(", ")}</small>${s.obs?html`<small>${s.obs}</small>`:null}</span><button type="button" class="btn ro-hide" onClick=${()=>reintegrar(j)}>Trazer de volta</button></li>`; })}</ul>`:html`<div class="empty">Ninguém saiu do elenco. Para registrar uma saída, toque no atleta e vá até o fim da ficha.</div>`)
+    :html`<input class="field" type="search" id="pl-q" aria-label="Buscar atleta" placeholder="Buscar atleta" value=${q} onInput=${e=>setQ(e.target.value)}/>
+      <div class="el-chips" role="group" aria-label="Posição"><button type="button" aria-pressed=${!fp} class=${fp?"":"on"} onClick=${()=>setFp("")}>Todos</button>${grupos.map(p=>html`<button key=${p.k} type="button" aria-pressed=${fp===p.k} class=${fp===p.k?"on":""} onClick=${()=>setFp(fp===p.k?"":p.k)}>${p.n} <span class="num">${L.filter(j=>j.pos===p.k).length}</span></button>`)}</div>
+      ${vinc.length>1?html`<select class="field" id="pl-v" aria-label="Vínculo" value=${fs} onChange=${e=>setFs(e.target.value)}><option value="">Todos os vínculos</option>${vinc.map(v=>html`<option key=${v}>${v}</option>`)}</select>`:null}
+      ${mostra.map(p=>{ const js=L.filter(j=>j.pos===p.k), m=avg(js.filter(j=>j.aproveitado).map(j=>idade(j,ano)).filter(v=>v!=null)); return html`<section key=${p.k} class="el-g"><h2>${p.n} <span class="num">${js.length}</span>${m?html`<small>média de ${f1(m)} anos</small>`:null}</h2><ul class="el-l">${js.map(linha)}</ul></section>`; })}
+      ${resto.length?html`<section class="el-g"><h2>Sem posição</h2><ul class="el-l">${resto.map(linha)}</ul></section>`:null}
+      ${L.length?null:html`<div class="empty">${st.elenco.length?"Nenhum atleta com esses filtros.":"O elenco está vazio. Toque em Atleta para cadastrar o primeiro."}</div>`}`}
+    ${sel?html`<${FichaPlantel} key=${sel.id} j=${sel} ano=${ano} set=${set} auto=${auto} novo=${nv===sel.id} fechar=${()=>{ setAb(null); setNv(null); }} sair=${()=>{ setAb(null); setSaida(sel); }} descartar=${()=>{ setAb(null); setNv(null); up(s=>{ const d={...s.decisoes}; delete d[sel.id]; return {...s,elenco:s.elenco.filter(x=>x.id!==sel.id),decisoes:d}; }); }}/>`:null}
+  </div>`;
+}
 function GestaoElenco({st,up,toast}){
   const folha=sum(st.elenco.map(j=>j.salario)); const com=st.elenco.filter(j=>n(j.salario));
   const exp=st.elenco.filter(j=>{const s=situacaoContrato(j.contrato);return s.k.startsWith("Crítico")||s.k.startsWith("Atenção")||s.k==="Expirado";}).length;
   return html`<div class="grid" style=${{gap:"14px"}}>
-    <div class="grid g-kpi"><${Kpi} l="Atletas no elenco" v=${st.elenco.length}/><${Kpi} l="Contratos expirando" v=${exp} d="menos de 6 meses ou vencidos"/><${Kpi} l="Folha mensal" v=${brl(folha)}/><${Kpi} l="Média salarial" v=${com.length?brl(folha/com.length):"—"}/><${Kpi} l="Base (sub-20)" v=${st.elenco.filter(j=>(idade(j,st.temporada)||99)<=20).length}/></div>
+    <dl class="el-res">${[["Atletas",st.elenco.length],["Idade média",f1(avg(st.elenco.filter(j=>j.aproveitado).map(j=>idade(j,st.temporada)).filter(v=>v!=null)))],["Até 20 anos",st.elenco.filter(j=>(idade(j,st.temporada)||99)<=20).length],st.elenco.some(j=>String(j.contrato??"").trim())?["Contratos no fim",exp,"menos de 6 meses"]:null,com.length?["Folha mensal",brl(folha),"",1]:null,com.length?["Média salarial",brl(folha/com.length),"",1]:null].filter(Boolean).map(([l,v,x,m])=>html`<div key=${l} class=${m?"money":""}><dt>${l}</dt><dd><b class="num">${v}</b>${x?html`<span>${x}</span>`:null}</dd></div>`)}</dl>
     ${nascInvalidos(st.elenco).length?html`<div class="alert bad"><div><b>Ano de nascimento inválido</b><span>${nascInvalidos(st.elenco).map(j=>`${j.nome} (${j.nasc})`).join(", ")} · use o ano com 4 dígitos, ex.: 1993. Esses atletas ficam fora da média de idade até a correção.</span></div></div>`:null}
     <${Elenco} st=${st} up=${up} toast=${toast}/>
   </div>`;
