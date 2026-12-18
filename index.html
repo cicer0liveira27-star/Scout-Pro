@@ -3901,6 +3901,7 @@ const PERFIS_PADRAO = {
   "Analista de Desempenho":{edita:true,mods:["inicio","cad-time","cad-estadio","cad-pessoa","cad-competicao","cad-partida","cad-anexo","ao-vivo","jogos","treinos","elenco","mercado-dashboard","mercado-sombra","mercado-relatorios","mercado-comparativo","mercado-busca","estatisticas","analise-pre","analise-pos","fisio-dashboard","fisio-historico","fisio-historico-jogador","conta","conta-senha","conta-sair"]},
   "Comissão Técnica":{edita:true,mods:["inicio","ao-vivo","jogos","treinos","elenco","mercado-relatorios","mercado-comparativo","estatisticas","analise-pre","analise-pos","fisio-dashboard","fisio-queixa","fisio-lesoes","fisio-atendimentos","fisio-recovery","fisio-historico","fisio-historico-jogador","conta","conta-senha","conta-sair"]},
   "Diretoria":{edita:false,mods:["inicio","ao-vivo","jogos","elenco","mercado-dashboard","mercado-relatorios","estatisticas","analise-pos","conta","conta-senha","conta-sair"]},
+  "Visitante":{edita:false,get mods(){ return MODULOS().map(m=>m[0]).filter(k=>!/^adm-|^cad-usuario$/.test(k)); }},
   "Jogador":{edita:false,mods:["inicio","ao-vivo","jogos","treinos","analise-pre","conta","conta-senha","conta-sair"]},
 };
 /* Perfis salvos antes do novo menu usam as chaves antigas: cada uma libera as páginas equivalentes */
