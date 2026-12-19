@@ -658,7 +658,12 @@ body.t-black .flut,body.t-dark .flut{border-color:var(--line)}
 .posbox li{padding:9px 6px}.posbox li .nm,.pront-i .nm{font-size:14px}
 
 /* ---------- Cartões de número ---------- */
-.g-kpi{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.g-kpi{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));perspective:1400px}
+/* cartões com volume: nascem em fila e acompanham o ponteiro (ver INCLINA no script) */
+.kpi{position:relative;justify-content:space-between;background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 92%,var(--marca)),var(--panel) 60%);box-shadow:var(--shadow),0 20px 34px -30px #000a;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease),border-color .2s}
+.g-kpi>.kpi{animation:kpi-nasce .65s cubic-bezier(.2,1.15,.35,1) backwards}.g-kpi>.kpi:nth-child(2){animation-delay:.06s}.g-kpi>.kpi:nth-child(3){animation-delay:.12s}.g-kpi>.kpi:nth-child(4){animation-delay:.18s}.g-kpi>.kpi:nth-child(n+5){animation-delay:.24s}
+@keyframes kpi-nasce{from{opacity:0;transform:translateY(30px) rotateX(-20deg) scale(.96)}}@media (hover:hover){.kpi:hover{border-color:var(--marca)}}
+@media (prefers-reduced-motion:reduce){.g-kpi>.kpi{animation:none}}
 .kpi{padding:18px 20px;gap:4px}
 .kpi .v{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
 .kpi .v small{font-size:17px;font-weight:600;color:var(--mute);letter-spacing:0}
@@ -889,18 +894,8 @@ body .cal-esc .esc-j .club{font-size:12px}
 @media (min-width:861px){.cal-d.cj{display:flex;flex-direction:column;min-height:104px}.cal-esc .esc-j,.cal-esc .esc-j img{width:38px;height:38px}}
 
 /* ---------- Entrada e cadastro ---------- */
-.ent{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,1fr);background:var(--panel)}
-.ent-a{position:relative;overflow:hidden;background:#0d3f4a;color:#fff;display:flex;align-items:flex-end;padding:48px}
-.com-clube .ent-a{background:var(--dest);color:var(--dest-fg)}
-.ent-campo{position:absolute;inset:0;width:100%;height:100%}
-.ent-passe{stroke-dasharray:1;stroke-dashoffset:0;animation:passe 1.5s .2s cubic-bezier(.5,0,.2,1) backwards}.ent-jog{transform-box:fill-box;transform-origin:center;animation:jog .35s var(--ease) backwards}
-@keyframes passe{from{stroke-dashoffset:1}}@keyframes jog{from{transform:scale(0)}}
-.ent-m{position:relative;display:flex;flex-direction:column;gap:18px;max-width:430px}
-.ent-m b{display:block;font-size:clamp(34px,4vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1.02}.ent-m b em{font-style:normal}.ent-m p{margin:10px 0 0;font-size:17px;line-height:1.5}
-.ent-logo .logo{width:60px;height:60px;display:block}.ent .ent-logo .logo rect:first-child{fill:#fff}.ent .ent-logo .logo rect:not(:first-child),.ent .ent-logo .logo circle{fill:#0d3f4a}.ent .ent-logo .logo path{stroke:#fff}
-.ent-esc{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:50%;padding:13px;box-sizing:border-box}
-.ent-b{display:grid;place-items:center;padding:40px max(28px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 28px}
-.ent-c{width:min(400px,100%);display:flex;flex-direction:column;gap:12px}.ent-c h1{font-size:38px}
+.ent{--e-cor:#1f8ba1;--e-destaque:#5cc3d8;--e-fundo:#062a32;--e-folha:var(--panel);--e-folha-texto:var(--fg)}.com-clube .ent{--e-cor:var(--dest);--e-destaque:#fff}
+.ent-c{display:flex;flex-direction:column;gap:12px}.ent-c h1{font-size:36px}
 .ent-p{margin:0 0 10px;font-size:15px;color:var(--mute);line-height:1.5}.ent-p.fim{margin:12px 0 0}
 .ent form{display:flex;flex-direction:column;gap:7px;background:none;border:0;padding:0;box-shadow:none}.ent form label{font-size:14px;font-weight:500;margin-top:7px}.ent .field{min-height:50px;font-size:16px;width:100%;box-sizing:border-box}
 .ent-ok{min-height:52px!important;justify-content:center;font-size:16px!important;margin-top:12px}
@@ -909,7 +904,6 @@ body.t-black .ent-conta img.apple,body.t-dark .ent-conta img.apple{filter:none}
 .ent-ou{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);margin:6px 0 0}.ent-ou::before,.ent-ou::after{content:"";flex:1;height:1px;background:var(--line)}
 .ent-s{position:relative}.ent-s .field{padding-right:88px}.ent-s button{all:unset;cursor:pointer;position:absolute;right:4px;top:3px;height:44px;padding:0 12px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--marca)}.ent-s button:focus-visible,.ent-lk:focus-visible{outline:2px solid var(--marca);border-radius:8px}
 .ent-lk{all:unset;cursor:pointer;color:var(--marca);font-weight:600;font-size:15px;padding:6px 0}.ent-lk.dir{align-self:flex-end;font-size:14px}.ent-okm{font-size:14px;color:var(--good)}.ent .err{font-size:14px;margin-top:4px}
-@media (max-width:860px){.ent{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.ent-a{padding:calc(26px + env(safe-area-inset-top,0px)) 22px 30px;min-height:190px;align-items:flex-end}.ent-m{flex-direction:row;align-items:center;gap:16px}.ent-m b{font-size:30px}.ent-m p{font-size:15px;margin-top:5px}.ent-logo .logo{width:52px;height:52px}.ent-esc{width:72px;height:72px;padding:9px;flex:none}.ent-b{place-items:start center;padding-top:28px;border-radius:22px 22px 0 0;margin-top:-20px;background:var(--panel);position:relative}.ent-c h1{font-size:32px}}
 /* ---------- Boas-vindas ---------- */
 .bv{--bv-cor:#4a4f57;position:fixed;inset:0 0 auto;height:var(--alt,100lvh);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;background:#0a0b0c radial-gradient(ellipse 75% 52% at 50% 43%,color-mix(in srgb,var(--bv-cor) 38%,#3a3d43) 0%,color-mix(in srgb,var(--bv-cor) 12%,#141518) 58%,#0a0b0c 100%);color:#fff}
 .bv.sai{animation:some .26s ease-in forwards}.bv.quieto{background:var(--bg);color:var(--fg)}.bv.quieto b{font-size:20px!important}@keyframes some{to{opacity:0}}
@@ -930,7 +924,6 @@ button.clube-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align
 .eq-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}.eq-l>span:first-of-type{flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis}.eq-l small{display:block;font-size:13px;color:var(--mute)}
 @media (max-width:860px){.flut.tc{right:12px;top:calc(var(--topo) + 4px + env(safe-area-inset-top,0px));bottom:auto;transform-origin:70% 0}button.clube-t{padding:0 10px 0 8px}}
 .empty a{color:var(--marca);font-weight:600}.nc .note{margin:0}
-@media (max-width:860px){.ent-campo{opacity:.3}}
 .imp{display:flex;flex-direction:column;gap:10px}.imp ol{margin:0;padding-left:20px;font-size:15px;line-height:1.6}.imp ol a{color:var(--marca);font-weight:600}.imp h2{margin:14px 0 0}.imp .eq-l{flex-wrap:nowrap;cursor:default}.imp .eq-l>span{flex:1 1 auto!important}.imp textarea{width:100%;box-sizing:border-box;font-size:16px}
 .imp-p{position:sticky;bottom:-22px;display:flex;gap:10px;padding:14px 0;background:var(--panel)}
 .fp{display:flex;align-items:center;gap:16px;margin:2px 0 8px}.fp-b{all:unset;cursor:pointer;width:84px;height:84px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--campo);color:var(--mute);border:1px solid var(--line2);box-sizing:border-box}.fp-b:focus-visible{outline:2px solid var(--marca);outline-offset:3px}.fp-b img,.fp-m img{width:100%;height:100%;object-fit:cover;display:block}.fp-b svg{width:30px;height:30px}.fp b{display:block;font-size:15px}.fp p{margin:0;font-size:13px;color:var(--mute)}.fp p.err{color:var(--bad)}
@@ -1033,6 +1026,7 @@ html.abrindo,html.abrindo body{background:#0a0b0c!important}html.abrindo{min-hei
 <div id="root"></div>
 
 
+<script src="entrada3d.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
@@ -1426,17 +1420,11 @@ function lerFoto(file){ return new Promise((res,rej)=>{ const u=URL.createObject
 function FotoPerfil({v,set}){ const ref=useRef(); const [erro,setErro]=useState(""); const pick=async e=>{ const a=e.target.files&&e.target.files[0]; e.target.value=""; if(!a) return; setErro(""); try{ set(await lerFoto(a)); }catch(x){ setErro("Não deu para ler essa foto. Use JPG ou PNG."); } };
   return html`<div class="fp"><button type="button" class="fp-b" onClick=${()=>ref.current.click()} aria-label=${v?"Trocar a foto de perfil":"Escolher a foto de perfil"}>${v?html`<img src=${v} alt=""/>`:IC.conta}</button><div><b>Foto de perfil</b><button type="button" class="ent-lk" onClick=${()=>ref.current.click()}>${v?"Trocar foto":"Escolher foto"}</button><p class=${erro?"err":""} role=${erro?"alert":null}>${erro||(v?"":"Obrigatória. Use uma em que dê para ver o seu rosto.")}</p></div><input type="file" class="fp-i" accept="image/*" hidden ref=${ref} onChange=${pick}/></div>`; }
 const ERRO_ENTRADA = c => c==="foto"?"Escolha uma foto de perfil para continuar.":c==="usuario-desconhecido"?"Usuário não encontrado. Use seu e-mail, apelido ou CPF.":/popup-closed|cancelled/.test(c)?"":/popup-blocked/.test(c)?"O navegador bloqueou a janela de entrada. Libere pop-ups para este site e tente de novo.":/operation-not-allowed/.test(c)?"Esta forma de entrada ainda não foi ligada no banco.":/unauthorized-domain/.test(c)?"Este endereço ainda não está autorizado no banco.":/email-already-in-use/.test(c)?"Já existe uma conta com este e-mail. Use Entrar.":/account-exists/.test(c)?"Este e-mail já entra de outra forma. Use a entrada que você usou antes.":/weak-password/.test(c)?"A senha precisa de pelo menos 8 caracteres.":/invalid-email/.test(c)?"Confira o e-mail digitado.":/credential-already-in-use/.test(c)?"Essa conta já está ligada a outro usuário do Scout Pro.":/too-many/.test(c)?"Muitas tentativas. Aguarde alguns minutos.":/network/.test(c)?"Sem conexão. Verifique a internet.":/invalid|wrong|credential|not-found/.test(c)?"Usuário ou senha incorretos.":"Não foi possível entrar ("+(c||"erro")+").";
-/* Campo de futebol com uma jogada sendo desenhada: passes em sequência até o gol */
-function CampoEntrada(){
-  const J=[[72,300],[170,392],[262,296],[330,168],[462,118],[516,262]], R=[[160,236],[160,330],[186,150],[268,206],[352,392]];
-  return html`<svg class="ent-campo" viewBox="0 0 640 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-width="2" opacity=".32"><rect x="20" y="30" width="600" height="540"/><path d="M320 30v540"/><circle cx="320" cy="300" r="74"/><path d="M20 160h104v280H20M20 235h40v130H20M620 160H516v280h104M620 235h-40v130h40"/><path d="M124 252a60 60 0 0 1 0 96M516 252a60 60 0 0 0 0 96"/></g>
-    <polyline class="ent-passe" pathLength="1" points=${[...J,[612,292]].map(p=>p.join(",")).join(" ")} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-    ${R.map((p,i)=>html`<circle key=${"r"+i} cx=${p[0]} cy=${p[1]} r="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/>`)}
-    ${J.map((p,i)=>html`<circle key=${i} class="ent-jog" style=${{animationDelay:.15+i*.16+"s"}} cx=${p[0]} cy=${p[1]} r="12" fill="currentColor"/>`)}<circle class="ent-jog" style=${{animationDelay:"1.4s"}} cx="612" cy="292" r="7" fill="currentColor"/></svg>`;
-}
-function Casca({children,convite,sub}){
-  return html`<div class="ent"><section class="ent-a"><${CampoEntrada}/><div class="ent-m">${convite&&convite.escudo?html`<img class="ent-esc" src=${convite.escudo} alt=""/>`:html`<span class="ent-logo">${LOGO}</span>`}<div><b>${convite?convite.nome:html`Scout<em>Pro</em>`}</b><p>${sub||(convite?"convidou você para o Scout Pro":"Jogos, elenco, mercado e fisioterapia do seu clube no mesmo lugar.")}</p></div></div></section><section class="ent-b"><div class="ent-c">${children}</div></section></div>`;
+/* Entrada em dois tempos: a marca (ou o escudo do convite) em 3D e, ao tocar em Entrar, o botão cresce até virar o painel. Animação em entrada3d.js */
+function Casca({children,convite,sub,fecha,fase,onCriar}){
+  const r=useRef(null), c=useRef(onCriar); c.current=onCriar;
+  useEffect(()=>{ const e=r.current, f=()=>c.current&&c.current(); e.addEventListener("entrada-criar",f); return ()=>e.removeEventListener("entrada-criar",f); },[]);
+  return html`<entrada-3d ref=${r} class="ent" fixa="" aberta=${fecha?null:""} logo=${convite&&convite.escudo||"icons/icon-512.png"} nome=${convite?convite.nome:"Scout"} destaque=${convite?null:"Pro"} criar=${onCriar?"Criar conta":null} fase=${fase||"solta"} frase=${sub||(convite?"convidou você para o Scout Pro":"Jogos, elenco, mercado e fisioterapia do seu clube no mesmo lugar.")}><div class="ent-c">${children}</div></entrada-3d>`;
 }
 const BotaoConta = ({k,on,dis}) => html`<button type="button" class="ent-conta" disabled=${dis} onClick=${on}><img src=${"https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/"+(k==="apple"?"apple.png":"google.svg")} class=${k} alt="" onError=${e=>e.currentTarget.remove()}/>Continuar com ${k==="apple"?"Apple":"Google"}</button>`;
 function CampoSenha({id,v,set,novo}){ const [ver,setVer]=useState(false); return html`<div class="ent-s"><input class="field" id=${id} type=${ver?"text":"password"} autocomplete=${novo?"new-password":"current-password"} required minLength=${novo?8:null} value=${v} onInput=${e=>set(e.target.value)}/><button type="button" onClick=${()=>setVer(!ver)} aria-label=${ver?"Ocultar a senha":"Mostrar a senha"}>${ver?"Ocultar":"Mostrar"}</button></div>`; }
@@ -1450,7 +1438,7 @@ function TelaLogin({store}){
   const esqueci=()=>{ if(!/@/.test(f.id)){ setErro("Digite seu e-mail no campo acima para receber o link. Quem entra com apelido ou CPF pede a troca ao administrador."); return; } rodar(async()=>{ await store.recuperar(f.id); setOk("Se este e-mail tem conta, o link para criar outra senha já foi enviado."); }); };
   if(modo==="offline") return html`<${Casca}><h1>Sem conexão</h1><p class="ent-p">O app não conseguiu falar com o banco. Confira a internet e tente de novo.</p><button class="btn primary ent-ok" onClick=${()=>location.reload()}>Tentar de novo</button><//>`;
   if(modo!=="nuvem") return html`<${Abrindo} senao=${html`<${Casca}><p class="ent-p" role="status">Abrindo sua sessão…</p><//>`}/>`;
-  return html`<${Casca} convite=${conv}>
+  return html`<${Casca} convite=${conv} fecha=${!conviteDaUrl()} fase=${busy?"entrando":"solta"} onCriar=${()=>{ setAba("criar"); setErro(""); setOk(""); }}>
     <h1>${aba==="entrar"?"Entrar":"Criar conta"}</h1><p class="ent-p">${aba==="entrar"?"Abra o clube em que você trabalha.":conv?`Depois de criar a conta, o administrador do ${conv.nome} aprova o seu acesso.`:"Você vai precisar do convite do seu clube para entrar."}</p>
     ${at.google?html`<${BotaoConta} k="google" dis=${busy} on=${()=>rodar(()=>store.entrarCom("google"))}/>`:null}${at.apple?html`<${BotaoConta} k="apple" dis=${busy} on=${()=>rodar(()=>store.entrarCom("apple"))}/>`:null}
     ${at.google||at.apple?html`<div class="ent-ou"><span>ou com senha</span></div>`:null}
@@ -1582,7 +1570,8 @@ function SyncPill({s}){
   const t = {conectando:"Conectando…", online:"Ao vivo · equipe sincronizada", nuvem:"Ao vivo · banco na nuvem", salvando:"Salvando…", local:"Modo local · este navegador", erro:"Falha ao sincronizar", leitura:"Somente leitura"}[s]||s;
   return html`<span class=${"sync "+s}><i></i>${t}</span>`;
 }
-function Kpi({l,v,u,d,cls}){ return html`<div class=${"card kpi "+(cls||"")}><span class="l">${l}</span><span class="v num">${v}${u?html`<small>${u}</small>`:null}</span>${d?html`<span class="d">${d}</span>`:null}</div>`; }
+const INCLINA={onPointerMove:e=>{ if(e.pointerType==="touch"||matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r=e.currentTarget.getBoundingClientRect(), s=e.currentTarget.style; s.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*7+"deg"); s.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*7+"deg"); },onPointerLeave:e=>{ e.currentTarget.style.removeProperty("--rx"); e.currentTarget.style.removeProperty("--ry"); }};
+function Kpi({l,v,u,d,cls}){ return html`<div class=${"card kpi "+(cls||"")} ...${INCLINA}><span class="l">${l}</span><span class="v num">${v}${u?html`<small>${u}</small>`:null}</span>${d?html`<span class="d">${d}</span>`:null}</div>`; }
 function Delta({a,b,inv,suf=""}){
   if(a===null||b===null) return html`<b>—</b>`;
   const d=a-b, ok = inv ? d<=0 : d>=0;
